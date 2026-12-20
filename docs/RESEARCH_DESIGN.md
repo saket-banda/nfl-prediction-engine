@@ -1,75 +1,201 @@
-# Research design for review
+# Can finer football statistics improve next week's forecasts?
 
-**Draft.** The methodology and data pipeline each need explicit approval before
-training. All choices below are proposals. No experiments have run.
+**Phase 1 discussion draft · 2026-12-20.** No choices are approved or locked.
+No data was acquired, no model was fit and there are no results. Every numeric
+setting below is a proposal. See the [source review](DATA_SOURCES.md) for
+what is documented and what still needs verification.
 
-## Prediction question
+## 1. Define one forecast
 
-Can finer measures of team performance and opponent-specific interactions
-improve the probability assigned to the actual outcome of a future game?
+Estimate the probability that the designated home team wins each regular-season
+game. Encode a win as 1 and a loss or tie as 0. A forecast of 60% leaves 40%
+for the two other outcomes together. Predicting point margin would address
+victory size. A three-way classifier would distinguish ties but would need
+enough examples to estimate that outcome.
 
-- Use one row per regular-season game. Predict a win by the designated home
-  team. A loss or tie counts as no home win, so the complement includes ties.
-  A three-way target would distinguish ties but require estimating a rare class.
-- Freeze the weekly slate 24 hours before its first scheduled kickoff, using
-  the schedule available at the time. This keeps Thursday results out of Sunday
-  forecasts at the cost of missing late news. Record each cutoff in UTC.
-- Require evidence that each input version was available by the cutoff.
-  A historical game date alone cannot establish when a correction was known.
-  Keep outcomes separate. Fit only on labels available by the simulated cutoff.
+Freeze the whole week 24 hours before its first scheduled kickoff, using the
+schedule known then. Store the schedule version and deadline in UTC. This
+keeps Thursday outcomes out of Sunday forecasts. Later games lose more news
+than earlier games do. A separate per-game deadline could test that trade-off.
 
-## Isolate the effect of each feature family
+- Include neutral-site games with a flag. Use the designated home team for
+  the label. Separate preseason and playoffs from both features and targets.
+- Preserve one forecast per game. Keep a postponed game in its original
+  forecast group and settle it once. Flag cancellations or games with no
+  official result as void. Log any late additions or games already underway
+  at the cutoff as unforecastable. Report coverage and reasons by season.
+- Reconstruct each historical row from information available at its own
+  deadline. Only results released by a fit's deadline may enter that fit.
+  Do not rewrite the original features when corrections arrive.
 
-Start with regularized logistic regression in all four arms. Its coefficients
-describe changes in estimated log odds, without implying causation. Use the
-same games, cutoffs, learner and tuning budget across arms.
+## 2. Choose seasons before seeing performance
 
-| Arm | Proposed inputs |
-| --- | --- |
-| B | Fixed pregame team summaries, including both individual inputs to each proposed interaction |
-| H | B plus hierarchical discovery, testing narrower splits within promising groups, such as early-down efficiency within passing |
-| M | B plus prespecified interactions such as a team's passing strength times its opponent's pass defense strength, in both directions |
-| HM | B plus both additions |
+| Candidate NFL seasons | Purpose | Reason |
+| --- | --- | --- |
+| 2010 | Warm-up only | Seed prior-game statistics for early 2011 |
+| 2011–2016 | Initial training and internal selection | Allow multiple earlier seasons before scoring development forecasts |
+| 2017–2024 | Weekly forward evaluation during development | Check stability across seasons and changes in the game |
+| 2025 | One locked historical replay | Estimate performance after all procedure choices are fixed |
+| 2026 | Outside this comparison | Avoid mixing an unfinished season with full seasons |
 
-The primary hypothesis is that HM lowers average log loss relative to B.
-Compare H and M separately with B to see which addition helps. A hierarchy
-can miss useful subgroups if the parent looks weak. Interactions can fit noise
-when few games support a split. Freeze the candidate tree, search limits,
-minimum sample sizes and interaction list before comparison. A tree-based
-learner could test sensitivity to model choice in a separate comparison.
+This balances sample size against changes in team strategy and rules. The NFL
+[added a 17th game in 2021](https://www.nfl.com/news/nfl-owners-approve-enhanced-schedule-with-17-regular-season-games-per-team).
+Show results by season, including 2020, and summarize development performance
+before and after the change. Do not drop difficult years after seeing scores.
+The [2025 schedule](https://media.nfl.com/football-information/2025/2025-nfl-schedule-announced)
+has 18 weeks. The [2026 schedule](https://media.nfl.com/football-information/2026/news/2026-nfl-schedule-announced)
+extends into January 2027. Season labels follow the NFL season, even in January.
 
-## Simulate weekly forecasting
+**These dates are conditional.** Missing historical versions can invalidate a
+replay. Revisit dates or plan a future evaluation before measuring performance
+if the [availability audit](DATA_SOURCES.md) fails. Even a clean historical
+holdout is weaker evidence than predictions issued and stored before kickoff.
 
-1. Reserve the last complete season for a single final evaluation. Choose
-   earlier development seasons and a minimum history window before analysis.
-2. In development, train on all eligible earlier weeks and predict the next
-   NFL week as one block. Expand the training window by one week and repeat.
-   Never shuffle games across time.
-3. Inside each training window, use earlier-to-later weekly splits for feature
-   discovery and tuning. Fit imputation, scaling, selection and any calibration
-   on the corresponding training portion only. Refit the chosen procedure on
-   the outer training window before scoring its next week.
-4. Lock the procedure and weekly update rule before replaying the holdout.
-   Earlier outcomes can enter later fits only as the locked rule permits.
-   Inspect scores once the full replay ends. Any redesign needs a new holdout.
+## 3. Change the features while holding the model family fixed
 
-## Judge the evidence
+Use logistic regression with an L2 penalty. It converts a weighted sum into a
+probability. The penalty discourages extreme coefficients when inputs overlap.
+A coefficient describes a conditional change in log odds and has no automatic
+causal interpretation. A later tree-model comparison could test how much the
+result depends on using a linear predictor.
 
-Log loss penalizes confident mistakes. Compute each game's HM loss minus its
-B loss and average the paired differences. Negative favors HM. Also report
-Brier score (mean squared probability error) and calibration by probability
-band with counts. Treat additional contrasts as exploratory.
+| Arm | Inputs | Question |
+| --- | --- | --- |
+| B | Baseline summaries | How well does broad team form predict? |
+| H | B plus selected narrower statistics | Does situational detail help? |
+| M | B plus four fixed opponent interactions | Does one team's strength change the value of its opponent's strength? |
+| HM | B plus the exact H selections and M products | Does the combined procedure outperform B? |
 
-Estimate uncertainty by resampling contiguous blocks of weeks, keeping paired
-games together. Prespecify block length and interval method. Shared teams and
-few independent weeks can make intervals unstable. Report that limitation
-even if the observed difference favors HM.
+Also report a simple reference probability from the training sample's home-win
+rate. Keep the same games, definitions and cutoffs across all arms.
 
-## Decisions before approval
+### B · Start with team form
 
-- Confirm target, tie policy, slate timing and handling of rescheduled games.
-- Verify source history, publication times, exclusions and missing-data rules
-  against the [architecture](ARCHITECTURE.md).
-- Set exact seasons, warm-up, feature definitions, search budget, uncertainty
-  method and a practically meaningful improvement in the
-  [experiment log](EXPERIMENT_LOG.md) before running the comparison.
+For each side use its eight most recent completed regular-season games.
+Require evidence that the inputs for all eight were available by the deadline.
+Allow the previous season to supply early weeks. Eight games balance
+responsiveness against noise. Prior-year form can be stale after roster
+changes. Fixing one window avoids selecting a lucky lookback by score.
+
+- Average point margin per game and yards per pass or run, on offense and
+  allowed on defense. Pool yards and attempts across the window. This weights
+  plays equally and can give a high-volume game more influence.
+- Use recorded pass and run categories, downs 1–4, with valid yardage. Exclude
+  no-plays, spikes, kneels and conversion attempts. Check sacks and scrambles
+  against the [play dictionary](https://nflverse.github.io/dictionary/#pbp)
+  across seasons before freezing the mapping.
+- Include neutral site and each side's rest days since its previous game,
+  capped at 14 to limit offseason influence. Audit missing core games or fields
+  across all arms together. Do not substitute future records.
+
+### H · Let a broad statistic earn a narrower split
+
+Here hierarchy means a predefined tree of feature groups. It does not refer
+to a multilevel random-effects model. The algorithm may stop at B.
+
+1. Test two additions to B separately. Use passing or rushing yards per play
+   on downs 1–2 **minus the corresponding all-down average**. Each group adds
+   four columns, offense and defense for both teams. A hypothetical 7 yards
+   per early-down pass and 6 overall gives a feature of +1 yard per play.
+2. With fewer than 30 qualifying plays per team and role, use the broader
+   parent as the estimate, so the extra feature is zero. This avoids repeating
+   a baseline column under penalization. This reduces instability but can hide
+   real differences. Log fallback rates. A missing feed is a data failure and
+   cannot trigger this fallback.
+3. Require lower pooled log loss than B and improvement in at least two of
+   the three inner seasons described below. Retain the eligible group with
+   lowest pooled loss. If no group qualifies or the best groups tie, stop at B.
+4. Only for the retained branch, test first-down average minus early-down
+   average against the retained model using the same rule. Keep the parent.
+   Stop here. Allow at most three group comparisons and eight extra columns.
+
+This limits the opportunities to fit chance patterns. The consistency rule
+guides search and gives no significance guarantee. It can miss a useful split
+with a weak parent. Report selections and fallbacks by season, including cases
+where H equals B and HM equals M.
+
+### M · Make the opposing team matter
+
+Multiply standardized home passing yards per play by standardized away passing
+yards allowed per play. Add its reverse and the two rushing equivalents. Fit
+the scaling on training rows. Retain every individual component in B.
+
+For offense A and opposing yards allowed D, the log-odds expression
+`b₀ + b₁A + b₂D + b₃AD` gives a change of `b₁ + b₃D` per unit of A.
+A simple difference A − D is already expressible using the two main effects.
+The product permits the effect to depend on the opponent. Do not search all
+pairs or fit separate models for individual teams.
+
+## 4. Rehearse the weekly decision
+
+The outer loop estimates performance. The inner loop chooses features and
+penalties. Both move forward in time. This combines
+[rolling forecast evaluation](https://otexts.com/fpp3/tscv.html) with
+[nested selection](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html).
+
+1. At the first weekly cutoff of each outer season, replay its three preceding seasons as inner
+   validation blocks. For 2017 these are 2014, 2015 and 2016. Each inner week
+   trains on eligible games from 2011 through its preceding history, scores
+   that week and advances. No game in that week contributes to its own fit.
+   Only label versions available by the annual selection deadline can count
+   toward the inner scores.
+2. Compare the same three inverse L2 strengths `C = 0.01, 0.1, 1` per candidate
+   using pooled per-game log loss. Favor stronger regularization on ties.
+   For each H comparison use each candidate's best inner setting to calculate
+   which seasons improved. Tune M and HM on the same grid without reopening H discovery.
+   H and HM share the extra search, so HM versus B evaluates a whole procedure.
+3. Freeze the feature list and penalty for each arm for the coming season.
+   Refit coefficients and scaling weekly using all eligible earlier games.
+   Learn any imputation or preprocessing only within each fit. Never use a
+   random game split or fit a scaler or PCA on the full archive.
+4. Before 2025, lock the procedure and select using 2022–2024 inner blocks.
+   During the replay, earlier 2025 labels may enter subsequent weekly fits
+   once released. Do not view 2025 scores, change rules or retune until the
+   entire replay ends. A redesign requires another untouched evaluation.
+
+Treat development results that informed any redesign as exploratory.
+An expanding window stabilizes estimates but keeps older tactics. Treat a
+shorter rolling training history as a separately planned sensitivity check.
+Record the fold manifest, source versions, choices, failures and forecasts
+before joining evaluation labels. Investigate missing predictions without
+silently removing games from a weaker arm.
+
+## 5. Decide what would count as evidence
+
+The primary comparison is **HM minus B** on the same games. For each game,
+log loss is the negative natural logarithm of the probability assigned to the
+outcome that happened. If the home side loses, a hypothetical 90% home-win
+forecast costs 2.303 and a 55% forecast costs 0.799. Both pick the wrong side.
+The score distinguishes their confidence.
+
+Average the paired loss differences with equal weight per game. Negative
+values favor HM. Report H minus B, M minus B, HM minus H and HM minus M as
+exploratory. A combined gain alone cannot identify which component helped.
+To isolate the value of the search order itself, a later experiment could
+compare the hierarchy to a flat search over the same features at equal cost.
+Show Brier score (mean squared probability error) and
+[calibration](https://scikit-learn.org/stable/modules/calibration.html) in
+five equal-width probability bands with counts.
+
+- Estimate an approximate 95% percentile interval from 10,000 resamples with
+  seed 42. Draw three-week blocks with replacement inside each season, wrapping
+  at season boundaries within that season only. Trim to the original week count,
+  keep all paired games in each week and recalculate the game-weighted mean.
+  Report two- and four-week sensitivity separately. Keep development and final
+  estimates separate.
+- This [block bootstrap](https://bashtage.github.io/arch/bootstrap/timeseries-bootstraps.html)
+  preserves some short-run dependence. It treats season edges as adjacent,
+  assumes stability within seasons and conditions on the forecasts already
+  made. Shared teams, changing form and very few blocks in a single season
+  limit precision. More bootstrap draws cannot create more football seasons.
+- Consider a practical threshold of 0.005 fewer natural-log units per game.
+  That represents about a 0.5% relative lift in the geometric mean probability
+  assigned to observed outcomes. It is a judgment about added complexity,
+  unrelated to percentage points of accuracy. Use the combined procedure only
+  if the final interval's upper endpoint is below −0.005. Otherwise keep B
+  pending further evidence. An interval spanning meaningful gain and no gain
+  is inconclusive. It does not establish equivalence.
+
+Record the approved rule in the [experiment log](EXPERIMENT_LOG.md) before
+any run. Keep hypothetical selections and their settlement outside model
+selection. A better probability score alone says nothing about those returns.

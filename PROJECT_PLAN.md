@@ -31,8 +31,11 @@ outcome-driven feature discovery or tuning until both approvals are recorded.**
 | 5 · Final evaluation and prediction history | Replay the reserved season once. Publish versioned predictions, hypothetical decisions and results to Supabase | Reconciled history, replay/live separation, retry safety and immutable original decisions |
 | 6 · Communication | Build the Streamlit dashboard and final research report | Read-only views, verified numbers traceable to runs, limitations and instructions to reproduce |
 
-**Current position** — Phase 0 implementation is in place. Phase 1 is next.
-Later phases are planned. No data access or model runs are part of setup.
+**Current position — Phase 1 is open for discussion.** The foundation is
+complete. The [study proposal](docs/RESEARCH_DESIGN.md) and
+[source review](docs/DATA_SOURCES.md) describe one candidate procedure.
+No protocol has been frozen. Both approvals remain pending. The source
+review used public documentation only.
 
 ## Decisions to resolve in Phase 1
 
@@ -46,6 +49,14 @@ Later phases are planned. No data access or model runs are part of setup.
   improvement in log loss would justify additional complexity?
 - Which hierarchy, interaction list, search limits and selection rules should
   be frozen? Keep hypothetical selection evaluation separate from model choice.
+
+### Review checkpoint · 2026-12-20
+
+The proposed 2010–2025 window is conditional. The current nflverse archive
+schedule can fall after the weekly deadline. Resolve the fallback policy
+before the Phase 2 audit. If usable coverage differs from the approved design,
+return for review before running any comparison. The
+[draft log entry](docs/EXPERIMENT_LOG.md) records the candidate rules.
 
 ## Decision record
 

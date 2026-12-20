@@ -4,10 +4,10 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 0 · Project setup.** The repository contains a development environment,
-a draft study configuration, tests and design documents. Both methodology and
-data pipeline approval are pending. No NFL data has been ingested, no model has
-been trained and no predictive results are available.
+**Phase 1 · Research design under review.** Both methodology and data pipeline
+approval are pending. The candidate season window depends on a historical
+availability audit. No NFL data has been ingested, no model has been trained
+and no predictive results are available.
 
 ## Start locally
 
@@ -43,9 +43,11 @@ make privacy                              # Audit the index and local refs
 1. [Project plan](PROJECT_PLAN.md) records milestones, decisions and approvals.
 2. [Research design](docs/RESEARCH_DESIGN.md) proposes a weekly home-win
    forecast, four feature sets and an out-of-sample comparison.
-3. [Architecture](docs/ARCHITECTURE.md) traces a forecast from source versions
+3. [Source review](docs/DATA_SOURCES.md) explains how to check which data
+   versions were available before each deadline.
+4. [Architecture](docs/ARCHITECTURE.md) traces a forecast from source versions
    to a timestamped prediction, hypothetical selection and settlement.
-4. [Experiment log](docs/EXPERIMENT_LOG.md) preserves the plan for each
+5. [Experiment log](docs/EXPERIMENT_LOG.md) preserves the plan for each
    comparison, execution details, evidence and failures.
 
 ## Repository map

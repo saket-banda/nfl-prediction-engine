@@ -4,6 +4,28 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## P01 · 2026-12-20 · Draft comparison for review
+
+**Unapproved and unexecuted.** This entry records proposals only. No data
+versions, scores or model runs exist. Annotate changes here before locking a
+separate approved protocol against a specific commit.
+
+| Item | Candidate rule |
+| --- | --- |
+| Hypothesis | Combining hierarchical discovery and matchup products lowers per-game log loss versus baseline team statistics. |
+| Forecast | Regular-season home win, ties included in the negative class. Freeze each slate 24 hours before its first scheduled game. |
+| Source status | [nflverse schedule and play versions](DATA_SOURCES.md) require historical availability evidence. Season coverage is unverified. |
+| Time windows | Warm up in 2010. Start training in 2011. Evaluate 2017–2024 in development. Reserve 2025 for one locked replay. |
+| Controls | Same games, as-of inputs, weekly expanding fits, L2 logistic regression and three penalty choices per candidate. Annual selection on three past seasons. |
+| Search | Eight prior games. Two early-down groups, at most one deeper comparison, 30-play fallback. Four fixed matchup products. [Full rules](RESEARCH_DESIGN.md). |
+| Decision | Primary HM minus B. Candidate practical cutoff −0.005. Require the upper 95% interval endpoint below it to prefer HM. Use paired three-week blocks, 10,000 draws and seed 42. |
+| Diagnostics | Brier score, calibration with counts, selection stability, coverage, per-season differences, component comparisons and two- and four-week sensitivity. |
+
+Pending owner review of the forecast, coverage contingency, search limits and
+threshold. Both approvals in the [project plan](../PROJECT_PLAN.md) are still
+required before any training. If sources force a change, revise the protocol
+before measuring performance.
+
 ## How to record a comparison
 
 Copy the template below for each planned comparison. Commit the plan before
