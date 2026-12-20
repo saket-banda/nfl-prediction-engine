@@ -1,0 +1,47 @@
+# Working agreements
+
+## Scope and approvals
+
+- Start with PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
+  docs/EXPERIMENT_LOG.md. Work on the current milestone incrementally.
+- Do not train, fit preprocessing, search features against outcomes or tune
+  until the owner explicitly approves both methodology and data pipeline.
+  Record each approval against the reviewed revision in PROJECT_PLAN.md.
+- Describe proposed work as proposed. Never invent metrics, run IDs, approvals
+  or findings. Preserve failures, uncertainty and deviations alongside successes.
+
+## Research and engineering
+
+- Keep reusable logic in src/nfl_prediction_engine. Keep cloud jobs thin, SQL
+  specific to its database and dashboard reads separate from writes.
+- Use UTC. Reconstruct each input version as of its forecast cutoff. Keep labels
+  separate and enforce their availability at each training boundary.
+- Test chronological splits, join cardinality, later corrections, missing data
+  and retry behavior as those pieces are implemented. Fit every learned step
+  inside its training fold. Preserve a final holdout until the procedure is locked.
+- Record hypotheses, controls, split boundaries, tuning limits and success
+  criteria before experiments. Link MLflow runs, Git revisions, snapshots,
+  configuration, dependencies and seeds to docs/EXPERIMENT_LOG.md.
+- Preserve timestamped predictions, selection decisions and settlements.
+  Append corrections. Separate historical replay from live publication.
+- Never stage credentials, raw data, model artifacts or local study material.
+
+## Close each meaningful milestone
+
+1. Run `make check` and relevant integration checks. Report failures honestly.
+2. Update the plan, README, architecture, design and experiment log where
+   applicable. Record major choices, alternatives, evidence and limitations.
+3. In the owner's local workspace, maintain `private_notes/PROJECT_UNDERSTANDING.md`,
+   `private_notes/INTERVIEW_PREP.md` and `private_notes/DECISION_LOG.md`.
+   Keep them concise and suitable for an undergraduate. Connect the work to
+   coursework, explain trade-offs, distinguish hypotheses from observations
+   and add project-specific interview questions. Keep them out of shared logs.
+4. Confirm `git check-ignore -v private_notes/*.md` covers all three files and
+   `git ls-files -- private_notes/` is empty. Stage only intended public paths.
+   Run `git diff --cached --check`, review the staged diff and run `make privacy`.
+   Keep both hooks enabled locally. Never bypass them for project work.
+5. Commit verified milestones descriptively. Audit outgoing history before
+   pushing to GitHub. Avoid rewriting shared history. Confirm the published
+   branch points to the verified commit.
+6. Summarize what changed, why it matters, what to understand and which
+   decisions need the owner's input.

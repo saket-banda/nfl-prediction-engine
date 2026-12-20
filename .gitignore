@@ -1,0 +1,37 @@
+# Personal study material must stay on this machine.
+private_notes/
+
+# Credentials and per-machine settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.databrickscfg
+.databricks/
+.supabase/
+
+# Python and test outputs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+.coverage*
+htmlcov/
+
+# Local datasets, MLflow state and generated artifacts
+/data/
+/artifacts/
+/mlruns/
+/mlartifacts/
+/mlflow.db*
+.ipynb_checkpoints/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

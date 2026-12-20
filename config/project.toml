@@ -1,0 +1,15 @@
+# Proposed settings for review. Approval decisions belong in PROJECT_PLAN.md.
+status = "draft"
+
+[forecast]
+population = "regular_season"
+target = "home_win"
+ties = "no_home_win"
+timezone = "UTC"
+hours_before_week_opener = 24
+
+[evaluation]
+split = "expanding_weekly"
+holdout_seasons = 1
+primary_metric = "log_loss"
+seed = 42
