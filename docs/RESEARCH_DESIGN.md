@@ -1,9 +1,9 @@
 # Can finer football statistics improve next week's forecasts?
 
 **Phase 1 discussion draft · 2026-12-20.** No choices are approved or locked.
-No data was acquired, no model was fit and there are no results. Every numeric
-setting below is a proposal. See the [source review](DATA_SOURCES.md) for
-what is documented and what still needs verification.
+The subsequent [source audit](NFLVERSE_AUDIT.md) examined 2010–2023 data
+quality only. No model was fit and there are no predictive results. Every
+numeric study setting below is a proposal.
 
 ## How the two approaches will be compared
 

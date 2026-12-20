@@ -1,9 +1,9 @@
 # Which NFL information can we use?
 
-**Phase 1 discussion draft · 2026-12-20.** This is a review of documentation.
-No datasets have been acquired or profiled. No source, season or field has
-passed the pipeline audit. The [study design](RESEARCH_DESIGN.md) is conditional
-on that audit.
+**Phase 2A update · 2026-12-20.** See the [measured audit](NFLVERSE_AUDIT.md)
+for 2010–2023 coverage, join discrepancies and the weekly archive screen.
+The original source review below describes the evidence still needed for
+the [study design](RESEARCH_DESIGN.md). The pipeline is unapproved.
 
 ## Start with two feeds
 

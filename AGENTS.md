@@ -4,11 +4,14 @@
 
 - Start with PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
   docs/EXPERIMENT_LOG.md. Work on the current milestone incrementally.
-- Use the nine phases in PROJECT_PLAN.md. Phase 1 covers setup. Stop before
-  Phase 2 collection until requested. Inspect existing platform projects before
+- Use the nine phases in PROJECT_PLAN.md. Phase 2 currently covers the
+  local nflverse audit. Inspect existing platform projects before
   any changes and obtain permission before incurring costs.
 - Keep both 2024 and 2025 out of development until the holdout is resolved.
   Keep coverage audits separate from final outcomes and performance.
+  Preserve the restricted manifest and pinned schedule. Do not use a current
+  all-season schedule or silently refresh changed assets. Run `make audit`
+  against the verified cache when changing the audit.
 - Do not train, fit preprocessing, search features against outcomes or tune
   until the owner explicitly approves both methodology and data pipeline.
   Record each approval against the reviewed revision in PROJECT_PLAN.md.

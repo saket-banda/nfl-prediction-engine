@@ -1,8 +1,21 @@
 # Research experiment log
 
-**No experiments have run.** The [research design](RESEARCH_DESIGN.md) is a
+**No modeling experiments have run.** The [research design](RESEARCH_DESIGN.md) is a
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
+
+## A01 · 2026-12-20 · Data audit only
+
+The [source audit](NFLVERSE_AUDIT.md) used the [development manifest](../config/nflverse_audit.json)
+and [archive index](../config/nflverse_archive_index.csv) with `make audit`.
+All 3,631 regular-season game IDs matched. Franchise aliases accounted for
+350 differences. Only 3 of 34 screened weeks in 2022–2023 had a candidate
+archive by the proposed cutoff. Earlier years predate the dated inventory.
+We also ran `scripts/check_archives.py` with the [three pinned snapshots](../config/nflverse_candidates.json).
+All expected prior games were present. On five fields, 22, 16 and 19 shared
+play rows differed respectively from current files. The two 2023 windows
+overlap. Seek more version evidence before replay. Both approvals are pending.
+There was no training, MLflow run, holdout inspection or predictive comparison.
 
 ## Planning update · 2026-12-20 · No run
 

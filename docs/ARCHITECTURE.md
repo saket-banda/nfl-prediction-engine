@@ -1,9 +1,11 @@
 # Proposed architecture
 
-**Phase 1 covers local development and design.** The Python package checks a
-draft configuration. GitHub Actions is configured to run the same checks as
-local development. Setup leaves existing cloud accounts and projects unchanged.
-Ingestion, scheduled jobs, training and deployment belong to later phases.
+**Phase 2A runs locally.** The package verifies a pinned schedule and 14
+development play files, then writes aggregate quality and weekly timing
+reports with Polars. An optional Python script calls base R to read dated
+RDS files for version comparisons. See the [audit](NFLVERSE_AUDIT.md). GitHub Actions runs
+offline checks using synthetic fixtures. Raw data stays in the ignored local
+cache. No Databricks or Supabase resources have been provisioned by this work.
 Training requires explicit approval of both the
 [research methodology and data pipeline](../PROJECT_PLAN.md).
 

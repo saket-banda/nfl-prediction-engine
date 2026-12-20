@@ -3,7 +3,7 @@ PYTHON ?= .venv/bin/python
 
 .PHONY: install doctor check test privacy
 install:
-	$(PYTHON) -m pip install -c requirements/dev-constraints.txt -e '.[dev]'
+	$(PYTHON) -m pip install -c requirements/dev-constraints.txt -e '.[dev,audit]'
 
 doctor:
 	$(PYTHON) scripts/check_environment.py
@@ -20,3 +20,10 @@ test:
 
 privacy:
 	$(PYTHON) scripts/check_privacy.py
+
+.PHONY: audit-fetch audit
+audit-fetch:
+	$(PYTHON) -m nfl_prediction_engine.audit_inputs
+
+audit:
+	$(PYTHON) -m nfl_prediction_engine.audit

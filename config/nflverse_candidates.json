@@ -1,0 +1,50 @@
+[
+  {
+    "season": 2022,
+    "week": 18,
+    "archive": "2023-01-05",
+    "cutoff": "2023-01-06T21:30:00+00:00",
+    "schedule_commit": "8e90ac1dd91f389ff828903e0a93d6e6bac140e6",
+    "committed_at": "2023-01-06T21:25:14Z",
+    "csv": {
+      "bytes": 1849631,
+      "sha256": "6adeb1a1094622fd7d52ca3d24862b30d54d1ade59f12716e682520cf58ef2c9"
+    },
+    "rds": {
+      "bytes": 12963128,
+      "sha256": "52aba03341f2de2638e451251d21c8febe0b8b4c9357e22d231901c3631751b4"
+    }
+  },
+  {
+    "season": 2023,
+    "week": 16,
+    "archive": "2023-12-20",
+    "cutoff": "2023-12-21T01:15:00+00:00",
+    "schedule_commit": "120c2d25af26dd68b25753e91f5a0ad4ce080077",
+    "committed_at": "2023-12-21T01:05:10Z",
+    "csv": {
+      "bytes": 1940407,
+      "sha256": "f22a76bf8b159e2eb7f98372c0c10da678a6a5492cdc3f3a97881ebf2edaac4f"
+    },
+    "rds": {
+      "bytes": 11472636,
+      "sha256": "155589c9daaffb79bf57768df6199e4a613444c8f31f8b97f42eec297ea13df2"
+    }
+  },
+  {
+    "season": 2023,
+    "week": 18,
+    "archive": "2024-01-04",
+    "cutoff": "2024-01-05T21:30:00+00:00",
+    "schedule_commit": "ce4d6d0288865d8e8165491f43839d5f87c50334",
+    "committed_at": "2024-01-05T21:25:12Z",
+    "csv": {
+      "bytes": 1942314,
+      "sha256": "ddedd14d2a5582f3be20a6f61895f0a8b4e78b4c145b51dd25c23aa21d46b8bd"
+    },
+    "rds": {
+      "bytes": 13075163,
+      "sha256": "659b0ec03eb3a12bcef332f019efe82b8a6423cbaee909fd59359004bf42a865"
+    }
+  }
+]

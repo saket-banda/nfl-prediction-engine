@@ -4,10 +4,10 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 1 · Local setup complete.** Phase 2 has not started. The methodology
-and data pipeline await approval. No NFL data has been ingested, no model has
-been trained and no predictive results are available. Keep 2024 and 2025 out
-of exploration until the final test period is agreed.
+**Phase 2 · Source audit underway.** The first [nflverse audit](docs/NFLVERSE_AUDIT.md)
+reconciled 2010–2023 game IDs and compared three archived play files. Historical
+forecast availability remains unverified. The 2024 and 2025 seasons are
+reserved. Both approvals are pending and no models have been fitted.
 
 ## Start locally
 
@@ -31,10 +31,11 @@ skip the Git configuration command and integrate the two checks into those hooks
 `make doctor` verifies the exact reference Python, the editable package and
 the standard hook paths. Verify custom hooks separately.
 
-`make install` installs the editable package and pinned development tools.
+`make install` installs the editable package, the pinned Polars audit reader
+and development tools.
 The [constraints](requirements/dev-constraints.txt) pin pytest's indirect
 dependencies for the reference environment. The package itself uses the
-standard library. Install data and ML tools only as their phases begin.
+standard library for configuration. Only the audit requires Polars.
 
 `make check` audits Git history, checks dependencies, runs Ruff, validates
 [the draft](config/project.toml) and runs pytest. After installation, these
@@ -47,6 +48,22 @@ command on pushes and pull requests.
 make test                                 # Run the test suite
 make privacy                              # Audit the index and local refs
 ```
+
+## Reproduce the source audit
+
+```sh
+make audit-fetch   # curl downloads missing development files, about 301 MB
+make audit         # Offline reconciliation and archive timing reports
+```
+
+The fetcher checks the draft boundary and verifies file sizes and hashes.
+The schedule is pinned to a revision before the reserved seasons. Only
+2010–2023 play files are allowed. Keep the verified copies under `data/audit/`.
+Find per-season checks in `artifacts/nflverse_audit.csv` and weekly timing
+evidence in `artifacts/nflverse_windows.csv`. Read the
+[interpretation and limitations](docs/NFLVERSE_AUDIT.md) before using the data.
+The [optional version comparison](docs/NFLVERSE_AUDIT.md#evidence-and-reproduction)
+uses base R to read historical RDS files and writes `artifacts/nflverse_candidates.csv`.
 
 ## Review the study
 
@@ -64,9 +81,9 @@ make privacy                              # Audit the index and local refs
 
 | Location | Responsibility |
 | --- | --- |
-| [src/nfl_prediction_engine](src/nfl_prediction_engine/) | Python package and local configuration check |
+| [src/nfl_prediction_engine](src/nfl_prediction_engine/) | Python configuration, audit downloads, reconciliation and timing checks |
 | [config](config/) and [pyproject.toml](pyproject.toml) | Draft study choices, Python packaging and development tool pins |
-| [tests](tests/) | Pytest checks for configuration, environment templates, ignored files and isolated Git hook tests |
+| [tests](tests/) | Offline tests of source boundaries, schemas, joins, time windows, configuration and Git safeguards |
 | [databricks](databricks/) and [sql](sql/) | Planned jobs, data checks, warehouse SQL and Supabase migrations |
 | [dashboard](dashboard/) | Planned read-only Streamlit application |
 | [scripts](scripts/) and [.githooks](.githooks/) | Environment diagnostics and local Git safeguards |

@@ -1,9 +1,9 @@
 # NFL prediction engine · Project plan
 
-**Phase 1 complete · Local setup and architecture.** Phase 2 has not started.
-The current nine-phase roadmap folds the earlier Phase 0 foundation and
-Phase 1 discussion draft into setup. The draft remains available for review.
-No data was collected and there are no model runs or performance findings.
+**Phase 2 in progress · Initial nflverse audit complete.** The
+[2010–2023 audit](docs/NFLVERSE_AUDIT.md) reconciled schedules and plays.
+The available archive evidence is insufficient for the proposed historical
+forecast replay. No modeling, calibration or performance evaluation has run.
 
 ## Research objective
 
@@ -38,17 +38,24 @@ outcome-driven feature discovery or tuning until both approvals are recorded.**
 | 8 · Dashboard | Build and deploy a read-only Streamlit and Plotly interface | Weekly forecasts, team rankings, matchup factors, trends and paper results traceable to stored records |
 | 9 · Report and audit | Explain the question, sources, exploration, methods, findings, failures, limitations and next research | Final report, reproducibility audit, updated documentation and personal interview notes |
 
-## Next decision before Phase 2
+## Phase 2 · Next steps after the first audit
 
-Start with a local audit of nflverse schedules and play-by-play for the
-candidate 2010–2025 window. Verify usage terms, historical versions and cutoff
-evidence before bulk collection. Check the [source review](docs/DATA_SOURCES.md)
-for the possible gap between a Wednesday forecast and a Thursday archive.
+1. Look for other historical snapshots and assess a consistent reporting
+   lag, including Week 1. The three archived slates matched their earlier
+   schedules, but individual plays differed from the current versions.
+2. Preserve raw team codes alongside franchise IDs. Resolve the 13 pass and
+   scramble overlaps and define how to handle conversions and no-plays.
+3. Review whether to narrow the replay or use a separately labeled
+   retrospective study plus prospective collection. Confirm before changing
+   the forecast deadline or treating revised data as study inputs.
+4. Then design and test versioned cleaned tables, including replay invariance
+   under late corrections. Obtain pipeline approval before training.
+
 Expand to team and player statistics, injuries, travel, forecast weather and
 timestamped odds only where coverage and timing support the intended use.
 
-**Protect 2024 and 2025 from exploration until the split is settled.** This is
-a planning boundary. No data store exists in this checkout to enforce it yet.
+**Protect 2024 and 2025 from exploration until the split is settled.** The
+audit fetcher allows only 2010–2023 play files and a pre-holdout schedule.
 The two alternatives are recorded in the [research design](docs/RESEARCH_DESIGN.md).
 Use coverage metadata for reserved periods without exposing their outcomes.
 If exact source histories cannot be recovered, discuss a shorter common window,
@@ -68,6 +75,8 @@ selections each week with no real wagering.
 | 2026-12-20 | Keep settings in TOML, decisions here and experiment evidence in the log | An editable draft stays distinct from approved choices and measured results. |
 | 2026-12-20 | Add pytest alongside existing unittest cases and constrain development dependencies | Keep regression coverage while enabling fixtures and parameterized cases. Recheck pins when updating Python. |
 | 2026-12-20 | Provisionally reserve both candidate final seasons | Preserves both study designs at the cost of less development data until review. |
+| 2026-12-20 | Audit individual nflverse assets locally with Polars, a pinned schedule and verified hashes | Avoid loading reserved seasons or starting cloud compute. A modern historical file cannot by itself prove availability at the time of a game. |
+| 2026-12-20 | Keep the 24-hour deadline under review | Even the wider pre-kickoff archive screen missed 8 of 34 weeks. Changing timing alone leaves gaps. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and
