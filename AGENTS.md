@@ -4,6 +4,11 @@
 
 - Start with PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
   docs/EXPERIMENT_LOG.md. Work on the current milestone incrementally.
+- Use the nine phases in PROJECT_PLAN.md. Phase 1 covers setup. Stop before
+  Phase 2 collection until requested. Inspect existing platform projects before
+  any changes and obtain permission before incurring costs.
+- Keep both 2024 and 2025 out of development until the holdout is resolved.
+  Keep coverage audits separate from final outcomes and performance.
 - Do not train, fit preprocessing, search features against outcomes or tune
   until the owner explicitly approves both methodology and data pipeline.
   Record each approval against the reviewed revision in PROJECT_PLAN.md.
@@ -24,11 +29,14 @@
   configuration, dependencies and seeds to docs/EXPERIMENT_LOG.md.
 - Preserve timestamped predictions, selection decisions and settlements.
   Append corrections. Separate historical replay from live publication.
+- Keep an auditable candidate pool. Compare feature approaches within the
+  same model family. Distinguish exploratory boosting from predictive models.
 - Never stage credentials, raw data, model artifacts or local study material.
 
 ## Close each meaningful milestone
 
-1. Run `make check` and relevant integration checks. Report failures honestly.
+1. Run `make doctor` on local setup changes, then `make check` and relevant
+   integration checks. Report failures honestly.
 2. Update the plan, README, architecture, design and experiment log where
    applicable. Record major choices, alternatives, evidence and limitations.
 3. In the owner's local workspace, maintain `private_notes/PROJECT_UNDERSTANDING.md`,

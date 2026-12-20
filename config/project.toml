@@ -10,6 +10,9 @@ hours_before_week_opener = 24
 
 [evaluation]
 split = "expanding_weekly"
-holdout_seasons = 1
+# Reserve both possible test seasons until the one- or two-season design is agreed.
+first_season = 2010
+last_season = 2025
+holdout_seasons = 2
 primary_metric = "log_loss"
 seed = 42

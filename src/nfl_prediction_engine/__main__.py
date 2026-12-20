@@ -15,12 +15,14 @@ def main() -> None:
     except (OSError, ValueError) as error:
         parser.error(str(error))
     forecast, evaluation = settings["forecast"], settings["evaluation"]
+    last = evaluation["last_season"]
+    reserved = range(last - evaluation["holdout_seasons"] + 1, last + 1)
     print(
         f"Valid draft for {forecast['target']}, "
         f"{forecast['hours_before_week_opener']}h before the weekly opener (UTC).\n"
         f"Proposed evaluation uses {evaluation['split']} splits and "
-        f"{evaluation['primary_metric']} with {evaluation['holdout_seasons']} "
-        "season(s) held out.\n"
+        f"{evaluation['primary_metric']} for the candidate {evaluation['first_season']}–{last} "
+        f"window.\nProvisionally reserved seasons: {', '.join(map(str, reserved))}.\n"
         "Configuration validation only. Training requires methodology and pipeline approval."
     )
 

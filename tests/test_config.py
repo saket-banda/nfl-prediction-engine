@@ -17,7 +17,7 @@ class DraftTests(unittest.TestCase):
     def test_numeric_choices_can_change_during_review(self):
         settings = load_draft(CONFIG)
         settings["forecast"]["hours_before_week_opener"] = 12
-        settings["evaluation"].update(holdout_seasons=2, seed=0)
+        settings["evaluation"].update(holdout_seasons=1, seed=0)
         validate_draft(settings)
 
     def test_invalid_edits_fail(self):
@@ -29,6 +29,8 @@ class DraftTests(unittest.TestCase):
             ("forecast", "hours_before_week_opener", -1),
             ("evaluation", "split", "shuffled"),
             ("evaluation", "holdout_seasons", 0),
+            ("evaluation", "first_season", 2026),
+            ("evaluation", "last_season", True),
             ("evaluation", "seed", True),
             ("evaluation", "train", True),
         ]

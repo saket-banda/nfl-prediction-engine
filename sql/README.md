@@ -2,10 +2,10 @@
 
 Keep the two dialects separate as implementation begins.
 
-- `databricks/` will hold warehouse transformations, availability filters and
-  quality checks. Select each eligible source version before joining it to
-  a game. Verify uniqueness at the intended grain after every join.
-- `supabase/` will hold ordered PostgreSQL migrations, constraints, grants and
+- `sql/databricks/` will hold Delta Lake transformations and quality checks.
+  Filter Silver records by availability before choosing each latest eligible
+  revision. Verify that each Gold snapshot has one row per game and cutoff.
+- `sql/supabase/` will hold ordered PostgreSQL migrations, constraints, grants and
   dashboard views. Test rejected late writes, duplicate retries and append-only
   corrections using an isolated database.
 

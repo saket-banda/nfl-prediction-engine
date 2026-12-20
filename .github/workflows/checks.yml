@@ -16,5 +16,5 @@ jobs:
         with:
           python-version-file: .python-version
       - run: python -m venv .venv
-      - run: .venv/bin/python -m pip install -e '.[dev]'
+      - run: make install
       - run: make check

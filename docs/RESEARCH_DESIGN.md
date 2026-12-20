@@ -5,7 +5,45 @@ No data was acquired, no model was fit and there are no results. Every numeric
 setting below is a proposal. See the [source review](DATA_SOURCES.md) for
 what is documented and what still needs verification.
 
-## 1. Define one forecast
+## How the two approaches will be compared
+
+**Current planning boundary.** Reserve 2024–2025 from development while two
+proposals are being considered. The detailed example below is the earlier
+P01 proposal. Its use of 2024 in development is suspended.
+
+| Option | Development | Final replay | Trade-off |
+| --- | --- | --- | --- |
+| Earlier P01 | Warm up in 2010, initial history through 2016, evaluate forward in 2017–2024 | 2025 | More development weeks, only one season for independent evaluation |
+| Master outline | Use 2010–2021 for history and training with an initial warm-up, validate forward in 2022–2023 | 2024–2025 | More final weeks across two seasons, fewer recent seasons for design decisions |
+
+Keep outcomes from both reserved seasons sealed. In the two-season option,
+lock rules before 2024 and specify in advance whether prior released labels
+may enter subsequent fits. Resolve the choice before exploratory analysis.
+
+The broader question needs a **flat versus hierarchical** comparison. Give
+both procedures the same eligible inputs, forecast dates, model families and
+search budget. Let the conventional approach examine a broad candidate pool.
+Let the hierarchy investigate components of broad predictors such as scoring
+efficiency. Compare parent only, components only, both and matchup features.
+Allow a parent to be replaced. A variable with weak marginal correlation can
+still help in combination, so preserve candidates and test groups. A gain
+when predicting an intermediate statistic must also be tested on game outcomes.
+
+After approvals, use XGBoost in two distinct roles. Within development folds,
+explore nonlinear candidates with grouped ablations, permutation importance
+and SHAP. Separately fit predictive XGBoost models on both feature sets under
+the same tuning limits. Restrict depth and use early stopping inside training
+windows. Check stability and training versus validation gaps. Correlated
+features complicate attribution. Correct families of exploratory hypothesis
+tests for multiple comparisons. Treat all importance measures as predictive.
+
+Consider a frequency baseline, Elo, regularized regression, tree models,
+PCA via SVD and alternative history weights only when they answer a defined
+question. Use accuracy, ROC-AUC and calibration plots as diagnostics alongside
+the probability scores. The smaller P01 study below isolates feature additions
+under one learner. It cannot prove that a particular search order is superior.
+
+## P01 · 1. Define one forecast
 
 Estimate the probability that the designated home team wins each regular-season
 game. Encode a win as 1 and a loss or tie as 0. A forecast of 60% leaves 40%
@@ -28,7 +66,7 @@ than earlier games do. A separate per-game deadline could test that trade-off.
   deadline. Only results released by a fit's deadline may enter that fit.
   Do not rewrite the original features when corrections arrive.
 
-## 2. Choose seasons before seeing performance
+## P01 · 2. Choose seasons before seeing performance
 
 | Candidate NFL seasons | Purpose | Reason |
 | --- | --- | --- |
@@ -51,7 +89,7 @@ replay. Revisit dates or plan a future evaluation before measuring performance
 if the [availability audit](DATA_SOURCES.md) fails. Even a clean historical
 holdout is weaker evidence than predictions issued and stored before kickoff.
 
-## 3. Change the features while holding the model family fixed
+## P01 · 3. Change the features while holding the model family fixed
 
 Use logistic regression with an L2 penalty. It converts a weighted sum into a
 probability. The penalty discourages extreme coefficients when inputs overlap.
@@ -126,7 +164,7 @@ A simple difference A − D is already expressible using the two main effects.
 The product permits the effect to depend on the opponent. Do not search all
 pairs or fit separate models for individual teams.
 
-## 4. Rehearse the weekly decision
+## P01 · 4. Rehearse the weekly decision
 
 The outer loop estimates performance. The inner loop chooses features and
 penalties. Both move forward in time. This combines
@@ -160,7 +198,7 @@ Record the fold manifest, source versions, choices, failures and forecasts
 before joining evaluation labels. Investigate missing predictions without
 silently removing games from a weaker arm.
 
-## 5. Decide what would count as evidence
+## P01 · 5. Decide what would count as evidence
 
 The primary comparison is **HM minus B** on the same games. For each game,
 log loss is the negative natural logarithm of the probability assigned to the

@@ -1,71 +1,74 @@
-# Project plan
+# NFL prediction engine · Project plan
+
+**Phase 1 complete · Local setup and architecture.** Phase 2 has not started.
+The current nine-phase roadmap folds the earlier Phase 0 foundation and
+Phase 1 discussion draft into setup. The draft remains available for review.
+No data was collected and there are no model runs or performance findings.
 
 ## Research objective
 
-Measure whether hierarchical feature discovery and matchup interactions
-improve out-of-sample NFL probabilities over conventional team summaries.
-Keep the learner and evaluation schedule fixed for the primary comparison.
-A simpler model remains a valid outcome if the evidence favors it.
+Estimate calibrated win probabilities, report predicted winners and study how
+opposing teams' strengths interact. Compare conventional machine learning
+against recursive feature discovery on the same games. A simpler model remains
+a valid outcome. Predictive importance alone cannot establish causation.
 
 ## Approval record
 
 | Decision | Status | Evidence required for review |
 | --- | --- | --- |
-| Research methodology | **Pending** | Target, population, timing, feature families, splits, tuning limits, metrics and uncertainty plan |
-| Data pipeline | **Pending** | Approved sources and usage, as-of reconstruction, schemas, reproducible snapshots, data quality and leakage test evidence |
+| Research methodology | **Pending** | Target and tie policy, cutoff, features, selection budget, splits, metrics and practical decision rule |
+| Data pipeline | **Pending** | Permitted uses, source versions, availability times, reproducible snapshots, quality checks and leakage tests |
 
-Record explicit owner decisions here with the UTC date, reviewed revision and
-scope. A passing test or a change to TOML grants no approval. Revisit affected
-decisions after material changes. **No model fitting, learned preprocessing,
+Record explicit owner decisions here with the UTC date, revision and scope.
+A passing test or configuration change grants no approval. Revisit affected
+decisions after material changes. **No fitting, learned preprocessing,
 outcome-driven feature discovery or tuning until both approvals are recorded.**
 
-## Milestones
+## Roadmap
 
-| Phase | Scope | Exit evidence |
+| Phase | Work | Exit evidence |
 | --- | --- | --- |
-| 0 · Foundation | Repository, development setup, architecture, configuration and study draft | Local checks pass, privacy audit is clean and review documents are available |
-| 1 · Protocol | Resolve the questions below and document the primary comparison before observing scores | Reviewed [design](docs/RESEARCH_DESIGN.md), frozen choices in the [log](docs/EXPERIMENT_LOG.md) and methodology approval |
-| 2 · Data pipeline | Confirm sources before acquisition. Implement versioned ingestion, SQL contracts and cutoff-safe game snapshots | Rebuild the same snapshot, reconcile counts and demonstrate that future records cannot change the past. Obtain pipeline approval |
-| 3 · Evaluation harness and baseline | After both approvals, test expanding weekly splits, establish the baseline and track development runs in MLflow | Reproducible fold manifest, training-only transformations, out-of-fold predictions and leakage tests |
-| 4 · Feature comparisons | Compare baseline, hierarchy, matchup interactions and both additions on identical development folds | Prespecified search budgets, paired differences, calibration, uncertainty and a locked evaluation procedure |
-| 5 · Final evaluation and prediction history | Replay the reserved season once. Publish versioned predictions, hypothetical decisions and results to Supabase | Reconciled history, replay/live separation, retry safety and immutable original decisions |
-| 6 · Communication | Build the Streamlit dashboard and final research report | Read-only views, verified numbers traceable to runs, limitations and instructions to reproduce |
+| 1 · Setup | Inspect existing work, configure local Python, tests, GitHub Actions, privacy and cloud templates | Verified install, automated checks, architecture and review documents |
+| 2 · Historical data | Check terms and versions first. Collect approved sources, profile, clean and store reproducible snapshots | Source inventory, missingness and reconciliation reports, replay and leakage tests, pipeline review |
+| 3 · Exploration | Examine eligible development data and compare broad predictors after approvals | Candidate register, availability evidence, redundancy analysis and baseline rationale |
+| 4 · Feature discovery | Compare broad, component, combined and opponent-specific inputs. Investigate nonlinear relationships with XGBoost | Time-ordered ablations, recorded search budgets, stability across seasons and rejected candidates |
+| 5 · Predictive modeling | Train conventional and hierarchical feature sets under comparable model families and tuning budgets | Reproducible MLflow runs, parameters, seeds, dependencies and out-of-fold predictions |
+| 6 · Evaluation | Assess calibration, probability loss, classification, uncertainty and leakage. Lock the procedure before final replay | Paired comparisons, sensitivity checks, untouched evaluation and justified model choice |
+| 7 · Publication | Add Supabase migrations, scheduled forecasts and separate hypothetical selection tracking | Access tests, timestamped immutable records, safe retries, reconciled settlements and prospective history |
+| 8 · Dashboard | Build and deploy a read-only Streamlit and Plotly interface | Weekly forecasts, team rankings, matchup factors, trends and paper results traceable to stored records |
+| 9 · Report and audit | Explain the question, sources, exploration, methods, findings, failures, limitations and next research | Final report, reproducibility audit, updated documentation and personal interview notes |
 
-**Current position — Phase 1 is open for discussion.** The foundation is
-complete. The [study proposal](docs/RESEARCH_DESIGN.md) and
-[source review](docs/DATA_SOURCES.md) describe one candidate procedure.
-No protocol has been frozen. Both approvals remain pending. The source
-review used public documentation only.
+## Next decision before Phase 2
 
-## Decisions to resolve in Phase 1
+Start with a local audit of nflverse schedules and play-by-play for the
+candidate 2010–2025 window. Verify usage terms, historical versions and cutoff
+evidence before bulk collection. Check the [source review](docs/DATA_SOURCES.md)
+for the possible gap between a Wednesday forecast and a Thursday archive.
+Expand to team and player statistics, injuries, travel, forecast weather and
+timestamped odds only where coverage and timing support the intended use.
 
-- Should the target be regular-season home wins with ties counted as no win?
-  Would predicting point margin better answer the intended question?
-- Should forecasts freeze 24 hours before each week's first scheduled kickoff?
-  Specify how postponements, neutral sites and cancellations enter the sample.
-- Which historical seasons and sources have credible availability timestamps
-  and revisions? What must be excluded when evidence is missing?
-- How much history should be required, which season stays untouched, and what
-  improvement in log loss would justify additional complexity?
-- Which hierarchy, interaction list, search limits and selection rules should
-  be frozen? Keep hypothetical selection evaluation separate from model choice.
+**Protect 2024 and 2025 from exploration until the split is settled.** This is
+a planning boundary. No data store exists in this checkout to enforce it yet.
+The two alternatives are recorded in the [research design](docs/RESEARCH_DESIGN.md).
+Use coverage metadata for reserved periods without exposing their outcomes.
+If exact source histories cannot be recovered, discuss a shorter common window,
+a longer uniform lag or prospective capture before changing the study.
 
-### Review checkpoint · 2026-12-20
-
-The proposed 2010–2025 window is conditional. The current nflverse archive
-schedule can fall after the weekly deadline. Resolve the fallback policy
-before the Phase 2 audit. If usable coverage differs from the approved design,
-return for review before running any comparison. The
-[draft log entry](docs/EXPERIMENT_LOG.md) records the candidate rules.
+Keep work local until there is a concrete reason to use the existing Databricks
+workspace. Confirm the runtime and costs before starting compute. Keep market
+benchmarking separate from the winner model. Allow zero to three hypothetical
+selections each week with no real wagering.
 
 ## Decision record
 
-| Date (UTC) | Scope and decision | Rationale and cost |
+| Date (UTC) | Decision | Reason and trade-off |
 | --- | --- | --- |
-| 2026-12-20 | Reuse Python 3.14.6 locally. Pin the build backend and Ruff. Use standard library TOML and unittest. | Reproduce the small setup without cloud dependencies. Verify the eventual Databricks runtime separately and lock its dependencies before runs. |
-| 2026-12-20 | Keep reusable Python under `src/`, job orchestration, SQL and the UI in separate directories. | Local tests can exercise the same logic jobs will call. Cross-system contracts and reconciliation need explicit tests. |
-| 2026-12-20 | Keep study settings in a checked draft, approvals in this document and comparisons in the experiment log. | Reviewers can distinguish editable parameters, human decisions and measured evidence. Update linked documents together. |
+| 2026-12-20 | Reuse Python 3.14.6 locally and keep the core package dependency-free | Fast offline checks. Verify Databricks runtime compatibility separately. |
+| 2026-12-20 | Separate portable Python from Databricks jobs, SQL and the dashboard | Local checks can exercise shared logic. Cross-system contracts will need reconciliation. |
+| 2026-12-20 | Keep settings in TOML, decisions here and experiment evidence in the log | An editable draft stays distinct from approved choices and measured results. |
+| 2026-12-20 | Add pytest alongside existing unittest cases and constrain development dependencies | Keep regression coverage while enabling fixtures and parameterized cases. Recheck pins when updating Python. |
+| 2026-12-20 | Provisionally reserve both candidate final seasons | Preserves both study designs at the cost of less development data until review. |
 
-For later decisions, append the context, alternatives, trade-offs, evidence
-and superseded choice. The [architecture](docs/ARCHITECTURE.md) and
-[research design](docs/RESEARCH_DESIGN.md) explain the proposed choices.
+Record the context, alternatives, evidence and superseded choice for future
+changes. See the [architecture](docs/ARCHITECTURE.md) and
+[experiment log](docs/EXPERIMENT_LOG.md) for linked decisions.

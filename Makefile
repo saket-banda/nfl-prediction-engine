@@ -1,6 +1,13 @@
 PYTHON ?= .venv/bin/python
+.DEFAULT_GOAL := check
 
-.PHONY: check test privacy
+.PHONY: install doctor check test privacy
+install:
+	$(PYTHON) -m pip install -c requirements/dev-constraints.txt -e '.[dev]'
+
+doctor:
+	$(PYTHON) scripts/check_environment.py
+
 check: privacy
 	$(PYTHON) -m pip --no-cache-dir check
 	$(PYTHON) -m ruff check src tests scripts
@@ -9,7 +16,7 @@ check: privacy
 	$(MAKE) test
 
 test:
-	$(PYTHON) -m unittest discover -s tests -v
+	$(PYTHON) -m pytest -q
 
 privacy:
 	$(PYTHON) scripts/check_privacy.py

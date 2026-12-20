@@ -1,0 +1,6 @@
+# Indirect dependencies of pytest on the reference macOS and Linux environment.
+# Direct tool versions live in pyproject.toml.
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0

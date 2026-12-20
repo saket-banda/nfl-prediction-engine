@@ -4,6 +4,16 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## Planning update · 2026-12-20 · No run
+
+The nine-phase plan adds an alternative split with validation in 2022–2023
+and final testing in 2024–2025. Keep both 2024 and 2025 outside exploration
+until the owner resolves this choice. The original P01 window below is
+retained for comparison. Its 2024 development period is suspended. The
+[revised proposal](RESEARCH_DESIGN.md) also separates the comparison of
+search strategies from P01's comparison of feature additions. No choice is
+frozen and neither approach has been evaluated.
+
 ## P01 · 2026-12-20 · Draft comparison for review
 
 **Unapproved and unexecuted.** This entry records proposals only. No data

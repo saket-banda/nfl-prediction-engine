@@ -1,24 +1,36 @@
 # Proposed architecture
 
-This is a design for review. No cloud resources, pipelines, model runs, or
-prediction records have been created. Training requires explicit approval of
-both the research methodology and the data pipeline.
+**Phase 1 covers local development and design.** The Python package checks a
+draft configuration. GitHub Actions is configured to run the same checks as
+local development. Setup leaves existing cloud accounts and projects unchanged.
+Ingestion, scheduled jobs, training and deployment belong to later phases.
+Training requires explicit approval of both the
+[research methodology and data pipeline](../PROJECT_PLAN.md).
 
-## How a forecast would travel through the system
+## How data would move through the system
 
-| Stage | Responsibility | Output |
+Keep reusable Python in `src/nfl_prediction_engine/`. Test locally with small,
+synthetic cases. Use thin Databricks tasks to call that package and run
+versioned SQL or PySpark against Delta Lake. Verify that local and distributed
+transformations agree on the same examples before scaling up.
+
+| Proposed Delta layer | What it preserves | Check before proceeding |
 | --- | --- | --- |
-| GitHub and local Python | Version the code, configuration, tests and research decisions. Keep reusable transformations in `src/nfl_prediction_engine/`. | A tested commit and a reproducible environment definition |
-| Databricks and SQL | Jobs in `databricks/` ingest versioned source records. SQL in `sql/` standardizes identifiers, checks quality and assembles historical snapshots. | One feature row per game and forecast cutoff, with source lineage |
-| Python and MLflow | After approval, fit transformations and models on past training data only. Track the code revision, environment, configuration, snapshot, split boundaries, seed, artifacts and measured scores for each run. | A traceable model version and its evaluation record |
-| Python scoring job | Apply a frozen model and its fitted transformations to the eligible snapshot. Record each forecast before its game and apply a versioned hypothetical selection rule. | Timestamped predictions and selection decisions in Supabase |
-| Settlement job and Streamlit | When verified results arrive, append outcomes and evaluate prior decisions. The dashboard in `dashboard/` reads restricted views. | Reproducible histories of forecasts, decisions and results |
+| Bronze | Source versions from [nflverse and other reviewed feeds](DATA_SOURCES.md), with retrieval metadata | Confirm identity, checksum and availability evidence. |
+| Silver | Standardized games, teams and plays, retaining revisions and separate outcomes | Validate identifiers, timestamps, duplicates, missingness and join counts. |
+| Gold | Pregame features keyed by game and UTC cutoff within a versioned snapshot | Require one row per key and trace each input to a version available in time. |
 
-Databricks keeps repeatable batch processing separate from the small, frequent
-reads served by Supabase. A single warehouse would simplify synchronization.
-Using two stores adds a reconciliation step, so each publish should compare
-record IDs and counts against the source run. Keep raw data in the warehouse.
-Keep notebooks thin so the same Python logic can be tested locally.
+After approval, fit learned transformations and models inside training folds.
+Link each MLflow run to the code revision, environment, configuration, snapshot,
+fold boundaries, seeds, model artifacts and measured scores. Use the same
+eligible game snapshots for competing approaches.
+
+For future scheduled forecasts, freeze the eligible snapshot after quality
+checks, score with the recorded model and publish forecasts to Supabase.
+Run paper selections separately and settle them only after verified results
+arrive. A second store keeps dashboard reads independent of batch processing,
+but requires reconciliation. Compare published IDs and counts with the source
+run before showing a completed batch. Keep raw data in Delta Lake.
 
 ## What was knowable at the cutoff?
 
@@ -45,13 +57,15 @@ corrections as new versions.
 
 ## Supabase history and access
 
-These are candidate record types. The target, cutoff, selection rule and
-settlement conventions still need review.
+These are candidate PostgreSQL records. The target, cutoff, selection rule
+and settlement conventions still need review.
 
 | Record | Fields needed to reconstruct a decision |
 | --- | --- |
+| Team and game | Stable team IDs, game ID, season, week, opponents and schedule revision |
 | Prediction | ID, game, target, live or replay mode, cutoff, scheduled kickoff, generation time, snapshot ID, MLflow run and model version, predicted value |
-| Hypothetical selection | ID, prediction ID, decision time, rule version, inputs as observed and their timestamps, choice or explicit pass |
+| Market snapshot | ID, game, source, market, side, line if applicable, price, observation and availability times |
+| Hypothetical selection | ID, prediction ID, market snapshot ID if available, decision time, rule version, rank, choice or explicit pass |
 | Outcome | ID, game, source revision, observed time, verified result |
 | Settlement | Selection ID, outcome ID, scoring rule version, settlement time, computed result |
 
@@ -62,7 +76,13 @@ duplicate a decision. Flag conflicting retries. Corrections append a revision
 linked to its predecessor and trigger a new settlement without changing the
 original decision.
 
+Each paper selection needs a quote available by the decision cutoff. A later
+price cannot replace that quote. Rank up to three qualifying selections per
+week. Allow none when evidence is insufficient. Evaluate selections separately
+from forecast accuracy and calibration. No real wagers are placed.
+
 Allow jobs to insert only the records they own. Deny updates and deletes to
-application roles. Give Streamlit read-only views that separate live forecasts
-from replays and expose pending results explicitly. Keep credentials in local
-or managed secret storage, outside Git, browser code, and experiment logs.
+application roles. Give the Streamlit and Plotly dashboard read-only views
+that separate live forecasts from replays and expose pending results explicitly.
+Keep credentials in local or managed secret storage, outside Git, browser
+code and experiment logs.

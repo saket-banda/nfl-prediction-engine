@@ -4,7 +4,10 @@ private_notes/
 # Credentials and per-machine settings
 .env
 .env.*
-!.env.example
+!/.env.example
+*.pem
+*.key
+config/local.toml
 .streamlit/secrets.toml
 .databrickscfg
 .databricks/
@@ -29,6 +32,9 @@ htmlcov/
 /mlruns/
 /mlartifacts/
 /mlflow.db*
+/spark-warehouse/
+/metastore_db/
+/derby.log
 .ipynb_checkpoints/
 
 # Editors and OS
