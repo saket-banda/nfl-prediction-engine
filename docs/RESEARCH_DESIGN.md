@@ -119,9 +119,11 @@ changes. Fixing one window avoids selecting a lucky lookback by score.
   allowed on defense. Pool yards and attempts across the window. This weights
   plays equally and can give a high-volume game more influence.
 - Use recorded pass and run categories, downs 1–4, with valid yardage. Exclude
-  no-plays, spikes, kneels and conversion attempts. Check sacks and scrambles
-  against the [play dictionary](https://nflverse.github.io/dictionary/#pbp)
-  across seasons before freezing the mapping.
+  deleted events, no-plays, spikes, kneels and conversion attempts. The
+  [Phase 2B draft](DATA_CONTRACTS.md) counts sacks with pass plays and
+  scrambles with runs, resolving contradictory flags before aggregation.
+  This measures net yards per recorded play in each family. Estimating
+  efficiency per designed dropback would require a different definition.
 - Include neutral site and each side's rest days since its previous game,
   capped at 14 to limit offseason influence. Audit missing core games or fields
   across all arms together. Do not substitute future records.

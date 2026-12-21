@@ -5,7 +5,7 @@
 - Start with PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
   docs/EXPERIMENT_LOG.md. Work on the current milestone incrementally.
 - Use the nine phases in PROJECT_PLAN.md. Phase 2 currently covers the
-  local nflverse audit. Inspect existing platform projects before
+  local nflverse audit, cleaning rules and snapshot design. Inspect existing platform projects before
   any changes and obtain permission before incurring costs.
 - Keep both 2024 and 2025 out of development until the holdout is resolved.
   Keep coverage audits separate from final outcomes and performance.
@@ -51,8 +51,8 @@
    `git ls-files -- private_notes/` is empty. Stage only intended public paths.
    Run `git diff --cached --check`, review the staged diff and run `make privacy`.
    Keep both hooks enabled locally. Never bypass them for project work.
-5. Commit verified milestones descriptively. Audit outgoing history before
-   pushing to GitHub. Avoid rewriting shared history. Confirm the published
-   branch points to the verified commit.
+5. Commit each verified milestone descriptively. Audit outgoing history,
+   push each milestone to its GitHub branch and verify the remote commit
+   before proceeding. Avoid rewriting shared history.
 6. Summarize what changed, why it matters, what to understand and which
    decisions need the owner's input.

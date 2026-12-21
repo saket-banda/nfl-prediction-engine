@@ -1,6 +1,6 @@
 # Proposed architecture
 
-**Phase 2A runs locally.** The package verifies a pinned schedule and 14
+**Phase 2 runs locally.** The package verifies a pinned schedule and 14
 development play files, then writes aggregate quality and weekly timing
 reports with Polars. An optional Python script calls base R to read dated
 RDS files for version comparisons. See the [audit](NFLVERSE_AUDIT.md). GitHub Actions runs
@@ -35,6 +35,10 @@ but requires reconciliation. Compare published IDs and counts with the source
 run before showing a completed batch. Keep raw data in Delta Lake.
 
 ## What was knowable at the cutoff?
+
+The [Phase 2B table design](DATA_CONTRACTS.md) specifies snapshot keys,
+cleaning precedence and how live capture differs from documented replay.
+An offline selector tests these decisions on synthetic event metadata.
 
 Use UTC throughout. Each source version needs a stable key, event time,
 evidence of when it became available, ingestion time, and a snapshot ID.

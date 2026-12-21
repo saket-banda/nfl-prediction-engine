@@ -4,6 +4,16 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A02 · 2026-12-21 · Play definitions and version tests
+
+Ran `make audit` and `make play-review` with the [A01 files](../config/nflverse_audit.json).
+The [proposed rules](DATA_CONTRACTS.md) retained 456,018 of 643,377 events.
+All 13 overlapping flags were counted once. Checking deletion status removed
+one more record than the A01 diagnostic. Test fixtures covered late updates,
+retrieval after publication, missing history, conflicting retries and ties.
+The version selector uses supplied evidence. No production snapshots, model
+runs, holdout records or outcome-based choices were involved.
+
 ## A01 · 2026-12-20 · Data audit only
 
 The [source audit](NFLVERSE_AUDIT.md) used the [development manifest](../config/nflverse_audit.json)

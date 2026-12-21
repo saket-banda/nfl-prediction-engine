@@ -4,7 +4,7 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 2 · Source audit underway.** The first [nflverse audit](docs/NFLVERSE_AUDIT.md)
+**Phase 2B · Reviewing historical data.** The first [nflverse audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs and compared three archived play files. Historical
 forecast availability remains unverified. The 2024 and 2025 seasons are
 reserved. Both approvals are pending and no models have been fitted.
@@ -54,6 +54,7 @@ make privacy                              # Audit the index and local refs
 ```sh
 make audit-fetch   # curl downloads missing development files, about 301 MB
 make audit         # Offline reconciliation and archive timing reports
+make play-review   # Offline event classification and exceptions
 ```
 
 The fetcher checks the draft boundary and verifies file sizes and hashes.
@@ -64,6 +65,11 @@ evidence in `artifacts/nflverse_windows.csv`. Read the
 [interpretation and limitations](docs/NFLVERSE_AUDIT.md) before using the data.
 The [optional version comparison](docs/NFLVERSE_AUDIT.md#evidence-and-reproduction)
 uses base R to read historical RDS files and writes `artifacts/nflverse_candidates.csv`.
+
+Read the [draft cleaning rules and versioned pipeline](docs/DATA_CONTRACTS.md).
+The play review writes per-season counts to `artifacts/nflverse_play_review.csv`
+and a limited exception list to `artifacts/nflverse_play_exceptions.csv`.
+The snapshot selector has only been exercised with synthetic inputs.
 
 ## Review the study
 
