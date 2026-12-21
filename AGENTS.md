@@ -5,13 +5,18 @@
 - Start with PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
   docs/EXPERIMENT_LOG.md. Work on the current milestone incrementally.
 - Use the nine phases in PROJECT_PLAN.md. Phase 2 currently covers the
-  local nflverse audit, cleaning rules and snapshot design. Inspect existing platform projects before
-  any changes and obtain permission before incurring costs.
+  local nflverse audit, source verification and snapshot design. Inspect
+  existing platform projects before changes and obtain permission before
+  incurring costs.
 - Keep both 2024 and 2025 out of development until the holdout is resolved.
   Keep coverage audits separate from final outcomes and performance.
   Preserve the restricted manifest and pinned schedule. Do not use a current
   all-season schedule or silently refresh changed assets. Run `make audit`
   against the verified cache when changing the audit.
+- Keep the 24-hour weekly cutoff. A commit date alone cannot establish
+  public availability. Verify the exact published revision and keep later
+  comparison files separate. Leave consequential research choices with
+  competing trade-offs to the owner before changing the design.
 - Do not train, fit preprocessing, search features against outcomes or tune
   until the owner explicitly approves both methodology and data pipeline.
   Record each approval against the reviewed revision in PROJECT_PLAN.md.

@@ -1,6 +1,8 @@
 # Which NFL information can we use?
 
-**Phase 2B update · 2026-12-21.** See the [measured audit](NFLVERSE_AUDIT.md)
+**Phase 2C update · 2026-12-21.** The [source pilot](SOURCE_VERIFICATION.md)
+matched six public push events for three weeks and records licensing limits.
+See the [measured audit](NFLVERSE_AUDIT.md)
 for 2010–2023 coverage and join discrepancies. The [weekly comparison](HISTORICAL_COVERAGE.md)
 checks processed RDS contents, raw JSON filenames and older file revisions.
 Keep those evidence levels distinct. A filename alone cannot qualify a

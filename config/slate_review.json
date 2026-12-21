@@ -1,0 +1,29 @@
+[
+  {
+    "season": 2022,
+    "week": 2,
+    "cutoff": "2022-09-15T00:15:00+00:00",
+    "schedule_commit": "fa8487dfa371201ab3c37abf60b22271a001b394",
+    "committed_at": "2022-09-15T00:05:12Z",
+    "bytes": 1824058,
+    "sha256": "383a8038e6d67dede6d87840edf5d850bd2a65cb161da4ee23c57c25eef92f68"
+  },
+  {
+    "season": 2023,
+    "week": 13,
+    "cutoff": "2023-11-30T01:15:00+00:00",
+    "schedule_commit": "2a5bb2e4d81a279ce27aa02dabe0a1ddddbc359a",
+    "committed_at": "2023-11-30T00:55:11Z",
+    "bytes": 1935271,
+    "sha256": "73be1c27cc8456abf50ef9b5ed7137215cb09f3610e0de94e5e53098938b1b2f"
+  },
+  {
+    "season": 2023,
+    "week": 16,
+    "cutoff": "2023-12-21T01:15:00+00:00",
+    "schedule_commit": "120c2d25af26dd68b25753e91f5a0ad4ce080077",
+    "committed_at": "2023-12-21T01:05:10Z",
+    "bytes": 1940407,
+    "sha256": "f22a76bf8b159e2eb7f98372c0c10da678a6a5492cdc3f3a97881ebf2edaac4f"
+  }
+]

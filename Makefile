@@ -36,3 +36,14 @@ history-fetch:
 
 history:
 	$(PYTHON) -m nfl_prediction_engine.history
+
+.PHONY: slate-fetch slate-review verify-pushes
+slate-fetch:
+	$(PYTHON) -m nfl_prediction_engine.slate_review --fetch
+
+slate-review:
+	$(PYTHON) -m nfl_prediction_engine.push_evidence
+	$(PYTHON) -m nfl_prediction_engine.slate_review
+
+verify-pushes:
+	$(PYTHON) -m nfl_prediction_engine.push_evidence --download

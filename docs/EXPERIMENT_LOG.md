@@ -4,6 +4,18 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A04 · 2026-12-21 · Public events and prior results
+
+On the A03 baseline `01ebc5d`, selected 2022 W2 and 2023 W13 and W16 to
+cover an early week, a gap and a timely processed comparison. The
+[pilot](SOURCE_VERIFICATION.md) verified six public pushes by the 24-hour
+deadlines using the [pinned event inventory](../config/push_evidence.csv).
+Rescanned six local GH Archive hours with the push evidence module.
+For 2023 W13 the 01:05 commit lacked a matching push in its hour. Used
+the corroborated 00:55 revision. Ran `make slate-review`. All 45 target
+fixtures were unscored. All 1,234 prior result checks matched, covering
+767 distinct games. No season approval, training or holdout access.
+
 ## A03 · 2026-12-21 · Weekly source coverage and reporting delay
 
 Ran `make history` after the [A02 cleaning rules](DATA_CONTRACTS.md) at
