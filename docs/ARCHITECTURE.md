@@ -3,7 +3,9 @@
 **Phase 2 runs locally.** The package verifies a pinned schedule and 14
 development play files, then writes aggregate quality and weekly timing
 reports with Polars. An optional Python script calls base R to read dated
-RDS files for version comparisons. See the [audit](NFLVERSE_AUDIT.md). GitHub Actions runs
+RDS files for version comparisons. The [history check](HISTORICAL_COVERAGE.md)
+reads Git trees without retrieving raw game files. These timing screens
+cannot populate the selector's verified evidence field. GitHub Actions runs
 offline checks using synthetic fixtures. Raw data stays in the ignored local
 cache. No Databricks or Supabase resources have been provisioned by this work.
 Training requires explicit approval of both the

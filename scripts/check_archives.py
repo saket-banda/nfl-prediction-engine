@@ -4,7 +4,6 @@ import argparse
 import csv
 import json
 import re
-import subprocess
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -13,12 +12,7 @@ import polars as pl
 
 from nfl_prediction_engine.audit import COMPARE_FIELDS, compare_versions, read_schedule, timing
 from nfl_prediction_engine.audit_inputs import CACHE, cache_file, prepare_inputs
-
-RDS_FIELDS = """
-args <- commandArgs(trailingOnly=TRUE)
-d <- readRDS(args[1])
-write.csv(d[d$season_type == 'REG', args[-1]], row.names=FALSE)
-"""
+from nfl_prediction_engine.rds import read_regular_plays
 
 
 def check_snapshot(record: dict, schedule: pl.DataFrame, *, fetch: bool) -> dict:
@@ -61,10 +55,7 @@ def check_snapshot(record: dict, schedule: pl.DataFrame, *, fetch: bool) -> dict
         raise ValueError("Game slate changed after forecast cutoff.")
 
     fields = ["season", "week", "game_id", "play_id", *COMPARE_FIELDS]
-    command = ["Rscript", "--vanilla", "-e", RDS_FIELDS, str(root.with_suffix(".rds")), *fields]
-    keys = pl.read_csv(
-        subprocess.check_output(command), null_values="NA", infer_schema_length=None
-    )
+    keys = read_regular_plays(root.with_suffix(".rds"), fields)
     modern = pl.read_parquet(
         CACHE / f"play_by_play_{year}.parquet", columns=[*fields, "season_type"]
     ).filter(

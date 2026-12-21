@@ -1,7 +1,10 @@
 # Which NFL information can we use?
 
-**Phase 2A update · 2026-12-20.** See the [measured audit](NFLVERSE_AUDIT.md)
-for 2010–2023 coverage, join discrepancies and the weekly archive screen.
+**Phase 2B update · 2026-12-21.** See the [measured audit](NFLVERSE_AUDIT.md)
+for 2010–2023 coverage and join discrepancies. The [weekly comparison](HISTORICAL_COVERAGE.md)
+checks processed RDS contents, raw JSON filenames and older file revisions.
+Keep those evidence levels distinct. A filename alone cannot qualify a
+historical snapshot for model inputs.
 The original source review below describes the evidence still needed for
 the [study design](RESEARCH_DESIGN.md). The pipeline is unapproved.
 

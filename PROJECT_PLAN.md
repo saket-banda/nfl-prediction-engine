@@ -1,6 +1,6 @@
 # NFL prediction engine · Project plan
 
-**Phase 2B in progress · Draft cleaning and version rules tested.** The
+**Phase 2B complete · Phase 2 remains in progress.** The
 [2010–2023 audit](docs/NFLVERSE_AUDIT.md) reconciled schedules and plays.
 The available archive evidence is insufficient for the proposed historical
 forecast replay. No modeling, calibration or performance evaluation has run.
@@ -42,14 +42,17 @@ outcome-driven feature discovery or tuning until both approvals are recorded.**
 
 The [cleaning and version review](docs/DATA_CONTRACTS.md) accounts for the
 13 overlapping flags, preserves historical team codes and excludes one
-deleted pass. Synthetic tests exercise whole-version selection. The remaining
-steps are below.
+deleted pass. Synthetic tests exercise whole-version selection. The
+[coverage audit](docs/HISTORICAL_COVERAGE.md) checked 29 processed versions,
+71 raw file listings and older seasonal revision dates.
 
-1. Look for other historical snapshots and assess a consistent reporting
-   lag, including Week 1. The three archived slates matched their earlier
-   schedules, but individual plays differed from the current versions.
-2. Check older archives for differences in the fields needed by the cleaning
-   rules. Keep revised data separate from replay evidence.
+## Proposed Phase 2C · Verify the raw source before adoption
+
+1. Check permitted use and independent availability evidence for raw
+   revisions, schedules and results. Keep the 24-hour deadline unchanged.
+2. If appropriate, inspect a small development-only sample of raw games.
+   Test completeness and the mapping to the proposed cleaning fields.
+   Keep revised data separate from replay evidence.
 3. Review whether to narrow the replay or use a separately labeled
    retrospective study plus prospective collection. Confirm before changing
    the forecast deadline or treating revised data as study inputs.
@@ -62,6 +65,7 @@ timestamped odds only where coverage and timing support the intended use.
 
 **Protect 2024 and 2025 from exploration until the split is settled.** The
 audit fetcher allows only 2010–2023 play files and a pre-holdout schedule.
+Raw repository inspection uses a pinned pre-holdout Git history without file contents.
 The two alternatives are recorded in the [research design](docs/RESEARCH_DESIGN.md).
 Use coverage metadata for reserved periods without exposing their outcomes.
 If exact source histories cannot be recovered, discuss a shorter common window,
@@ -84,6 +88,7 @@ selections each week with no real wagering.
 | 2026-12-20 | Audit individual nflverse assets locally with Polars, a pinned schedule and verified hashes | Avoid loading reserved seasons or starting cloud compute. A modern historical file cannot by itself prove availability at the time of a game. |
 | 2026-12-20 | Keep the 24-hour deadline under review | Even the wider pre-kickoff archive screen missed 8 of 34 weeks. Changing timing alone leaves gaps. |
 | 2026-12-21 | Draft one disposition per play and select whole source versions | Avoid double-counting overlapping flags or mixing corrections from different releases. Strict checks can leave a week unavailable. |
+| 2026-12-21 | Keep the 24-hour deadline and latest week in the draft | Holding the latest week back still leaves 8 of 36 processed windows uncovered. Check the raw repository before accepting older information. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

@@ -4,6 +4,19 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A03 · 2026-12-21 · Weekly source coverage and reporting delay
+
+Ran `make history` after the [A02 cleaning rules](DATA_CONTRACTS.md) at
+`cbab455`. The [weekly audit](HISTORICAL_COVERAGE.md) inspected 29
+[RDS archives](../config/nflverse_history.csv). All passed the field and
+play key checks. Including both Week 1 openers gave 5/36 processed candidates
+at the draft deadline and 28/36 when omitting the last in-season week.
+The 2020–2023 raw Git trees contained the required filenames in 64/71 weeks.
+[Older file commit dates](../config/legacy_play_revisions.csv) fit 45/65
+in-season windows. The screens differ in scope and evidence. Keep the
+draft cutoff and seek independent publication evidence. Repeated reports
+matched byte-for-byte. No training, holdout analysis or protocol change.
+
 ## A02 · 2026-12-21 · Play definitions and version tests
 
 Ran `make audit` and `make play-review` with the [A01 files](../config/nflverse_audit.json).

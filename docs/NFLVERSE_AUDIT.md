@@ -164,6 +164,10 @@ Review source-specific terms again before redistributing any underlying data.
 
 ## Next recommendation
 
+The [Phase 2B follow-up](HISTORICAL_COVERAGE.md) now covers the Week 1
+and reporting delay checks. The [cleaning review](DATA_CONTRACTS.md)
+addresses the overlapping play flags. The original recommendation follows.
+
 Retain the 24-hour deadline for now. Seek other historical versions and
 check whether a consistent reporting lag could improve coverage, including
 Week 1. Review the 13 ambiguous plays. If reconstruction

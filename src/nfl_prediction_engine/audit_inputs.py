@@ -53,11 +53,10 @@ def verify(path: Path, metadata: dict) -> None:
 def cache_file(target: Path, url: str, metadata: dict, *, fetch: bool) -> None:
     if not target.exists():
         if not fetch:
-            command = (
-                ".venv/bin/python scripts/check_archives.py --fetch"
-                if target.parent.name == "candidates"
-                else "make audit-fetch"
-            )
+            command = {
+                "candidates": ".venv/bin/python scripts/check_archives.py --fetch",
+                "history": "make history-fetch",
+            }.get(target.parent.name, "make audit-fetch")
             raise FileNotFoundError(f"Missing {target.name}. Run {command} first.")
         target.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=target.parent) as tmp:

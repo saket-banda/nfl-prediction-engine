@@ -21,7 +21,7 @@ test:
 privacy:
 	$(PYTHON) scripts/check_privacy.py
 
-.PHONY: audit-fetch audit play-review
+.PHONY: audit-fetch audit play-review history history-fetch
 audit-fetch:
 	$(PYTHON) -m nfl_prediction_engine.audit_inputs
 
@@ -30,3 +30,9 @@ audit:
 
 play-review:
 	$(PYTHON) -m nfl_prediction_engine.play_review
+
+history-fetch:
+	$(PYTHON) -m nfl_prediction_engine.history --fetch
+
+history:
+	$(PYTHON) -m nfl_prediction_engine.history
