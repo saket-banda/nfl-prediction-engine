@@ -1,16 +1,22 @@
 # NFL prediction engine · Project plan
 
-**Phase 2G in progress · Phase 2 remains open.** The [local pipeline](docs/PIPELINE.md)
+**Phase 2G complete · Phase 2 remains open.** The [local pipeline](docs/PIPELINE.md)
 has a reproducible, revised 2010–2023 dataset. No complete season is verified
 for historical replay. No modeling, calibration or performance evaluation has run.
 
 ## Current handoff
 
-Phase 2F found 19 exact matches in 45 games. Phase 2G freezes revised rules
-and 29 additional games before comparison. Run both audits next. Keep the
-24-hour deadline, 2024–2025 reservation and both approval gates. The owner
-still needs to select a development calendar. See the [roadmap](#roadmap)
-for all nine phases.
+**Phase 2G · Parser review complete.** [A13](docs/PIPELINE_REVIEW.md#phase-2g-parser-review)
+matched 41/45 familiar games and 24/29 newly checked games. Five new games
+remain unsupported. All three historical replay windows remain blocked.
+See the [roadmap](#roadmap) for deliverables across all nine phases.
+
+**Next proposed checkpoint · Phase 2H.** Obtain the owner's choice of
+development calendar below. Document the split and compare its weekly keys
+against the timing audit. Prepare a pipeline review listing eligible sources,
+unresolved replay gaps and limits on deployment claims. Decide whether to
+extend the raw audit before scaling it. Preserve the 24-hour cutoff, reserved
+2024–2025 seasons and both approval gates. Phase 3 waits for explicit approval.
 
 **New chat prompt**
 
@@ -113,8 +119,17 @@ The paired audit checked all 241 weeks. The [expanded coverage audit](docs/PIPEL
 found evidence of completion for 39 of 45 additional games. Only 19 matched
 all audited play fields. All three pilot windows remain blocked.
 
-**Next owner decision.** Compare 2017–2023 with 2022–2023 as the main
-development evaluation window. Both options preserve the holdout.
+## Phase 2G · Parser review
+
+Freeze commit `c055eb1` preceded retrieval. A13 repeated A11 unchanged,
+then checked revised rules on both samples. See the [experiment log](docs/EXPERIMENT_LOG.md).
+The checks establish no prediction performance.
+
+**Next owner decision.** Choose 2017–2023 (122 weeks, 1,839 games) or
+2022–2023 (36 weeks, 543 games) for main development evaluation. We recommend
+the longer period for more weekly comparisons with a prespecified recent
+breakdown to examine changing conditions. The shorter period emphasizes
+recency. Its overlap prevents an independent confirmation.
 
 ## Remaining Phase 2 work
 
@@ -122,9 +137,9 @@ Resolve the final split before exploration. Keep both 2024 and 2025
 reserved meanwhile. Review data scope, sources and the procedure
 separately before approving the pipeline and methodology.
 
-Before scaling raw data collection, review source scope and test a new
-parser version against an independent development sample. Record gaps by season and
-weekly deadline. Review the pipeline and methodology before training.
+Before scaling raw collection, review permitted uses and unresolved cases.
+Freeze any further repairs before testing on additional unseen games.
+Record gaps by season and weekly deadline.
 
 Expand to team and player statistics, injuries, travel, forecast weather and
 timestamped odds only where coverage and timing support the intended use.
@@ -164,6 +179,7 @@ selections each week with no real wagering.
 | 2026-12-22 | Rehearse candidate splits using IDs and require complete result joins | Compare coverage before viewing performance. An incomplete or misdated result feed must not silently change the study population. |
 | 2026-12-22 | Owner chose Option C after `856a7c1` | Preserve recency and measure dependence on the latest week. The sensitivity analysis requires a second run under the same design and cannot replace missing replay evidence. |
 | 2026-12-22 | Keep the frozen 45-game audit separate from future parser revisions | Repairs informed by these games require new independent examples. Completion and play agreement are different checks. |
+| 2026-12-22 | Keep A13 diagnostic only and retain all unsupported games | Dropping difficult cases would inflate agreement. The two new weeks share source revisions with the regression sample. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

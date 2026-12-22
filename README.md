@@ -4,7 +4,7 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 2F complete · Phase 2 remains open.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 2G complete · Phase 2 remains open.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
@@ -139,9 +139,13 @@ The [pipeline review](docs/PIPELINE_REVIEW.md) records 19 complete matches,
 five play-key disagreements and 21 games that stopped earlier. All three
 forecast windows remain blocked.
 
+For Phase 2G, run `make parser-fetch` once after the coverage setup and
+`make parser-review` offline. The [revised parser](docs/PIPELINE_REVIEW.md#phase-2g-parser-review)
+matched 24 of 29 new games. Keep the diagnostic CSV local.
+
 ## Review the study
 
-1. [Project plan](PROJECT_PLAN.md) records milestones, decisions and approvals.
+1. [Project plan](PROJECT_PLAN.md) opens with the current handoff and [phase deliverables](PROJECT_PLAN.md#roadmap).
 2. [Research design](docs/RESEARCH_DESIGN.md) proposes a weekly home-win
    forecast, four feature sets and an out-of-sample comparison.
 3. [Source review](docs/DATA_SOURCES.md) explains how to check which data

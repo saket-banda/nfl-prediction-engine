@@ -144,3 +144,33 @@ A practical choice is to use the longer window as the main development
 comparison and predeclare a recent-period breakdown. The overlapping
 breakdown cannot serve as an independent validation set. Neither option
 opens the 2024–2025 holdout.
+
+## Phase 2G parser review
+
+Freeze `c055eb1` fixed the v2 rules and the 29-game manifest before retrieval.
+Use the same nflverse revisions and local-use limits as A11. Verify the
+schedule, public push, raw Git objects and processed archive separately.
+The processed data serve only as a comparison, including late revisions.
+One exact game requires a nonempty match on every retained play ID, down,
+possession, disposition and yards. A raw completion bound is a separate test.
+
+| Source season and week | Forecast week | Sample | Exact | Disagree | Unsupported |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 2022 W1 | 2 | Regression | 12 | 2 | 1 |
+| 2023 W12 | 13 | Regression | 14 | 0 | 1 |
+| 2023 W15 | 16 | Regression | 15 | 0 | 0 |
+| 2023 W11 | 13 | New | 13 | 0 | 1 |
+| 2023 W14 | 16 | New | 11 | 0 | 4 |
+
+All 74 files passed the revised terminal and publication checks. Including
+each original pilot game, confirmed prior result keys were 16/288, 30/451
+and 31/495 at the respective deadlines. No window qualifies for replay.
+Week 11 and 14 files were checked at Weeks 13 and 16 respectively. This
+does not establish availability a week earlier.
+
+Post-audit inspection found unspecified completions, mismatched event types
+and offensive stats, and a rejected rush among the new failures. Leave these
+unresolved in v2. The two new weeks are disjoint from A11 but share its
+archive history. Exact agreement with a processed file cannot establish
+ground truth. Repeat with the README commands. The local per-game file
+is `artifacts/parser_review.csv`. Blank play counts indicate no exact match.

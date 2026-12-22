@@ -85,12 +85,23 @@ def get_file(row: dict, *, fetch: bool) -> Path:
     """Require an exact reviewed manifest row, even when invoked outside the CLI."""
     if row not in sample():
         raise ValueError("Only the frozen development sample may be retrieved.")
+    return _verified_file(row, fetch=fetch)
+
+
+def _verified_file(row: dict, *, fetch: bool) -> Path:
+    if fetch and row not in sample():
+        from .parser_review import samples
+
+        if row not in samples()[1]:
+            raise ValueError("Unreviewed game download.")
     path = STORE / f"{row['game_id']}.json.gz"
     if path.exists():
         check_blob(path, row["git_blob"])
         return path
     if not fetch:
-        raise FileNotFoundError(f"Missing {path.name}. Run make coverage-fetch.")
+        raise FileNotFoundError(
+            f"Missing {path.name}. Run make coverage-fetch for A11 or make parser-fetch for A13."
+        )
     url = (
         f"https://raw.githubusercontent.com/nflverse/nflfastR-raw/{row['revision']}"
         f"/raw/{row['season']}/{path.name}"

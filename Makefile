@@ -80,3 +80,10 @@ coverage-fetch:
 
 coverage-audit:
 	$(PYTHON) -m nfl_prediction_engine.coverage_audit
+
+.PHONY: parser-fetch parser-review
+parser-fetch:
+	$(PYTHON) -c 'from nfl_prediction_engine.parser_review import fetch; fetch()'
+
+parser-review:
+	$(PYTHON) -m nfl_prediction_engine.parser_review

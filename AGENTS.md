@@ -91,3 +91,6 @@ Distinguish a finished subphase from a finished major phase. After verifying tes
 notes, commits and the GitHub revision for a completed major phase, explicitly
 tell the owner to start a new chat and give a restart prompt. Keep debugging in
 the current chat when practical. A new chat never grants research approval.
+
+For Phase 2G preserve the A12 sample and v2 rules. Repeat `make parser-review`
+on parser audit changes. Both A11 and A13 are now familiar examples.

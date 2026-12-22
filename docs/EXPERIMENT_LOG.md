@@ -242,3 +242,14 @@ Use exact equality of nonempty eligible key sets and disposition, down,
 possession and yards for every key. Count failures in the game denominator.
 Report completion separately. These games share seasons and sources with
 development examples. No general accuracy claim or replay admission follows.
+
+## A13 · Phase 2G comparison · 2026-12-22 UTC
+
+Starting at `c055eb1`, ran `make coverage-audit`, `make parser-fetch` and
+`make parser-review`. The original audit reproduced 19/45 exact games.
+V2 matched 41/45 on the examples used for repair, with two disagreements
+and two unsupported games. On the preselected new sample it matched 24/29,
+with five unsupported games. The [per-week review](PIPELINE_REVIEW.md#phase-2g-parser-review)
+records remaining coverage gaps. Two offline runs produced identical CSV
+hashes. No parser changes followed inspection. No fitting, prediction,
+model comparison, MLflow run or change to replay eligibility.

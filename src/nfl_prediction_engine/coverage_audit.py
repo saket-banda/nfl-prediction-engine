@@ -69,7 +69,7 @@ def comparison(path: Path, game_id: str, reference: pl.DataFrame) -> dict:
     )
 
 
-def comparator(season: int, week: int) -> tuple[pl.DataFrame, dict]:
+def comparator(season: int, week: int, *, lag: int = 1) -> tuple[pl.DataFrame, dict]:
     tag = raw_pilot.COMPARISONS[season, week]
     with HISTORY.open() as f:
         [record] = [row for row in csv.DictReader(f) if row["archive"] == tag]
@@ -78,7 +78,7 @@ def comparator(season: int, week: int) -> tuple[pl.DataFrame, dict]:
     plays = read_regular_plays(path, REVIEW_FIELDS)
     if set(plays["season"]) != {season}:
         raise ValueError("Comparator season mismatch.")
-    return classify_plays(plays.filter(pl.col("week") == week - 1)), record
+    return classify_plays(plays.filter(pl.col("week") == week - lag)), record
 
 
 def diagnostics(game: dict, game_id: str, reference: pl.DataFrame, status: str) -> list[dict]:

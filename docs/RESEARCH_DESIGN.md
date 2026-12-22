@@ -1,9 +1,15 @@
 # Can finer football statistics improve next week's forecasts?
 
-**Phase 1 discussion draft · Updated in Phase 2F.** The owner retained
+**Phase 1 discussion draft · Updated in Phase 2G.** The owner retained
 the 24-hour cutoff and reserved 2024–2025. Both approvals remain pending.
 The [source pilot](SOURCE_VERIFICATION.md) tested three deadlines. No
 model was fit and there are no predictive results.
+
+The [parser audit](PIPELINE_REVIEW.md#phase-2g-parser-review) checks data
+agreement. Games from the same two weeks can share teams and data issues.
+Avoid treating these observations as independent random draws. Excluding
+failed games could preferentially remove unusual plays and distort the
+distribution of features. Keep incomplete windows blocked.
 
 The owner chose [Option B](SOURCE_VERIFICATION.md#decision-for-the-owner).
 For the retrospective comparison, give all methods the same revised files
