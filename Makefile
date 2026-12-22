@@ -69,3 +69,7 @@ validation-audit:
 .PHONY: fold-audit
 fold-audit:
 	$(PYTHON) -m nfl_prediction_engine.fold_audit
+
+.PHONY: timing-audit
+timing-audit:
+	$(PYTHON) -m nfl_prediction_engine.timing

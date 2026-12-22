@@ -75,13 +75,39 @@ rules gave exactly the same keys at every season opener. An initial trial
 incorrectly removed the previous season's finale at Week 1. The corrected
 rule has a regression test.
 
-**Recommendation for owner review.** Keep W−1 as the primary retrospective
-rule to preserve recent form. Predeclare W−2 as a sensitivity check across
-all arms to measure dependence on the latest week. For a clean delay test,
-apply the same lag to prior-game inputs and eligible fitting outcomes.
-Only the outcome key counts were checked here. Neither rule recovers
-missing publication histories or eliminates all revision bias. No lag has
-been selected based on performance.
+### Option C
+
+**A10 · Adopted by the owner on 2026-12-22 UTC after `856a7c1`.**
+Use W−1 as primary and W−2 for sensitivity. Neither recovers missing
+publication histories or eliminates all revision bias. The sensitivity
+analysis measures dependence on recent information. It cannot isolate
+the effect of late corrections because it also removes legitimate news.
+
+Run `make timing-audit` after ingestion. The [SQL views](../sql/local/timing.sql)
+apply one policy to play and result keys. The [Python audit](../src/nfl_prediction_engine/timing.py)
+compares membership with the earlier calendar, enforces one target per
+game and policy, and records counts, key hashes, snapshot and SQL digest
+in `artifacts/retrospective_timing.csv`. No scores enter this report.
+
+| Verified membership | Primary | Sensitivity |
+| --- | ---: | ---: |
+| Weekly deadlines | 241 | 241 |
+| Target games | 3,631 | 3,631 |
+| Prior game links, including warm-up | 435,383 | 431,976 |
+| Eligible play links, including warm-up | 54,814,967 | 54,386,962 |
+| Candidate fitting links after warm-up | 376,020 | 372,853 |
+
+All target keys and deadlines matched. History differed on 227 weeks.
+Fitting keys differed on 211 because 2010 supplies history only.
+All 14 openers matched. A link counts a game or play once for each
+forecast week that may use it. These are repeated observations.
+
+Use `timing_targets`, `timing_play_keys` and `timing_result_keys` on a
+fresh read-only connection after `timing.install`. Always specify
+`policy`, `forecast_season` and `forecast_week` for history. A fitting
+row's `source_season` and `source_week` point to its original feature
+boundary. Never rebuild that row with the later fit's history. No
+outcome join or feature fitting was performed.
 
 ## Replay result availability
 

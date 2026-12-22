@@ -4,6 +4,30 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A10 · 2026-12-22 · Retrospective timing contract
+
+The owner chose Option C after `856a7c1`. Repeated `make timing-audit`
+on A06. Both policies preserved all 3,631 targets and 241 deadlines.
+The delay removed 3,407 prior-game links including warm-up and 3,167
+candidate fitting links excluding warm-up. The [full report](WEEKLY_BOUNDARIES.md#option-c)
+reproduced byte for byte. Tested season openers, excluded events, late
+kickoffs, drift in lag settings and denied score access. No fits or
+performance analysis. Keep the 24-hour deadline and 2024–2025 reservation.
+
+### Coverage sample
+
+**Predeclared before inspecting additional files.** For the same A04
+public raw revisions, check all 15 remaining regular games in the
+preceding week of each pilot. The [45 Git objects](../config/coverage_sample.csv)
+come from the historical schedule IDs and the corresponding Git trees.
+Exclude all A05 examples. Freeze the A05 parser and play rules as of
+`856a7c1`. Use the same dated comparators only for auditing. Require a
+consistent final marker, a timely push, identical retained play keys,
+dispositions, downs, possession and yards. Report retrieval failures,
+unsupported cases and field discrepancies separately. Never replace a
+game after seeing the result. No predictive comparisons or claims of
+complete season coverage.
+
 ## A09 · 2026-12-22 · Weekly split and prior result checks
 
 From A08 at `ab43897`, ran `make fold-audit` and `make validation-audit`.

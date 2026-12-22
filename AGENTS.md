@@ -39,7 +39,11 @@
   final state, one consistent terminal marker and exact revision evidence
   for every game. Keep exact end times unknown when only bounds are available.
   Never use a bound for precise rest or as a live receipt.
-- Run `make fold-audit` on changes to the expanding splits. Compare keys only
+- Option C applies only to the retrospective study. Keep the latest eligible
+  week in the primary analysis. Drop the previous in-season week from both
+  play history and candidate labels for the sensitivity analysis. Never pick
+  the lag by week, arm or observed performance. Match targets and deadlines.
+- Run `make fold-audit` and `make timing-audit` on split changes. Compare keys only
   on the revised calendar. Retain the previous season at Week 1 in both lag
   checks. Keep incomplete replay joins out of training. Continue using
   synthetic outcomes for join tests until both approvals are granted.

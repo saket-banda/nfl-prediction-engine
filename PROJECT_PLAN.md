@@ -1,6 +1,6 @@
 # NFL prediction engine · Project plan
 
-**Phase 2E complete · Phase 2 remains open.** The [local pipeline](docs/PIPELINE.md)
+**Phase 2F in progress · Option C adopted.** The [local pipeline](docs/PIPELINE.md)
 has a reproducible, revised 2010–2023 dataset. No complete season is verified
 for historical replay. No modeling, calibration or performance evaluation has run.
 
@@ -85,12 +85,22 @@ development weeks independently of SQL. Both draft calendars and two
 prior-game timing rules were rehearsed using game keys. The full replay
 result join was tested on synthetic data only.
 
+## Phase 2F · Paired timing and historical coverage
+
+**Owner timing decision, 2026-12-22 UTC, reviewing `856a7c1`.** Adopt
+[Option C](docs/WEEKLY_BOUNDARIES.md#option-c) for the retrospective study.
+Use the latest eligible week as primary. Withhold the preceding in-season
+week in a separate sensitivity analysis. Apply the same rule to history
+and candidate fitting results across all arms. Use identical targets and
+deadlines. Keep historical replay and live capture rules unchanged.
+
+The paired audit checked all 241 weeks. The [next parser check](docs/EXPERIMENT_LOG.md#coverage-sample)
+preselects 45 additional games from previously documented public revisions.
+
 ## Remaining Phase 2 work
 
-**Next owner review.** Confirm the retrospective timing rule. The draft
-keeps the previous week and proposes a predeclared one-week delay as a
-sensitivity check. Resolve the final split before exploration. Keep both
-seasons reserved meanwhile. Review data scope, sources and the procedure
+Resolve the final split before exploration. Keep both 2024 and 2025
+reserved meanwhile. Review data scope, sources and the procedure
 separately before approving the pipeline and methodology.
 
 Before scaling raw data collection, check broader source terms, freeze the
@@ -133,6 +143,7 @@ selections each week with no real wagering.
 | 2026-12-22 | Store validation references separately and freeze all required seasons together | Re-selecting the latest known version on retry can rewrite earlier inputs. Missing evidence blocks a batch and can reduce coverage. |
 | 2026-12-22 | Owner accepted verified upper bounds for historical replay at `c4f3180` | A trustworthy public final state establishes that a game ended by publication. Its timestamp cannot measure exact playing time or rest. |
 | 2026-12-22 | Rehearse candidate splits using IDs and require complete result joins | Compare coverage before viewing performance. An incomplete or misdated result feed must not silently change the study population. |
+| 2026-12-22 | Owner chose Option C after `856a7c1` | Preserve recency and measure dependence on the latest week. The sensitivity analysis requires a second run under the same design and cannot replace missing replay evidence. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

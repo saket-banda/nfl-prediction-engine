@@ -4,7 +4,7 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 2E complete · Phase 2 remains open.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 2F in progress · Option C adopted.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
@@ -124,6 +124,12 @@ two draft development calendars without reading score columns. Inspect
 `artifacts/weekly_boundaries.csv` and `artifacts/draft_folds.csv`. The
 separate `make validation-audit` command also writes
 `artifacts/replay_result_coverage.csv`. The calendars are proposals.
+
+After `make ingest`, run `make timing-audit` to enforce [Option C](docs/WEEKLY_BOUNDARIES.md#option-c).
+The two policies share every target and weekly deadline. The sensitivity
+analysis withholds the preceding in-season week from play history and
+candidate fitting results. See `artifacts/retrospective_timing.csv` for
+counts and membership hashes. No model is trained.
 
 ## Review the study
 

@@ -20,6 +20,12 @@ IDs to rehearse splits. A separate check verifies the historical score
 file and matching raw completion evidence in memory. Only counts and
 source references leave the check. No training set is written.
 
+Phase 2F adds [temporary SQLite views](../sql/local/timing.sql) on the
+read-only development files. Always scope queries by policy, forecast
+season and week. Link a training game's history to that game's own
+forecast week. The later fit decides when that result can enter training.
+The views leave the original A06 snapshot and replay ledger unchanged.
+
 ## How data would move through the system
 
 Keep reusable Python in `src/nfl_prediction_engine/`. Test locally with small,

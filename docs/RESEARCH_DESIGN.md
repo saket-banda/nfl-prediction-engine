@@ -1,6 +1,6 @@
 # Can finer football statistics improve next week's forecasts?
 
-**Phase 1 discussion draft · Updated in Phase 2E.** The owner retained
+**Phase 1 discussion draft · Updated in Phase 2F.** The owner retained
 the 24-hour cutoff and reserved 2024–2025. Both approvals remain pending.
 The [source pilot](SOURCE_VERIFICATION.md) tested three deadlines. No
 model was fit and there are no predictive results.
@@ -25,10 +25,13 @@ completion check. It cannot establish E itself or when a separate result
 or feature first became available.
 
 The [Phase 2E rehearsal](WEEKLY_BOUNDARIES.md) checked both draft calendars
-through 2023. For retrospective review, compare using the previous week's
-history with withholding that in-season week across every feature arm.
-The timing decision is open. The replay evidence and live capture rules
-remain independent of this sensitivity check.
+through 2023. The owner chose [Option C](WEEKLY_BOUNDARIES.md#option-c).
+In the retrospective study, use prior weeks through W−1 as primary.
+Repeat the same procedure through W−2 for sensitivity. Keep previous
+seasons in both. Apply each rule consistently to input history and
+eligible fitting results in inner and outer windows. Use the same target
+weeks, learners, candidate budgets and scoring rule. Report both contrasts.
+Never select the lag based on scores. Replay and live rules remain separate.
 
 ## How the two approaches will be compared
 
