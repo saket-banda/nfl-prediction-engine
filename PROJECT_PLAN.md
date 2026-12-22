@@ -1,8 +1,23 @@
 # NFL prediction engine · Project plan
 
-**Phase 2F complete · Phase 2 remains open.** The [local pipeline](docs/PIPELINE.md)
+**Phase 2G in progress · Phase 2 remains open.** The [local pipeline](docs/PIPELINE.md)
 has a reproducible, revised 2010–2023 dataset. No complete season is verified
 for historical replay. No modeling, calibration or performance evaluation has run.
+
+## Current handoff
+
+Phase 2F found 19 exact matches in 45 games. Phase 2G freezes revised rules
+and 29 additional games before comparison. Run both audits next. Keep the
+24-hour deadline, 2024–2025 reservation and both approval gates. The owner
+still needs to select a development calendar. See the [roadmap](#roadmap)
+for all nine phases.
+
+**New chat prompt**
+
+> Read AGENTS.md, PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
+> the latest docs/EXPERIMENT_LOG.md entries. Check Git status, branch and
+> remote revision. Resume from the current handoff and decision record.
+> Preserve pending decisions and stop at the next approval gate.
 
 ## Research objective
 
@@ -25,7 +40,7 @@ outcome-driven feature discovery or tuning until both approvals are recorded.**
 
 ## Roadmap
 
-| Phase | Work | Exit evidence |
+| Phase | Work | Deliverables and exit evidence |
 | --- | --- | --- |
 | 1 · Setup | Inspect existing work, configure local Python, tests, GitHub Actions, privacy and cloud templates | Verified install, automated checks, architecture and review documents |
 | 2 · Historical data | Check terms and versions first. Collect approved sources, profile, clean and store reproducible snapshots | Source inventory, missingness and reconciliation reports, replay and leakage tests, pipeline review |

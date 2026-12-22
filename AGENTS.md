@@ -82,3 +82,12 @@
    before proceeding. Avoid rewriting shared history.
 6. Summarize what changed, why it matters, what to understand and which
    decisions need the owner's input.
+
+## Chat handoff
+
+Keep a current handoff above the roadmap in PROJECT_PLAN.md. At each checkpoint
+record completed work, findings, decisions, unresolved issues and next requirements.
+Distinguish a finished subphase from a finished major phase. After verifying tests,
+notes, commits and the GitHub revision for a completed major phase, explicitly
+tell the owner to start a new chat and give a restart prompt. Keep debugging in
+the current chat when practical. A new chat never grants research approval.

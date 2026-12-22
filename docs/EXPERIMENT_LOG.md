@@ -229,3 +229,16 @@ Keep confidential data and credentials out of this log.
 - Game counts, per-fold and aggregate scores, paired contrasts and intervals
 - Holdout access date and results, if authorized and evaluated
 - Interpretation, limitations, alternative explanations and next decision
+
+## A12 · Freeze Phase 2G rules and sample · 2026-12-22 UTC
+
+Retain A11 as the regression set. Test overtime final states, interception
+stat 19 with matching text, stat 10 rushes with unspecified type, past-tense
+spikes and reconciled single laterals in raw_v2.py. Reject ambiguity.
+Before opening additional raw files, select every game two weeks before
+the two 2023 pilot deadlines from their pinned schedule and raw trees.
+Weeks 11 and 14 give 14 and 15 games. The 2022 pilot has no Week 0.
+Use exact equality of nonempty eligible key sets and disposition, down,
+possession and yards for every key. Count failures in the game denominator.
+Report completion separately. These games share seasons and sources with
+development examples. No general accuracy claim or replay admission follows.
