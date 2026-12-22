@@ -4,7 +4,7 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 2C complete · Research scope under review.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 2D in progress · Option B selected.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
@@ -38,7 +38,7 @@ the standard hook paths. Verify custom hooks separately.
 and development tools.
 The [constraints](requirements/dev-constraints.txt) pin pytest's indirect
 dependencies for the reference environment. The package itself uses the
-standard library for configuration. Only the audit requires Polars.
+standard library for configuration. Audits and local ingestion require Polars.
 
 `make check` audits Git history, checks dependencies, runs Ruff, validates
 [the draft](config/project.toml) and runs pytest. After installation, these
@@ -91,6 +91,21 @@ base R. See `artifacts/raw_pilot.csv` for the differences and timestamps.
 Two comparison files arrived after their deadlines. Keep all three
 comparisons outside the forecast inputs.
 
+## Build the retrospective dataset
+
+After verifying the development cache with `make audit`, run these offline.
+
+```sh
+make ingest           # Build once or verify the existing version
+make verify-ingest    # Require that version and regenerate the two reports
+```
+
+[Option B](docs/PIPELINE.md) separates the revised 2010–2023 methods study
+from deployment validation. The local SQLite files isolate game results from
+fixtures and plays. A weekly view includes earlier games only. Revisions can
+still contain information published later. Keep the files out of replay and
+live runs.
+
 ## Review the study
 
 1. [Project plan](PROJECT_PLAN.md) records milestones, decisions and approvals.
@@ -107,10 +122,10 @@ comparisons outside the forecast inputs.
 
 | Location | Responsibility |
 | --- | --- |
-| [src/nfl_prediction_engine](src/nfl_prediction_engine/) | Python configuration, audit downloads, reconciliation and timing checks |
+| [src/nfl_prediction_engine](src/nfl_prediction_engine/) | Python configuration, audits, reconciliation and local snapshots |
 | [config](config/) and [pyproject.toml](pyproject.toml) | Draft study choices, Python packaging and development tool pins |
 | [tests](tests/) | Offline tests of source boundaries, schemas, joins, time windows, configuration and Git safeguards |
-| [databricks](databricks/) and [sql](sql/) | Planned jobs, data checks, warehouse SQL and Supabase migrations |
+| [databricks](databricks/) and [sql](sql/) | Local SQLite schemas and planned Databricks jobs and Supabase migrations |
 | [dashboard](dashboard/) | Planned read-only Streamlit application |
 | [scripts](scripts/) and [.githooks](.githooks/) | Environment diagnostics and local Git safeguards |
 | [docs](docs/) | Study proposals, sources, architecture and experiment history |

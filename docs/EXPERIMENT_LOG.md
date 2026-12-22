@@ -4,6 +4,19 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A06 · 2026-12-22 · Reproducible retrospective ingestion
+
+The owner chose Option B after `397d51f`. Used `make audit`, `make ingest`
+and `make verify-ingest` with the A01 sources and A02 classification.
+The [snapshot record](PIPELINE.md) covers all 3,631 fixtures and result
+keys, 643,377 regular-season events and 456,018 eligible plays. A scan of
+435,383 links between forecast weeks and prior games found zero current,
+future or late games. All 241 deadlines passed the independent 24-hour
+check. Both database files matched by SHA-256 on a clean second build.
+Synthetic cases rejected corrupted files, invalid keys and changes during
+ingestion. No model, feature selection, outcome analysis or holdout access.
+The use of revised schedules and plays limits any eventual performance claim.
+
 ## A05 · 2026-12-21 to 2026-12-22 · Raw play reconstruction
 
 Using the A04 deadlines at `c492ed3`, selected the latest scheduled kickoff

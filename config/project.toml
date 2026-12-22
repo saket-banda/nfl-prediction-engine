@@ -1,5 +1,7 @@
 # Proposed settings for review. Approval decisions belong in PROJECT_PLAN.md.
 status = "draft"
+# Option B. The comparison and forecast validation have separate data requirements.
+study = "separate_retrospective_and_validation"
 
 [forecast]
 population = "regular_season"

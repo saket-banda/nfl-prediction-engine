@@ -1,4 +1,4 @@
-# Proposed architecture
+# System architecture
 
 **Phase 2 runs locally.** The package verifies a pinned schedule and 14
 development play files, then writes aggregate quality and weekly timing
@@ -9,6 +9,9 @@ separately verified six public pushes and examined three raw games.
 Neither check establishes complete season coverage. GitHub Actions runs
 offline checks using synthetic fixtures. Raw data stays in the ignored local
 cache. No Databricks or Supabase resources have been provisioned by this work.
+The [local SQLite pipeline](PIPELINE.md) stores the revised development
+snapshot in an input file and a separate result file. Both share the same
+snapshot ID. Forecast validation has a separate storage boundary.
 Training requires explicit approval of both the
 [research methodology and data pipeline](../PROJECT_PLAN.md).
 
@@ -57,7 +60,7 @@ An offline selector tests these decisions on synthetic event metadata.
    requiring it.
 3. For a replay, join on feed, season, version and game. Use the same
    eligible games for all arms. Keep late comparison data outside feature
-   joins. If a retrospective study is authorized, store its snapshots and
+   joins. Under Option B, keep retrospective snapshots and
    results under a distinct mode that cannot substitute for replay or live
    data. Block missing inputs and record the reason.
 4. Rebuild a frozen batch after adding a later correction. Check that its

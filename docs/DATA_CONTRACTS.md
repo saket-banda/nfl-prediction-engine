@@ -50,9 +50,10 @@ upstream model probabilities stay outside. Both local reports are ignored.
 
 ## How one version enters a forecast
 
-The proposed Delta tables below are a logical design. Only the classification
-function and the [snapshot selector](../src/nfl_prediction_engine/versions.py)
-exist locally. No cloud tables have been created.
+The proposed Delta tables below are a logical design. The [local pipeline](PIPELINE.md)
+stores classified development events and separates outcomes. The
+[snapshot selector](../src/nfl_prediction_engine/versions.py) requires
+stronger evidence for forecast validation. No cloud tables have been created.
 
 | Proposed relation | Unique key | Information to retain |
 | --- | --- | --- |

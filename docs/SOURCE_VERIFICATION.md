@@ -175,6 +175,7 @@ Keep the 24-hour deadline and 2024–2025 reservation under either approach.
    prospective captures. This preserves more development seasons, but late
    corrections may affect the retrospective results.
 
-Neither route has been selected. Prohibit silent fallback between the two
-and do not report a revised-record comparison as an issued forecast.
-Choosing a direction does not approve training or resolve the holdout split.
+**Resolved on 2026-12-22 UTC.** The owner selected the second route
+(Option B) for [Phase 2D](PIPELINE.md). Never fill a validation gap with
+revised records or report a retrospective comparison as an issued forecast.
+This decision leaves training approvals and the final holdout split open.

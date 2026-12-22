@@ -54,3 +54,10 @@ pilot-fetch:
 
 pilot:
 	$(PYTHON) -m nfl_prediction_engine.raw_pilot
+
+.PHONY: ingest verify-ingest
+ingest:
+	$(PYTHON) -m nfl_prediction_engine.retrospective
+
+verify-ingest:
+	$(PYTHON) -m nfl_prediction_engine.retrospective --verify-only

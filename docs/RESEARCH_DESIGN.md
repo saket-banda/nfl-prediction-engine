@@ -1,16 +1,22 @@
 # Can finer football statistics improve next week's forecasts?
 
-**Phase 1 discussion draft · Updated after Phase 2C.** The owner retained
+**Phase 1 discussion draft · Updated in Phase 2D.** The owner retained
 the 24-hour cutoff and reserved 2024–2025. Both approvals remain pending.
 The [source pilot](SOURCE_VERIFICATION.md) tested three deadlines. No
 model was fit and there are no predictive results.
 
-The open [research scope decision](SOURCE_VERIFICATION.md#decision-for-the-owner)
-changes which claims a later comparison can support. A retrospective study
-of revised data could compare methods on a common historical dataset.
-Estimating performance with information actually available before games
-requires documented versions at every relevant cutoff. Keep these results
-separate if both studies are authorized.
+The owner chose [Option B](SOURCE_VERIFICATION.md#decision-for-the-owner).
+For the retrospective comparison, give all methods the same revised files
+and order the games by week. Even a paired difference in loss can be biased
+if a correction disproportionately affects one feature family. For deployment
+validation, require documented versions at every relevant cutoff or use
+future captures. Report eligibility, coverage and scores separately for the
+two studies. Never pool the two or substitute one for a missing week.
+
+The [local pipeline](PIPELINE.md) implements the development boundary.
+The detailed P01 as-of evidence requirements below apply to deployment
+validation. The retrospective calendar and event fields are revised.
+Chronological folds and training-only transformations apply to both.
 
 ## How the two approaches will be compared
 

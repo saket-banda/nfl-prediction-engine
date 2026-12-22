@@ -1,9 +1,8 @@
 # NFL prediction engine · Project plan
 
-**Phase 2C complete · Phase 2 remains open.** The [three-week pilot](docs/SOURCE_VERIFICATION.md)
-verified public revisions for three slates and reconstructed one prior game
-per slate. No complete season is verified for historical replay. No modeling,
-calibration or performance evaluation has run.
+**Phase 2D in progress · Option B selected.** The [local pipeline](docs/PIPELINE.md)
+has a reproducible, revised 2010–2023 dataset. No complete season is verified
+for historical replay. No modeling, calibration or performance evaluation has run.
 
 ## Research objective
 
@@ -54,20 +53,24 @@ files arrived after the deadline and served only as checks. The
 [pilot report](docs/SOURCE_VERIFICATION.md) distinguishes publication,
 game completion and local receipt.
 
-## Next Phase 2 decision
+## Phase 2D · Two separate studies
 
-The [owner's choice](docs/SOURCE_VERIFICATION.md#decision-for-the-owner)
-is whether to require verified historical versions for the entire methods
-comparison or allow a separately labeled retrospective study with revised
-records and validate forecasts on documented snapshots and future captures.
-Both approaches retain the same cutoff and reserve 2024–2025. Neither has
-been adopted. A choice here does not grant either approval above.
+**Owner scope decision, 2026-12-22 UTC, reviewing `397d51f`.** Adopt
+[Option B](docs/SOURCE_VERIFICATION.md#decision-for-the-owner). Use revised
+2010–2023 data for the retrospective methods comparison after approval.
+Restrict deployment validation to documented versions or prospective
+captures. Keep the 24-hour weekly deadline and reserve 2024–2025. This
+decision leaves the final split and both approval gates open.
 
-Before scaling, check broader source terms, freeze the parser and test it
-on unseen development games. Record gaps by season and weekly deadline.
-Test the [proposed storage and joins](docs/ARCHITECTURE.md#proposed-ingestion-and-storage)
-for late corrections and conflicting retries. Obtain both approvals
-before training.
+The revised snapshot reconciles games, results and classified play records.
+Its SQL views restrict history to earlier weeks. The next check exercises
+separate version storage, frozen inputs, late corrections and retries.
+
+## Remaining Phase 2 work
+
+Before scaling raw data collection, check broader source terms, freeze the
+parser and test it on unseen development games. Record gaps by season and
+weekly deadline. Review the pipeline and methodology before training.
 
 Expand to team and player statistics, injuries, travel, forecast weather and
 timestamped odds only where coverage and timing support the intended use.
@@ -100,6 +103,8 @@ selections each week with no real wagering.
 | 2026-12-21 | Keep the 24-hour deadline and latest week in the draft | Holding the latest week back still leaves 8 of 36 processed windows uncovered. Check the raw repository before accepting older information. |
 | 2026-12-21 | Owner retained the 24-hour deadline and reserved 2024–2025 for Phase 2C | Match publication evidence independently. An earlier supported revision can be checked without moving the deadline. |
 | 2026-12-22 | Retain primary offensive stats in the raw pilot and keep late comparisons separate | The event-level yardage differed on 13 plays. The pilot cannot establish correctness for unseen games or approve a production parser. |
+| 2026-12-22 | Owner selected Option B at the Phase 2C review | A longer retrospective history helps compare methods. Later revisions can affect the comparison, so deployment claims require independent evidence. |
+| 2026-12-22 | Use local SQLite files for inputs and outcomes with one shared snapshot ID | Test constraints and joins offline without cloud spend. File separation reduces accidental joins but cannot enforce production access policy. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

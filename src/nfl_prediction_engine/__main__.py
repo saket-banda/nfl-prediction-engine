@@ -20,9 +20,11 @@ def main() -> None:
     print(
         f"Valid draft for {forecast['target']}, "
         f"{forecast['hours_before_week_opener']}h before the weekly opener (UTC).\n"
+        f"Option B separates retrospective development ({evaluation['first_season']}–"
+        f"{reserved.start - 1}) from forecast validation.\n"
         f"Proposed evaluation uses {evaluation['split']} splits and "
-        f"{evaluation['primary_metric']} for the candidate {evaluation['first_season']}–{last} "
-        f"window.\nProvisionally reserved seasons: {', '.join(map(str, reserved))}.\n"
+        f"{evaluation['primary_metric']}.\nProvisionally reserved seasons: "
+        f"{', '.join(map(str, reserved))}.\n"
         "Configuration validation only. Training requires methodology and pipeline approval."
     )
 

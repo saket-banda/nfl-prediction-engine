@@ -5,7 +5,7 @@
 - Start with PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
   docs/EXPERIMENT_LOG.md. Work on the current milestone incrementally.
 - Use the nine phases in PROJECT_PLAN.md. Phase 2 currently covers the
-  local nflverse audit, source verification and snapshot design. Inspect
+  local nflverse audit, source verification and snapshot storage. Inspect
   existing platform projects before changes and obtain permission before
   incurring costs.
 - Keep both 2024 and 2025 out of development until the holdout is resolved.
@@ -27,8 +27,12 @@
 
 - Keep reusable logic in src/nfl_prediction_engine. Keep cloud jobs thin, SQL
   specific to its database and dashboard reads separate from writes.
-- Use UTC. Reconstruct each input version as of its forecast cutoff. Keep labels
-  separate and enforce their availability at each training boundary.
+- Option B separates the revised 2010–2023 methods comparison from deployment
+  validation. Tag outputs by study. Never fill a replay gap with revised data.
+  Use UTC and one deadline per week. Require a verified version at each
+  cutoff for replay or live use. Keep outcomes separate and check availability
+  at each training boundary. Run `make ingest` and `make verify-ingest` after
+  changing local ingestion or SQL, using the pinned cache.
 - Test chronological splits, join cardinality, later corrections, missing data
   and retry behavior as those pieces are implemented. Fit every learned step
   inside its training fold. Preserve a final holdout until the procedure is locked.

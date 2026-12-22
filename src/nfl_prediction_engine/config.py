@@ -13,7 +13,9 @@ def load_draft(path: Path) -> dict:
 
 def validate_draft(settings: dict) -> None:
     if settings.get("status") != "draft":
-        raise ValueError("Only draft settings are supported during setup.")
+        raise ValueError("Training and publication are outside this draft.")
+    if settings.get("study") != "separate_retrospective_and_validation":
+        raise ValueError("Keep retrospective study data separate from forecast validation.")
     forecast = settings.get("forecast")
     evaluation = settings.get("evaluation")
     if not isinstance(forecast, dict) or not isinstance(evaluation, dict):
@@ -50,10 +52,18 @@ def validate_draft(settings: dict) -> None:
         raise ValueError("Use four-digit season years in chronological order.")
     if evaluation["last_season"] - evaluation["first_season"] < evaluation["holdout_seasons"]:
         raise ValueError("The reserved seasons must leave at least one earlier season.")
+    if (
+        evaluation["first_season"],
+        evaluation["last_season"],
+        evaluation["holdout_seasons"],
+    ) != (2010, 2025, 2):
+        raise ValueError("Preserve the development seasons and both 2024–2025 reservations.")
+    if forecast["hours_before_week_opener"] != 24:
+        raise ValueError("Preserve the 24-hour weekly deadline.")
 
     years_and_seed = {"first_season", "last_season", "holdout_seasons", "seed"}
     if (
-        settings.keys() != {"status", "forecast", "evaluation"}
+        settings.keys() != {"status", "study", "forecast", "evaluation"}
         or forecast.keys() != fixed["forecast"].keys() | {"hours_before_week_opener"}
         or evaluation.keys() != fixed["evaluation"].keys() | years_and_seed
     ):

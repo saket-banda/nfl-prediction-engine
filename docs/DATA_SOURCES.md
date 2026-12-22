@@ -1,6 +1,6 @@
 # Which NFL information can we use?
 
-**Phase 2C update · 2026-12-22.** The [source pilot](SOURCE_VERIFICATION.md)
+**Phase 2D update · 2026-12-22.** The [source pilot](SOURCE_VERIFICATION.md)
 matched six public push events for three weeks, compared three raw games
 with processed versions and records the limits on broader reuse.
 See the [measured audit](NFLVERSE_AUDIT.md)
@@ -56,9 +56,9 @@ accept that revision.
    silently skip the newest games or infer a release from a typical update time.
 3. If gaps remain, return for review of a narrower common window, a uniform
    longer lag or a forward test with our own timestamped snapshots. A longer
-   lag sacrifices recency and still needs version evidence. If only revised
-   files survive, a separately authorized retrospective study could explore
-   associations. It would not establish historical live forecast performance.
+   lag sacrifices recency and still needs version evidence. Under the chosen
+   [Option B](PIPELINE.md), revised files have a separate retrospective
+   study. They cannot establish historical live forecast performance.
 4. Before publication, recheck redistribution terms, credit sources and record
    permitted use. The [client's license summary](https://nflreadpy.nflverse.com/#license)
    distinguishes the software license from data terms. Keep raw data out of Git.

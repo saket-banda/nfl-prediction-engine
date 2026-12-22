@@ -1,6 +1,9 @@
 # SQL boundaries
 
-Keep the two dialects separate as implementation begins.
+Keep SQL dialects separate.
+
+- [local/](local/) contains SQLite schemas for the [offline pipeline](../docs/PIPELINE.md).
+  Only the local ingestion code applies these definitions.
 
 - `sql/databricks/` will hold Delta Lake transformations and quality checks.
   Filter Silver records by availability before choosing each latest eligible
@@ -9,5 +12,5 @@ Keep the two dialects separate as implementation begins.
   dashboard views. Test rejected late writes, duplicate retries and append-only
   corrections using an isolated database.
 
-No schemas or migrations have been applied. See the proposed
+No cloud schemas or migrations have been applied. See the proposed
 [record types](../docs/ARCHITECTURE.md#supabase-history-and-access).
