@@ -4,6 +4,19 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A11 · 2026-12-22 · Frozen parser on additional games
+
+The [preselected sample](#coverage-sample) and parser were locked at
+`76f713c`. Ran `make coverage-fetch` and `make coverage-audit`. All 45 files
+matched their Git objects. Of 39 with verified completion bounds, 19 matched
+all play checks, five had extra keys and 15 had unsupported plays. Six
+others failed the completion check. Seven extra keys corresponded to spikes
+in the processed versions. The [review](PIPELINE_REVIEW.md) separates the
+original test from subsequent diagnostics. No rule changed after inspection.
+
+Repeating the audits preserved all 19 local CSV hashes and nine ledger
+assessments. No forecast batch, model run, holdout use or new approval.
+
 ## A10 · 2026-12-22 · Retrospective timing contract
 
 The owner chose Option C after `856a7c1`. Repeated `make timing-audit`

@@ -26,6 +26,10 @@ season and week. Link a training game's history to that game's own
 forecast week. The later fit decides when that result can enter training.
 The views leave the original A06 snapshot and replay ledger unchanged.
 
+The [expanded audit](PIPELINE_REVIEW.md) verifies each selected Git object
+and writes diagnostic CSVs locally. Only aggregate blocked assessments
+enter the evidence ledger. No comparison data enters a forecast batch.
+
 ## How data would move through the system
 
 Keep reusable Python in `src/nfl_prediction_engine/`. Test locally with small,

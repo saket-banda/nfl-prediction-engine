@@ -1,6 +1,6 @@
 # NFL prediction engine · Project plan
 
-**Phase 2F in progress · Option C adopted.** The [local pipeline](docs/PIPELINE.md)
+**Phase 2F complete · Phase 2 remains open.** The [local pipeline](docs/PIPELINE.md)
 has a reproducible, revised 2010–2023 dataset. No complete season is verified
 for historical replay. No modeling, calibration or performance evaluation has run.
 
@@ -94,8 +94,12 @@ week in a separate sensitivity analysis. Apply the same rule to history
 and candidate fitting results across all arms. Use identical targets and
 deadlines. Keep historical replay and live capture rules unchanged.
 
-The paired audit checked all 241 weeks. The [next parser check](docs/EXPERIMENT_LOG.md#coverage-sample)
-preselects 45 additional games from previously documented public revisions.
+The paired audit checked all 241 weeks. The [expanded coverage audit](docs/PIPELINE_REVIEW.md)
+found evidence of completion for 39 of 45 additional games. Only 19 matched
+all audited play fields. All three pilot windows remain blocked.
+
+**Next owner decision.** Compare 2017–2023 with 2022–2023 as the main
+development evaluation window. Both options preserve the holdout.
 
 ## Remaining Phase 2 work
 
@@ -103,8 +107,8 @@ Resolve the final split before exploration. Keep both 2024 and 2025
 reserved meanwhile. Review data scope, sources and the procedure
 separately before approving the pipeline and methodology.
 
-Before scaling raw data collection, check broader source terms, freeze the
-parser and test it on unseen development games. Record gaps by season and
+Before scaling raw data collection, review source scope and test a new
+parser version against an independent development sample. Record gaps by season and
 weekly deadline. Review the pipeline and methodology before training.
 
 Expand to team and player statistics, injuries, travel, forecast weather and
@@ -144,6 +148,7 @@ selections each week with no real wagering.
 | 2026-12-22 | Owner accepted verified upper bounds for historical replay at `c4f3180` | A trustworthy public final state establishes that a game ended by publication. Its timestamp cannot measure exact playing time or rest. |
 | 2026-12-22 | Rehearse candidate splits using IDs and require complete result joins | Compare coverage before viewing performance. An incomplete or misdated result feed must not silently change the study population. |
 | 2026-12-22 | Owner chose Option C after `856a7c1` | Preserve recency and measure dependence on the latest week. The sensitivity analysis requires a second run under the same design and cannot replace missing replay evidence. |
+| 2026-12-22 | Keep the frozen 45-game audit separate from future parser revisions | Repairs informed by these games require new independent examples. Completion and play agreement are different checks. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

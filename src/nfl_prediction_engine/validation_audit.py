@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import sqlite3
+from collections.abc import Iterator
 from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
@@ -94,14 +95,12 @@ def persist(db: sqlite3.Connection, rows: list[dict]) -> None:
             )
 
 
-def main() -> None:
+def pilot_windows() -> Iterator[tuple[Window, ArchivedResults, dict, PublishedFinal, str]]:
     # Re-run the pinned checks. Comparator statistics never enter the ledger.
     pilot = raw_pilot.pilot_report()
     evidence = load_evidence()
     schedules = json.loads(slate_review.MANIFEST.read_text())
     samples = json.loads(raw_pilot.SAMPLE.read_text())
-    rows = []
-    coverage = []
     for sample, source, schedule in zip(pilot, samples, schedules, strict=True):
         season, week = sample["season"], sample["week"]
         ref = schedule["schedule_commit"]
@@ -125,7 +124,6 @@ def main() -> None:
         report, proof = assess(
             window, sample, source=source, receipt=evidence[season, week, "raw"]
         )
-        rows.append(report)
         receipt = evidence[season, week, "schedule"]
         results = ArchivedResults(
             revision=receipt["revision"],
@@ -133,20 +131,28 @@ def main() -> None:
             published_at=datetime.fromisoformat(receipt["pushed_at"]),
             scores=tuple((key, int(home), int(away)) for key, (home, away) in scores.items()),
         )
+        yield window, results, report, proof, receipt["event_id"]
+
+
+def main() -> None:
+    rows = []
+    coverage = []
+    for window, results, report, proof, score_event_id in pilot_windows():
+        rows.append(report)
         confirmations = (proof,) if report["bound_before_cutoff"] else ()
         matched = check_result_keys(window, results, confirmations)
         coverage.append(
             dict(
                 mode="replay_audit",
-                season=season,
-                week=week,
+                season=window.season,
+                week=window.week,
                 cutoff_utc=report["cutoff_utc"],
                 score_revision=results.revision,
-                score_event_id=receipt["event_id"],
+                score_event_id=score_event_id,
                 scores_public_utc=results.published_at.isoformat(),
-                prior_score_pairs=len(scores),
+                prior_score_pairs=len(results.scores),
                 keys_with_completion_evidence=len(matched),
-                unchecked_game_completions=len(scores) - len(matched),
+                unchecked_game_completions=len(results.scores) - len(matched),
                 status=report["status"],
             )
         )

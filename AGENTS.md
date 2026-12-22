@@ -39,6 +39,9 @@
   final state, one consistent terminal marker and exact revision evidence
   for every game. Keep exact end times unknown when only bounds are available.
   Never use a bound for precise rest or as a live receipt.
+- Preserve the A11 sample and frozen parser. Run `make coverage-audit`
+  against its pinned cache on audit changes. Version future parser repairs
+  separately and evaluate them on new games before claiming generalization.
 - Option C applies only to the retrospective study. Keep the latest eligible
   week in the primary analysis. Drop the previous in-season week from both
   play history and candidate labels for the sensitivity analysis. Never pick

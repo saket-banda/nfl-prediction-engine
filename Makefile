@@ -73,3 +73,10 @@ fold-audit:
 .PHONY: timing-audit
 timing-audit:
 	$(PYTHON) -m nfl_prediction_engine.timing
+
+.PHONY: coverage-fetch coverage-audit
+coverage-fetch:
+	$(PYTHON) -m nfl_prediction_engine.coverage_inputs
+
+coverage-audit:
+	$(PYTHON) -m nfl_prediction_engine.coverage_audit
