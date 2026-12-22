@@ -1,6 +1,6 @@
 # NFL prediction engine · Project plan
 
-**Phase 2E in progress · Replay rule updated.** The [local pipeline](docs/PIPELINE.md)
+**Phase 2E complete · Phase 2 remains open.** The [local pipeline](docs/PIPELINE.md)
 has a reproducible, revised 2010–2023 dataset. No complete season is verified
 for historical replay. No modeling, calibration or performance evaluation has run.
 
@@ -80,12 +80,18 @@ and both approval gates unchanged.
 The three inspected prior games passed the completion rule. The three
 windows remain blocked on unchecked prior games. No real batch was frozen.
 
+The [weekly boundary audit](docs/WEEKLY_BOUNDARIES.md) verified 241
+development weeks independently of SQL. Both draft calendars and two
+prior-game timing rules were rehearsed using game keys. The full replay
+result join was tested on synthetic data only.
+
 ## Remaining Phase 2 work
 
-For the retrospective study, specify the time rule for prior outcomes,
-test label joins and weekly fold boundaries using synthetic data, then
-review coverage, source scope and the split before exploration. Keep
-approval for revised data distinct from evidence for replay.
+**Next owner review.** Confirm the retrospective timing rule. The draft
+keeps the previous week and proposes a predeclared one-week delay as a
+sensitivity check. Resolve the final split before exploration. Keep both
+seasons reserved meanwhile. Review data scope, sources and the procedure
+separately before approving the pipeline and methodology.
 
 Before scaling raw data collection, check broader source terms, freeze the
 parser and test it on unseen development games. Record gaps by season and
@@ -126,6 +132,7 @@ selections each week with no real wagering.
 | 2026-12-22 | Use local SQLite files for inputs and outcomes with one shared snapshot ID | Test constraints and joins offline without cloud spend. File separation reduces accidental joins but cannot enforce production access policy. |
 | 2026-12-22 | Store validation references separately and freeze all required seasons together | Re-selecting the latest known version on retry can rewrite earlier inputs. Missing evidence blocks a batch and can reduce coverage. |
 | 2026-12-22 | Owner accepted verified upper bounds for historical replay at `c4f3180` | A trustworthy public final state establishes that a game ended by publication. Its timestamp cannot measure exact playing time or rest. |
+| 2026-12-22 | Rehearse candidate splits using IDs and require complete result joins | Compare coverage before viewing performance. An incomplete or misdated result feed must not silently change the study population. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

@@ -277,7 +277,7 @@ def test_blocked_evidence_stays_outside_selection(db):
     )
 
     def inspect(sample=sample, receipt=receipt):
-        return audit.assess(WEEK, sample, source=source, receipt=receipt)
+        return audit.assess(WEEK, sample, source=source, receipt=receipt)[0]
 
     row = inspect()
     assert row["unchecked_games"] == 1

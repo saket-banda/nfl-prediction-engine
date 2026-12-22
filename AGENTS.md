@@ -39,6 +39,10 @@
   final state, one consistent terminal marker and exact revision evidence
   for every game. Keep exact end times unknown when only bounds are available.
   Never use a bound for precise rest or as a live receipt.
+- Run `make fold-audit` on changes to the expanding splits. Compare keys only
+  on the revised calendar. Retain the previous season at Week 1 in both lag
+  checks. Keep incomplete replay joins out of training. Continue using
+  synthetic outcomes for join tests until both approvals are granted.
 - Test chronological splits, join cardinality, later corrections, missing data
   and retry behavior as those pieces are implemented. Fit every learned step
   inside its training fold. Preserve a final holdout until the procedure is locked.

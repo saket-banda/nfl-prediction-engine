@@ -4,6 +4,23 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A09 · 2026-12-22 · Weekly split and prior result checks
+
+From A08 at `ab43897`, ran `make fold-audit` and `make validation-audit`.
+All 241 weekly boundaries matched SQL on 3,631 target keys and 435,383
+prior-game links. The [calendar rehearsal](WEEKLY_BOUNDARIES.md) counted
+1,839 targets across 122 weeks for 2017–2023 and 543 across 36 weeks for
+2022–2023. The windows overlap. An initial delay check crossed season
+boundaries and excluded the previous finale at Week 1. Corrected it to
+match A03 and tested that opening-week key sets agree. The final comparison
+counted 376,020 versus 372,853 candidate links after the 2010 warm-up.
+
+All three archived schedules contained the expected prior result keys.
+Only one per window also had inspected completion evidence. Partial joins
+were blocked. A positive join used synthetic data only. Six reports and
+the six stored pilot assessments reproduced unchanged. No fitted folds,
+MLflow runs, holdout use, performance claims or additional approvals.
+
 ## A08 · 2026-12-22 · Historical replay completion bounds
 
 Following the owner decision on `c4f3180`, repeated `make validation-audit`

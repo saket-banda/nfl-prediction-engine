@@ -11,11 +11,14 @@ from pathlib import Path
 from . import raw_pilot, slate_review
 from .audit_inputs import CACHE, verify
 from .push_evidence import check_times, load_evidence
+from .result_checks import ArchivedResults, check_result_keys
 from .validation_store import LEDGER, Window, connect
 from .versions import PublishedFinal
 
 
-def assess(window: Window, sample: dict, *, source: dict, receipt: dict) -> dict:
+def assess(
+    window: Window, sample: dict, *, source: dict, receipt: dict
+) -> tuple[dict, PublishedFinal]:
     """One inspected prior game per window. Never promote a pilot to a replay."""
     cutoff, required, _ = window.plan("replay")
     key = window.season, window.week
@@ -51,7 +54,7 @@ def assess(window: Window, sample: dict, *, source: dict, receipt: dict) -> dict
         reasons.append("no_pre_deadline_completion_bound")
     if not reasons:
         raise ValueError("Further checks required before admitting new evidence.")
-    return dict(
+    report = dict(
         policy="replay_verified_final_v1",
         season=window.season,
         week=window.week,
@@ -74,6 +77,7 @@ def assess(window: Window, sample: dict, *, source: dict, receipt: dict) -> dict
         status="blocked",
         reasons="|".join(reasons),
     )
+    return report, proof
 
 
 def persist(db: sqlite3.Connection, rows: list[dict]) -> None:
@@ -97,6 +101,7 @@ def main() -> None:
     schedules = json.loads(slate_review.MANIFEST.read_text())
     samples = json.loads(raw_pilot.SAMPLE.read_text())
     rows = []
+    coverage = []
     for sample, source, schedule in zip(pilot, samples, schedules, strict=True):
         season, week = sample["season"], sample["week"]
         ref = schedule["schedule_commit"]
@@ -107,7 +112,7 @@ def main() -> None:
             raise ValueError("Pilot source changed.")
         path = CACHE / "slates" / f"{ref}.csv"
         verify(path, schedule)
-        fixtures, _ = slate_review.read_window(path, season, week, reference=False)
+        fixtures, scores = slate_review.read_window(path, season, week, reference=False)
         window = Window(
             season=season,
             week=week,
@@ -117,17 +122,43 @@ def main() -> None:
             available_at=datetime.fromisoformat(sample["schedule_pushed"]),
             fixtures={g: (y, w, t) for g, (y, w, _, t) in fixtures.items()},
         )
-        rows.append(
-            assess(window, sample, source=source, receipt=evidence[season, week, "raw"])
+        report, proof = assess(
+            window, sample, source=source, receipt=evidence[season, week, "raw"]
+        )
+        rows.append(report)
+        receipt = evidence[season, week, "schedule"]
+        results = ArchivedResults(
+            revision=receipt["revision"],
+            sha256=schedule["sha256"],
+            published_at=datetime.fromisoformat(receipt["pushed_at"]),
+            scores=tuple((key, int(home), int(away)) for key, (home, away) in scores.items()),
+        )
+        confirmations = (proof,) if report["bound_before_cutoff"] else ()
+        matched = check_result_keys(window, results, confirmations)
+        coverage.append(
+            dict(
+                mode="replay_audit",
+                season=season,
+                week=week,
+                cutoff_utc=report["cutoff_utc"],
+                score_revision=results.revision,
+                score_event_id=receipt["event_id"],
+                scores_public_utc=results.published_at.isoformat(),
+                prior_score_pairs=len(scores),
+                keys_with_completion_evidence=len(matched),
+                unchecked_game_completions=len(scores) - len(matched),
+                status=report["status"],
+            )
         )
     with closing(connect(LEDGER)) as db:
         persist(db, rows)
     out = Path("artifacts/validation_coverage.csv")
     out.parent.mkdir(exist_ok=True)
-    with out.open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=rows[0])
-        writer.writeheader()
-        writer.writerows(rows)
+    for path, table in ((out, rows), (out.with_name("replay_result_coverage.csv"), coverage)):
+        with path.open("w", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=table[0])
+            writer.writeheader()
+            writer.writerows(table)
     qualified = sum(row["bound_before_cutoff"] for row in rows)
     print(
         f"{qualified} inspected games have verified bounds. {len(rows)} pilot windows blocked. "

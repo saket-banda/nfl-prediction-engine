@@ -4,7 +4,7 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 2E in progress · Replay rule updated.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 2E complete · Phase 2 remains open.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
@@ -115,6 +115,15 @@ all three sampled games have a verified upper bound on completion. Their
 exact end times remain unknown. All three windows still need additional
 prior-game checks. No historical forecast batch has been frozen. Run `make check` to exercise
 successful freezes and late corrections using synthetic data.
+
+## Rehearse chronological splits
+
+Run `make fold-audit` after `make ingest`. The [weekly audit](docs/WEEKLY_BOUNDARIES.md)
+compares the SQL history with a Python expanding window and checks the
+two draft development calendars without reading score columns. Inspect
+`artifacts/weekly_boundaries.csv` and `artifacts/draft_folds.csv`. The
+separate `make validation-audit` command also writes
+`artifacts/replay_result_coverage.csv`. The calendars are proposals.
 
 ## Review the study
 

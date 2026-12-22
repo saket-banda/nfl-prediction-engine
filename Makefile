@@ -65,3 +65,7 @@ verify-ingest:
 .PHONY: validation-audit
 validation-audit:
 	$(PYTHON) -m nfl_prediction_engine.validation_audit
+
+.PHONY: fold-audit
+fold-audit:
+	$(PYTHON) -m nfl_prediction_engine.fold_audit

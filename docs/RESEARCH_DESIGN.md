@@ -24,6 +24,12 @@ the end time E satisfies E ≤ P < C. This establishes eligibility for the
 completion check. It cannot establish E itself or when a separate result
 or feature first became available.
 
+The [Phase 2E rehearsal](WEEKLY_BOUNDARIES.md) checked both draft calendars
+through 2023. For retrospective review, compare using the previous week's
+history with withholding that in-season week across every feature arm.
+The timing decision is open. The replay evidence and live capture rules
+remain independent of this sensitivity check.
+
 ## How the two approaches will be compared
 
 **Current planning boundary.** Reserve 2024–2025 from development while two

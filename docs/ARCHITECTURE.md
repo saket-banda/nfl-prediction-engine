@@ -15,6 +15,11 @@ snapshot ID. Forecast validation has a separate storage boundary.
 Training requires explicit approval of both the
 [research methodology and data pipeline](../PROJECT_PLAN.md).
 
+The [Phase 2E checks](WEEKLY_BOUNDARIES.md) read revised fixture and result
+IDs to rehearse splits. A separate check verifies the historical score
+file and matching raw completion evidence in memory. Only counts and
+source references leave the check. No training set is written.
+
 ## How data would move through the system
 
 Keep reusable Python in `src/nfl_prediction_engine/`. Test locally with small,
