@@ -1,4 +1,4 @@
-# Phase 2D · What the data can support
+# What the data can support
 
 The owner selected [Option B](SOURCE_VERIFICATION.md#decision-for-the-owner)
 on 2026-12-22 UTC. It separates two research questions.
@@ -146,14 +146,36 @@ behavior, with no estimate of forecasting performance. A real capture job,
 independent evidence verification for a complete window, access controls,
 training-label timing and cloud publication remain future work.
 
-### Open evidence decision
+### Replay completion rule
 
-The current rule requires exact completion evidence. A stricter requirement
-can reduce coverage if historical final markers lack a clock. A possible
-alternative for replay is a documented **upper bound**. If the exact public
-file contains a final state and a consistent last event, and the verified
-public push was strictly before the cutoff, completion can be bounded by
-that push under the assumption the final state is reliable. Preserve the
-exact completion field as unknown. Never use the push time as playing time
-or for precise rest intervals. This alternative requires owner review.
-Either approach still needs complete verified history.
+**A08 · Owner selected Option B on 2026-12-22 UTC after `c4f3180`.**
+For historical replay only, allow a documented upper bound on game
+completion. The exact-time route remains valid. A07 above describes the
+earlier audit and remains in the ledger.
+
+1. Verify the raw bytes and match the exact repository revision to its
+   [public push receipt](../config/push_evidence.csv). Check the game ID,
+   FINAL status and one non-deleted END_GAME marker last in sequence.
+2. Require scheduled kickoff < public push < weekly cutoff. Equality at
+   the cutoff cannot establish that the game ended strictly earlier.
+   A commit time alone cannot demonstrate publication.
+3. Require this evidence for every game when bounding an archived version.
+   A confirmed sample cannot certify a whole season. The normalized payload
+   must still match its declared games, checksum and schema. The selector
+   relies on upstream checks of the public receipt and raw contents.
+4. Store the publication bound in `completed_by` with per-game evidence.
+   Leave `last_event_at` null. Retain existing exact timestamps during the
+   SQLite upgrade. Never infer precise rest, assume the result feed was
+   available, or substitute an archive for a timely live receipt.
+
+| Pilot | Final state public by (UTC) | Time until deadline | Other prior games unchecked |
+| --- | --- | ---: | ---: |
+| 2022 W2 | 2022-09-14 02:11:42 | 22h 03m 18s | 287 |
+| 2023 W13 | 2023-11-28 04:24:15 | 44h 50m 45s | 450 |
+| 2023 W16 | 2023-12-19 04:36:15 | 44h 38m 45s | 494 |
+
+`make validation-audit` rechecked the pinned files against the stored
+public event receipts. All three inspected games passed this specific
+test. All three windows remain blocked on incomplete checks. The ledger
+retains the three original A07 records alongside the three new A08
+assessments. No game was promoted to a forecast batch.

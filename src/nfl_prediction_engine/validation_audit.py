@@ -1,4 +1,4 @@
-"""Audit the Phase 2C evidence against the strict replay requirements, offline."""
+"""Recheck Phase 2C files against the replay-only publication bound, offline."""
 
 import csv
 import hashlib
@@ -10,29 +10,49 @@ from pathlib import Path
 
 from . import raw_pilot, slate_review
 from .audit_inputs import CACHE, verify
+from .push_evidence import check_times, load_evidence
 from .validation_store import LEDGER, Window, connect
+from .versions import PublishedFinal
 
 
-def assess(window: Window, sample: dict) -> dict:
+def assess(window: Window, sample: dict, *, source: dict, receipt: dict) -> dict:
     """One inspected prior game per window. Never promote a pilot to a replay."""
     cutoff, required, _ = window.plan("replay")
+    key = window.season, window.week
     if (
-        (sample["season"], sample["week"]) != (window.season, window.week)
+        window.evidence != "archive"
+        or (sample["season"], sample["week"]) != key
+        or (source["season"], source["week"]) != key
+        or (int(receipt["season"]), int(receipt["week"])) != key
+        or receipt["feed"] != "raw"
+        or receipt["revision"] != source["revision"]
+        or source["game_id"] != sample["game_id"]
         or datetime.fromisoformat(sample["cutoff"]) != cutoff
         or sample["game_id"] not in required.get(window.season, set())
-        or not sample["raw_final"]
-        or sample["end_markers"] != 1
+        or datetime.fromisoformat(sample["raw_pushed"]) != check_times(receipt, cutoff)
     ):
         raise ValueError("Pilot evidence does not match this schedule.")
+    proof = PublishedFinal(
+        game_id=source["game_id"],
+        raw_sha256=source["sha256"],
+        revision=source["revision"],
+        event_id=receipt["event_id"],
+        pushed_at=datetime.fromisoformat(receipt["pushed_at"]),
+        raw_final=sample["raw_final"],
+        end_markers=sample["end_markers"],
+    )
+    kickoff = window.fixtures[proof.game_id][2]
+    qualifies = proof.confirms_before(kickoff, cutoff)
     total = sum(map(len, required.values()))
     reasons = []
     if total > 1:
         reasons.append("unchecked_prior_games")
-    if not sample["end_marker_has_time"]:
-        reasons.append("missing_exact_end_time")
+    if not qualifies:
+        reasons.append("no_pre_deadline_completion_bound")
     if not reasons:
         raise ValueError("Further checks required before admitting new evidence.")
     return dict(
+        policy="replay_verified_final_v1",
         season=window.season,
         week=window.week,
         cutoff_utc=cutoff.isoformat(),
@@ -40,11 +60,17 @@ def assess(window: Window, sample: dict) -> dict:
         schedule_sha256=window.schedule_sha256,
         schedule_pushed=window.available_at.isoformat(),
         raw_pushed=sample["raw_pushed"],
+        raw_ref=proof.revision,
+        raw_sha256=proof.raw_sha256,
+        public_event_id=proof.event_id,
         inspected_game=sample["game_id"],
         prior_games=total,
         inspected_games=1,
         unchecked_games=total - 1,
         end_marker_has_time=sample["end_marker_has_time"],
+        exact_end_utc=None,
+        completed_by_utc=proof.pushed_at.isoformat() if qualifies else None,
+        bound_before_cutoff=qualifies,
         status="blocked",
         reasons="|".join(reasons),
     )
@@ -67,6 +93,7 @@ def persist(db: sqlite3.Connection, rows: list[dict]) -> None:
 def main() -> None:
     # Re-run the pinned checks. Comparator statistics never enter the ledger.
     pilot = raw_pilot.pilot_report()
+    evidence = load_evidence()
     schedules = json.loads(slate_review.MANIFEST.read_text())
     samples = json.loads(raw_pilot.SAMPLE.read_text())
     rows = []
@@ -91,8 +118,7 @@ def main() -> None:
             fixtures={g: (y, w, t) for g, (y, w, _, t) in fixtures.items()},
         )
         rows.append(
-            assess(window, sample)
-            | dict(raw_ref=source["revision"], raw_sha256=source["sha256"])
+            assess(window, sample, source=source, receipt=evidence[season, week, "raw"])
         )
     with closing(connect(LEDGER)) as db:
         persist(db, rows)
@@ -102,7 +128,11 @@ def main() -> None:
         writer = csv.DictWriter(file, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
-    print(f"{len(rows)} pilot windows blocked. No replay inputs frozen. See {out}.")
+    qualified = sum(row["bound_before_cutoff"] for row in rows)
+    print(
+        f"{qualified} inspected games have verified bounds. {len(rows)} pilot windows blocked. "
+        f"No replay inputs frozen. See {out}."
+    )
 
 
 if __name__ == "__main__":

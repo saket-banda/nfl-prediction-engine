@@ -82,7 +82,7 @@ stronger evidence for forecast validation. No cloud tables have been created.
    A subsequent Thursday correction cannot change Wednesday's inputs.
    Training labels must independently meet the training boundary.
 
-## Phase 2D implementation boundary
+## Local implementation boundary
 
 The [SQLite validation ledger](../sql/local/validation.sql) stores one
 normalized play version per season and immutable reference. Its scope is
@@ -92,7 +92,10 @@ The schedule request, its evidence and the chosen references persist
 together. A retry keeps the first receipt and reads that same manifest.
 
 The [pilot audit](PIPELINE.md) records only blocked evidence. Real upstream
-payloads still need a verified parser and evidence chain, including final
-times. Synthetic tests cannot prove authentic publication, schedule
+payloads still need a verified parser and evidence chain. Under the
+[Phase 2E rule](PIPELINE.md#replay-completion-rule) an archive can supply
+one verified final state per game from the same public revision. Store
+the projection digest separately from each raw digest. Live mode retains
+the exact-time requirement. Synthetic tests cannot prove authentic publication, schedule
 completeness, label availability or production access control.
 Both approvals in the [plan](../PROJECT_PLAN.md) are pending.

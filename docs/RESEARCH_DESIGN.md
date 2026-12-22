@@ -1,6 +1,6 @@
 # Can finer football statistics improve next week's forecasts?
 
-**Phase 1 discussion draft · Updated in Phase 2D.** The owner retained
+**Phase 1 discussion draft · Updated in Phase 2E.** The owner retained
 the 24-hour cutoff and reserved 2024–2025. Both approvals remain pending.
 The [source pilot](SOURCE_VERIFICATION.md) tested three deadlines. No
 model was fit and there are no predictive results.
@@ -17,6 +17,12 @@ The [local pipeline](PIPELINE.md) implements the development boundary.
 The detailed P01 as-of evidence requirements below apply to deployment
 validation. The retrospective calendar and event fields are revised.
 Chronological folds and training-only transformations apply to both.
+
+For replay, the owner accepted [verified completion bounds](PIPELINE.md#replay-completion-rule).
+If a trustworthy final game is public by time P and P precedes the cutoff C,
+the end time E satisfies E ≤ P < C. This establishes eligibility for the
+completion check. It cannot establish E itself or when a separate result
+or feature first became available.
 
 ## How the two approaches will be compared
 

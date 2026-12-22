@@ -11,7 +11,7 @@ import pytest
 
 from nfl_prediction_engine import validation_audit as audit
 from nfl_prediction_engine import validation_store as store
-from nfl_prediction_engine.versions import Snapshot
+from nfl_prediction_engine.versions import PublishedFinal, Snapshot
 
 CUTOFF = datetime(2023, 9, 13, 18, tzinfo=UTC)
 HOUR = timedelta(hours=1)
@@ -189,11 +189,12 @@ def test_conflicting_retries_and_mutation_rejected(db):
         with pytest.raises(ValueError, match="Conflicting retry"):
             store.record(db, *changed)
     store.freeze(db, WEEK, mode="replay")
+    writable = ",".join(row[1] for row in db.execute("PRAGMA table_info(play_versions)"))
     for statement in (
         "DELETE FROM selected",
         "UPDATE play_versions SET payload=NULL",
         "DELETE FROM batches",
-        "INSERT OR REPLACE INTO play_versions SELECT * FROM play_versions",
+        f"INSERT OR REPLACE INTO play_versions SELECT {writable} FROM play_versions",
     ):
         with pytest.raises(sqlite3.IntegrityError, match="Append-only"), db:
             db.execute(statement)
@@ -264,15 +265,40 @@ def test_blocked_evidence_stays_outside_selection(db):
         end_marker_has_time=False,
         raw_pushed=(CUTOFF - HOUR).isoformat(),
     )
-    row = audit.assess(WEEK, sample)
+    source = dict(season=2023, week=2, game_id="first", revision="a" * 40, sha256="c" * 64)
+    receipt = dict(
+        season=2023,
+        week=2,
+        feed="raw",
+        revision="a" * 40,
+        event_id="123",
+        committed_at=(CUTOFF - 2 * HOUR).isoformat(),
+        pushed_at=sample["raw_pushed"],
+    )
+
+    def inspect(sample=sample, receipt=receipt):
+        return audit.assess(WEEK, sample, source=source, receipt=receipt)
+
+    row = inspect()
     assert row["unchecked_games"] == 1
-    assert row["reasons"] == "unchecked_prior_games|missing_exact_end_time"
+    assert row["reasons"] == "unchecked_prior_games"
+    assert row["completed_by_utc"] == sample["raw_pushed"] and row["exact_end_utc"] is None
+    at_deadline = inspect(
+        sample | dict(raw_pushed=CUTOFF.isoformat()),
+        receipt | dict(pushed_at=CUTOFF.isoformat()),
+    )
+    assert not at_deadline["bound_before_cutoff"] and at_deadline["completed_by_utc"] is None
+    assert "no_pre_deadline_completion_bound" in at_deadline["reasons"]
+    with pytest.raises(ValueError, match="match"):
+        inspect(receipt=receipt | dict(revision="d" * 40))
+    with pytest.raises(ValueError, match="final state"):
+        inspect(sample | dict(raw_final=False))
     audit.persist(db, [row])
     audit.persist(db, [row])
     assert count(db, "blocked_pilots") == 1
     assert count(db, "play_versions") == count(db, "batches") == 0
     with pytest.raises(ValueError, match="does not match"):
-        audit.assess(WEEK, sample | dict(game_id="thursday"))
+        inspect(sample | dict(game_id="thursday"))
     with pytest.raises(ValueError, match="blocked evidence"):
         audit.persist(db, [row | dict(status="verified")])
 
@@ -283,3 +309,63 @@ def test_refuse_to_open_revised_database(tmp_path):
         db.execute("CREATE TABLE snapshot (id TEXT)")
     with pytest.raises(ValueError, match="revised"):
         store.connect(path)
+
+
+def test_archive_bound_survives_storage_and_retry_without_a_synthetic_end_time(tmp_path):
+    path = tmp_path / "ledger.sqlite3"
+    proof = PublishedFinal(
+        game_id="first",
+        raw_sha256="a" * 64,
+        revision="b" * 40,
+        event_id="123",
+        pushed_at=CUTOFF - HOUR,
+        raw_final=True,
+        end_markers=1,
+    )
+    source, payload = version(proof.revision, last_event_at=None, finals=(proof,))
+    with closing(store.connect(path)) as db:
+        store.record(db, *version(games=("old",), year=2022))
+        store.record(db, source, payload)
+        assert store.freeze(db, WEEK, mode="replay")["first"] == [PLAY]
+    with closing(store.connect(path)) as db:
+        row = db.execute("SELECT * FROM play_versions WHERE season=2023").fetchone()
+        assert row["last_event_at"] is None
+        assert row["completed_by"] == proof.pushed_at.isoformat()
+        assert store._snapshot(row) == source
+        assert store.freeze(db, WEEK, mode="replay")["first"] == [PLAY]
+        with pytest.raises(ValueError, match="Conflicting retry"):
+            store.record(db, replace(source, finals=(replace(proof, event_id="987"),)), payload)
+
+
+def test_legacy_exact_timestamps_are_preserved_on_schema_upgrade(tmp_path):
+    path = tmp_path / "prior.sqlite3"
+    source, data = version()
+    with closing(sqlite3.connect(path)) as prior, prior:
+        prior.execute("""CREATE TABLE play_versions(
+            season INTEGER NOT NULL,version_ref TEXT NOT NULL,sha256 TEXT,evidence TEXT,
+            published_at TEXT,captured_at TEXT,last_event_at TEXT NOT NULL,
+            stored_at TEXT,game_ids TEXT,payload BLOB,PRIMARY KEY(season,version_ref))""")
+        prior.execute(
+            "INSERT INTO play_versions VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (
+                source.season,
+                source.version_ref,
+                source.sha256,
+                source.evidence,
+                source.published_at.isoformat(),
+                source.captured_at.isoformat(),
+                source.last_event_at.isoformat(),
+                source.captured_at.isoformat(),
+                json.dumps(sorted(source.game_ids)),
+                data,
+            ),
+        )
+    for _ in range(2):
+        with closing(store.connect(path)) as db:
+            row = db.execute("SELECT * FROM play_versions").fetchone()
+            assert store._snapshot(row) == source
+            assert (
+                row["completed_by"] == row["last_event_at"] == source.last_event_at.isoformat()
+            )
+            assert row["finals_json"] is None and row["payload"] == data
+            assert not db.execute("PRAGMA foreign_key_check").fetchall()

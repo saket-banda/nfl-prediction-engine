@@ -4,6 +4,23 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A08 · 2026-12-22 · Historical replay completion bounds
+
+Following the owner decision on `c4f3180`, repeated `make validation-audit`
+using the A04–A05 files and pinned receipts. The [replay audit](PIPELINE.md#replay-completion-rule)
+accepted three upper bounds. All exact times stayed unknown. Three windows
+remain blocked for 287, 450 and 494 unchecked prior games respectively.
+These overlapping counts describe coverage work only. The earlier A07
+records and timestamps survived. Repeating the audit reproduced the CSV
+and all six ledger records without adding a duplicate.
+
+Synthetic tests checked missing proofs, conflicting revisions, publication
+at the deadline, live exclusion and preservation of exact times. A mutation
+test initially tried to insert a generated column. Restricting that test
+to writable columns exercised the append-only trigger again. `make check`
+passed. The A06 snapshot identity was unchanged on `make verify-ingest`.
+No training, performance evaluation or reserved-season access.
+
 ## A07 · 2026-12-22 · Frozen validation inputs and blocked pilots
 
 Starting from A06 at `cf9534e`, ran `make slate-review`, `make pilot` and

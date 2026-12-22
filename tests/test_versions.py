@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
-from nfl_prediction_engine.versions import Snapshot, select_snapshot
+from nfl_prediction_engine.versions import PublishedFinal, Snapshot, select_snapshot
 
 DEADLINE = datetime(2021, 10, 6, 18, tzinfo=UTC)
 HOUR = timedelta(hours=1)
@@ -115,3 +115,57 @@ def test_invalid_evidence_and_unsupported_requests_fail_closed():
     ):
         with pytest.raises(ValueError, match="development season"):
             select(BASE, **invalid)
+
+
+def test_archive_publication_is_a_replay_only_upper_bound():
+    proof = PublishedFinal(
+        game_id="A",
+        raw_sha256="c" * 64,
+        revision="f" * 40,
+        event_id="25",
+        pushed_at=DEADLINE - HOUR,
+        raw_final=True,
+        end_markers=1,
+    )
+    second = replace(proof, game_id="B", raw_sha256="d" * 64)
+    archive = replace(
+        BASE,
+        evidence="archive",
+        published_at=proof.pushed_at,
+        captured_at=DEADLINE + HOUR,
+        version_ref=proof.revision,
+        last_event_at=None,
+        finals=(proof, second),
+    )
+    assert select(archive, mode="replay").last_event_at is None
+    assert archive.completed_by == proof.pushed_at
+    with pytest.raises(ValueError, match="No eligible"):
+        select(archive)
+    with pytest.raises(ValueError, match="No eligible"):
+        select(archive, mode="replay", cutoff=proof.pushed_at)
+    assert not proof.confirms_before(proof.pushed_at, DEADLINE)
+    for change in [
+        dict(finals=()),
+        dict(finals=(proof,)),
+        dict(finals=(proof, proof)),
+        dict(finals=(proof, replace(second, event_id="26"))),
+        dict(evidence="capture"),
+        dict(evidence="revised_only"),
+        dict(feed="results"),
+        dict(version_ref="1" * 40),
+        dict(published_at=DEADLINE),
+        dict(last_event_at=DEADLINE - 2 * HOUR),
+    ]:
+        with pytest.raises(ValueError):
+            replace(archive, **change)
+    for change in [
+        dict(raw_final=False),
+        dict(end_markers=2),
+        dict(end_markers=0),
+        dict(event_id=""),
+        dict(raw_sha256=""),
+        dict(revision=""),
+        dict(pushed_at=DEADLINE.replace(tzinfo=None)),
+    ]:
+        with pytest.raises(ValueError):
+            replace(proof, **change)

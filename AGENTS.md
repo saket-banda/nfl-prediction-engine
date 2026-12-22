@@ -34,8 +34,11 @@
   at each training boundary. Run `make ingest` and `make verify-ingest` after
   changing local ingestion or SQL, using the pinned cache. Run
   `make validation-audit` for changes to the pilot or validation ledger.
-  Keep blocked rows out of input joins. A final marker without a time cannot
-  supply an exact completion time. Review any change to this rule first.
+  Keep blocked rows out of input joins. For historical replay only, a verified
+  publication strictly before the cutoff can bound completion. Require a
+  final state, one consistent terminal marker and exact revision evidence
+  for every game. Keep exact end times unknown when only bounds are available.
+  Never use a bound for precise rest or as a live receipt.
 - Test chronological splits, join cardinality, later corrections, missing data
   and retry behavior as those pieces are implemented. Fit every learned step
   inside its training fold. Preserve a final holdout until the procedure is locked.

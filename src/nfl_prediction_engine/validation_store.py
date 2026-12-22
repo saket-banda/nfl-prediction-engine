@@ -5,13 +5,13 @@ import json
 import re
 import sqlite3
 from collections import defaultdict
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from .audit_inputs import YEARS
 from .audit_timing import _utc
-from .versions import Snapshot, select_snapshot
+from .versions import PublishedFinal, Snapshot, select_snapshot
 
 LEDGER = Path("data/warehouse/validation/evidence.sqlite3")
 DDL = Path("sql/local/validation.sql")
@@ -32,6 +32,20 @@ def connect(path: Path) -> sqlite3.Connection:
         if db.execute("SELECT 1 FROM sqlite_master WHERE name='snapshot'").fetchone():
             raise ValueError("Keep revised snapshots outside the validation ledger.")
         db.executescript(DDL.read_text())
+        # Phase 2D stored only exact times. Preserve all existing values and references.
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            columns = {r[1] for r in db.execute("PRAGMA table_info(play_versions)")}
+            if "completed_by" not in columns:
+                db.execute(
+                    "ALTER TABLE play_versions RENAME COLUMN last_event_at TO completed_by"
+                )
+                db.execute("""ALTER TABLE play_versions ADD COLUMN finals_json TEXT
+                    CHECK (finals_json IS NULL OR (evidence='archive'
+                    AND published_at IS NOT NULL AND completed_by=published_at))""")
+                db.execute("""ALTER TABLE play_versions ADD COLUMN last_event_at TEXT
+                    GENERATED ALWAYS AS
+                    (CASE WHEN finals_json IS NULL THEN completed_by END) VIRTUAL""")
         for table in TABLES:
             for action in ("UPDATE", "DELETE"):
                 db.execute(f"""CREATE TRIGGER IF NOT EXISTS prevent_{action}_{table}
@@ -88,7 +102,11 @@ def _decode(snapshot: Snapshot, payload: bytes) -> dict:
 
 
 def _snapshot(row: sqlite3.Row) -> Snapshot:
-    return Snapshot(
+    proofs = []
+    for p in json.loads(row["finals_json"] or "[]"):
+        p["pushed_at"] = datetime.fromisoformat(p["pushed_at"])
+        proofs.append(PublishedFinal(**p))
+    snapshot = Snapshot(
         feed="plays",
         season=row["season"],
         version_ref=row["version_ref"],
@@ -98,9 +116,15 @@ def _snapshot(row: sqlite3.Row) -> Snapshot:
         if row["published_at"]
         else None,
         captured_at=datetime.fromisoformat(row["captured_at"]),
-        last_event_at=datetime.fromisoformat(row["last_event_at"]),
+        last_event_at=datetime.fromisoformat(row["last_event_at"])
+        if row["last_event_at"]
+        else None,
         game_ids=frozenset(json.loads(row["game_ids"])),
+        finals=tuple(proofs),
     )
+    if snapshot.completed_by != datetime.fromisoformat(row["completed_by"]):
+        raise ValueError("Stored completion bound disagrees with public evidence.")
+    return snapshot
 
 
 def record(db: sqlite3.Connection, version: Snapshot, payload: bytes) -> None:
@@ -132,8 +156,11 @@ def record(db: sqlite3.Connection, version: Snapshot, payload: bytes) -> None:
             ):
                 raise ValueError("Conflicting retry for a stored version.")
             return
+        proofs = [asdict(p) | {"pushed_at": p.pushed_at.isoformat()} for p in version.finals]
         db.execute(
-            "INSERT INTO play_versions VALUES (?,?,?,?,?,?,?,?,?,?)",
+            """INSERT INTO play_versions
+            (season,version_ref,sha256,evidence,published_at,captured_at,completed_by,
+             stored_at,game_ids,payload,finals_json) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 version.season,
                 version.version_ref,
@@ -141,10 +168,11 @@ def record(db: sqlite3.Connection, version: Snapshot, payload: bytes) -> None:
                 version.evidence,
                 version.published_at.isoformat() if version.published_at else None,
                 version.captured_at.isoformat(),
-                version.last_event_at.isoformat(),
+                version.completed_by.isoformat(),
                 now.isoformat(),
                 json.dumps(sorted(version.game_ids)),
                 payload,
+                json.dumps(proofs, sort_keys=True) if proofs else None,
             ),
         )
 
@@ -231,7 +259,8 @@ def freeze(db: sqlite3.Connection, window: Window, *, mode: str) -> dict:
             for year, games in required.items():
                 versions = db.execute(
                     """SELECT season,version_ref,sha256,evidence,published_at,
-                    captured_at,last_event_at,game_ids FROM play_versions WHERE season=?""",
+                    captured_at,completed_by,last_event_at,finals_json,game_ids
+                    FROM play_versions WHERE season=?""",
                     (year,),
                 )
                 chosen = select_snapshot(
@@ -258,7 +287,7 @@ def freeze(db: sqlite3.Connection, window: Window, *, mode: str) -> dict:
             source = _snapshot(row)
             games = required[source.season]
             if source.game_ids != games or any(
-                _utc(window.fixtures[g][2]) >= source.last_event_at for g in games
+                _utc(window.fixtures[g][2]) >= source.completed_by for g in games
             ):
                 raise ValueError("Unexpected games or impossible completion time.")
             output.update(_decode(source, row["payload"]))

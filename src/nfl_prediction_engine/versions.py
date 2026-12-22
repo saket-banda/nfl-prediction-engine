@@ -16,6 +16,35 @@ def _utc(stamp: datetime) -> datetime:
 
 
 @dataclass(frozen=True, kw_only=True)
+class PublishedFinal:
+    """An upstream-verified final game and terminal marker in one public revision."""
+
+    game_id: str
+    raw_sha256: str
+    revision: str
+    event_id: str
+    pushed_at: datetime
+    raw_final: bool
+    end_markers: int
+
+    def __post_init__(self) -> None:
+        if (
+            not self.game_id.strip()
+            or not re.fullmatch("[0-9a-f]{64}", self.raw_sha256)
+            or not re.fullmatch("[0-9a-f]{40}", self.revision)
+            or not re.fullmatch("[0-9]+", self.event_id)
+            or self.raw_final is not True
+            or type(self.end_markers) is not int
+            or self.end_markers != 1
+        ):
+            raise ValueError("Missing final state, terminal marker or public evidence.")
+        object.__setattr__(self, "pushed_at", _utc(self.pushed_at))
+
+    def confirms_before(self, kickoff: datetime, cutoff: datetime) -> bool:
+        return _utc(kickoff) < self.pushed_at < _utc(cutoff)
+
+
+@dataclass(frozen=True, kw_only=True)
 class Snapshot:
     """Metadata for immutable bytes. Upstream checks must verify the digest and evidence.
 
@@ -30,8 +59,9 @@ class Snapshot:
     evidence: Literal["capture", "archive", "revised_only"]
     published_at: datetime | None
     captured_at: datetime
-    last_event_at: datetime
+    last_event_at: datetime | None
     game_ids: frozenset[str]
+    finals: tuple[PublishedFinal, ...] = ()
 
     def __post_init__(self) -> None:
         if not self.feed.strip() or not self.version_ref.strip():
@@ -44,12 +74,41 @@ class Snapshot:
             raise ValueError("Historical evidence requires a documented publication time.")
         object.__setattr__(self, "game_ids", frozenset(self.game_ids))
         object.__setattr__(self, "captured_at", _utc(self.captured_at))
-        object.__setattr__(self, "last_event_at", _utc(self.last_event_at))
         if self.published_at is not None:
             object.__setattr__(self, "published_at", _utc(self.published_at))
+        proofs = tuple(sorted(self.finals, key=lambda p: p.game_id))
+        object.__setattr__(self, "finals", proofs)
+        if self.last_event_at is None:
+            if (
+                self.evidence != "archive"
+                or self.feed != "plays"
+                or not proofs
+                or len(proofs) != len(self.game_ids)
+                or {p.game_id for p in proofs} != self.game_ids
+                or any(
+                    p.revision != self.version_ref
+                    or p.event_id != proofs[0].event_id
+                    or p.pushed_at != self.published_at
+                    for p in proofs
+                )
+            ):
+                raise ValueError(
+                    "A replay bound requires every final game in the same public revision."
+                )
+        else:
+            if proofs:
+                raise ValueError("Keep exact times separate from completion bounds.")
+            object.__setattr__(self, "last_event_at", _utc(self.last_event_at))
         publication_bound = self.published_at or self.captured_at
-        if not self.last_event_at <= publication_bound <= self.captured_at:
+        if not self.completed_by <= publication_bound <= self.captured_at:
             raise ValueError("Invalid event, publication or capture order.")
+
+    @property
+    def completed_by(self) -> datetime:
+        """For eligibility only. A publication bound must never supply an exact end time."""
+        return (
+            self.last_event_at if self.last_event_at is not None else self.finals[0].pushed_at
+        )
 
     @property
     def available_at(self) -> datetime:
@@ -78,7 +137,7 @@ def select_snapshot(
             continue
         if mode == "live" and row.evidence != "capture":
             continue
-        if row.available_at > deadline or row.last_event_at >= deadline:
+        if row.available_at > deadline or row.completed_by >= deadline:
             continue
         previous = eligible.get(row.version_ref)
         if previous is not None:

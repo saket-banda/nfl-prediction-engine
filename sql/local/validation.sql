@@ -6,10 +6,14 @@ CREATE TABLE IF NOT EXISTS play_versions (
     evidence TEXT NOT NULL CHECK (evidence IN ('archive','capture')),
     published_at TEXT,
     captured_at TEXT NOT NULL,
-    last_event_at TEXT NOT NULL,
+    completed_by TEXT NOT NULL,
     stored_at TEXT NOT NULL,
     game_ids TEXT NOT NULL,
     payload BLOB NOT NULL,
+    finals_json TEXT CHECK (finals_json IS NULL OR
+        (evidence='archive' AND published_at IS NOT NULL AND completed_by=published_at)),
+    last_event_at TEXT GENERATED ALWAYS AS
+        (CASE WHEN finals_json IS NULL THEN completed_by END) VIRTUAL,
     PRIMARY KEY (season, version_ref)
 );
 

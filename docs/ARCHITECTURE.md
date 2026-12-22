@@ -57,10 +57,11 @@ A successful freeze has been demonstrated with synthetic data only.
    and record each game path and object ID under that revision.
 2. Check required game coverage and play keys before accepting a version.
    Store the parser revision and exclusion reason with each cleaned row.
-   Keep scores isolated. A final flag and public push can bound when a
-   final state was visible, but cannot fill a missing exact end time.
-   Keep that time unknown and withhold the version from any selector
-   requiring it.
+   Keep scores isolated. The [replay rule](PIPELINE.md#replay-completion-rule)
+   allows a verified public final state to establish completion by a bound.
+   Store the original file digest, public event and time for each game.
+   `completed_by` gates eligibility and `last_event_at` remains null for
+   bounded records. Live capture still requires exact event evidence.
 3. For a replay, join on feed, season, version and game. Use the same
    eligible games for all arms. Keep late comparison data outside feature
    joins. Under Option B, keep retrospective snapshots and
