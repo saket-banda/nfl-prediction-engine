@@ -4,11 +4,12 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 2C · Historical evidence under review.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 2C complete · Research scope under review.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
-[source pilot](docs/SOURCE_VERIFICATION.md) verifies public pushes and schedules
-for three development weeks. The 2024 and 2025 seasons are reserved.
+[source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
+development weeks and matched 353 eligible plays in three prior games.
+No full season has been verified for replay. The 2024 and 2025 seasons remain reserved.
 Both approvals are pending and no models have been fitted.
 
 ## Start locally
@@ -83,6 +84,12 @@ It requires base R and Git with partial fetch support. Repeat offline with
 For the three-week pilot run `make slate-fetch` after `make audit-fetch`,
 then `make slate-review` offline. The [optional public push rescan](docs/SOURCE_VERIFICATION.md#reproduce-the-publication-and-fixture-checks)
 uses `make verify-pushes` and retrieves about 467 MB of temporary logs.
+
+To reproduce the raw play comparison, run `make pilot-fetch` after
+`make audit-fetch`, then `make pilot` offline. This requires Git and
+base R. See `artifacts/raw_pilot.csv` for the differences and timestamps.
+Two comparison files arrived after their deadlines. Keep all three
+comparisons outside the forecast inputs.
 
 ## Review the study
 

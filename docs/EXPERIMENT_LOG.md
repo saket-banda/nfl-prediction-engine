@@ -4,6 +4,19 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A05 · 2026-12-21 to 2026-12-22 · Raw play reconstruction
+
+Using the A04 deadlines at `c492ed3`, selected the latest scheduled kickoff
+of the preceding week for each of the [three raw samples](../config/raw_pilot.json).
+Ran `make pilot-fetch` and repeated `make pilot` offline. The [full report](SOURCE_VERIFICATION.md)
+records 529 raw events, 495 processed events and 353 eligible plays on both
+sides. The eligible keys, classifications, downs, possession and offensive
+yardage agreed. The general yards field differed on 13 eligible plays.
+Two processed versions were late and used for comparison only. Final
+markers lacked precise end timestamps. All nine audit reports reproduced
+byte-for-byte. The parser was developed on these examples. No full season
+has been verified, no model was fitted and 2024–2025 remain reserved.
+
 ## A04 · 2026-12-21 · Public events and prior results
 
 On the A03 baseline `01ebc5d`, selected 2022 W2 and 2023 W13 and W16 to

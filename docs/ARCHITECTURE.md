@@ -4,8 +4,9 @@
 development play files, then writes aggregate quality and weekly timing
 reports with Polars. An optional Python script calls base R to read dated
 RDS files for version comparisons. The [history check](HISTORICAL_COVERAGE.md)
-reads Git trees without retrieving raw game files. These timing screens
-cannot populate the selector's verified evidence field. GitHub Actions runs
+reads Git trees without retrieving raw game files. The [Phase 2C pilot](SOURCE_VERIFICATION.md)
+separately verified six public pushes and examined three raw games.
+Neither check establishes complete season coverage. GitHub Actions runs
 offline checks using synthetic fixtures. Raw data stays in the ignored local
 cache. No Databricks or Supabase resources have been provisioned by this work.
 Training requires explicit approval of both the
@@ -41,6 +42,33 @@ run before showing a completed batch. Keep raw data in Delta Lake.
 The [Phase 2B table design](DATA_CONTRACTS.md) specifies snapshot keys,
 cleaning precedence and how live capture differs from documented replay.
 An offline selector tests these decisions on synthetic event metadata.
+
+### Proposed ingestion and storage
+
+1. Capture the schedule revision used to set the deadline, plus each
+   source version, hash, publication evidence and UTC receipt in an
+   append-only manifest. For raw game files, pin the repository revision
+   and record each game path and object ID under that revision.
+2. Check required game coverage and play keys before accepting a version.
+   Store the parser revision and exclusion reason with each cleaned row.
+   Keep scores isolated. A final flag and public push can bound when a
+   final state was visible, but cannot fill a missing exact end time.
+   Keep that time unknown and withhold the version from any selector
+   requiring it.
+3. For a replay, join on feed, season, version and game. Use the same
+   eligible games for all arms. Keep late comparison data outside feature
+   joins. If a retrospective study is authorized, store its snapshots and
+   results under a distinct mode that cannot substitute for replay or live
+   data. Block missing inputs and record the reason.
+4. Rebuild a frozen batch after adding a later correction. Check that its
+   source IDs and values remain identical. Repeating a capture of the same
+   bytes must preserve the original receipt. Conflicting bytes under an
+   immutable ID must fail. Test these properties in local storage before
+   implementing Delta tables or publishing anything to Supabase.
+
+These are proposed controls. The pilot writes audit reports only.
+
+### Time rules
 
 Use UTC throughout. Each source version needs a stable key, event time,
 evidence of when it became available, ingestion time, and a snapshot ID.

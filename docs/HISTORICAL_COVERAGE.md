@@ -4,6 +4,10 @@
 deadline during review. The raw NFL game files are the strongest lead for
 recent years. The evidence still falls short of a complete historical replay.
 
+The [Phase 2C follow-up](SOURCE_VERIFICATION.md) checked public events,
+schedule revisions and raw play contents for a three-week pilot. The
+figures below describe the original metadata and archive screens.
+
 ## Results by season
 
 Each cell counts weeks with a candidate out of weeks screened. A dash means

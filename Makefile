@@ -47,3 +47,10 @@ slate-review:
 
 verify-pushes:
 	$(PYTHON) -m nfl_prediction_engine.push_evidence --download
+
+.PHONY: pilot-fetch pilot
+pilot-fetch:
+	$(PYTHON) -m nfl_prediction_engine.raw_pilot --fetch
+
+pilot:
+	$(PYTHON) -m nfl_prediction_engine.raw_pilot

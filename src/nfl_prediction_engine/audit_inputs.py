@@ -56,6 +56,7 @@ def cache_file(target: Path, url: str, metadata: dict, *, fetch: bool) -> None:
             command = {
                 "candidates": ".venv/bin/python scripts/check_archives.py --fetch",
                 "history": "make history-fetch",
+                "pilot": "make pilot-fetch",
             }.get(target.parent.name, "make audit-fetch")
             raise FileNotFoundError(f"Missing {target.name}. Run {command} first.")
         target.parent.mkdir(parents=True, exist_ok=True)

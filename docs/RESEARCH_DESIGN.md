@@ -1,9 +1,16 @@
 # Can finer football statistics improve next week's forecasts?
 
-**Phase 1 discussion draft · 2026-12-20.** No choices are approved or locked.
-The subsequent [source audit](NFLVERSE_AUDIT.md) examined 2010–2023 data
-quality only. No model was fit and there are no predictive results. Every
-numeric study setting below is a proposal.
+**Phase 1 discussion draft · Updated after Phase 2C.** The owner retained
+the 24-hour cutoff and reserved 2024–2025. Both approvals remain pending.
+The [source pilot](SOURCE_VERIFICATION.md) tested three deadlines. No
+model was fit and there are no predictive results.
+
+The open [research scope decision](SOURCE_VERIFICATION.md#decision-for-the-owner)
+changes which claims a later comparison can support. A retrospective study
+of revised data could compare methods on a common historical dataset.
+Estimating performance with information actually available before games
+requires documented versions at every relevant cutoff. Keep these results
+separate if both studies are authorized.
 
 ## How the two approaches will be compared
 
