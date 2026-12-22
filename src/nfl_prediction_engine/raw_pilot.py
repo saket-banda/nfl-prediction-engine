@@ -101,10 +101,8 @@ def audit_game(
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fetch", action="store_true", help="Retrieve missing pinned inputs")
-    args = parser.parse_args()
+def pilot_report(*, fetch: bool = False) -> list[dict]:
+    """Recheck the pinned evidence directly, without trusting previous report files."""
     prepare_inputs()
     evidence = load_evidence()
     samples = json.loads(SAMPLE.read_text())
@@ -120,9 +118,17 @@ def main():
         key = sample["season"], sample["week"]
         report.append(
             audit_game(
-                sample, schedules[key], evidence, archives[COMPARISONS[key]], fetch=args.fetch
+                sample, schedules[key], evidence, archives[COMPARISONS[key]], fetch=fetch
             )
         )
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fetch", action="store_true", help="Retrieve missing pinned inputs")
+    args = parser.parse_args()
+    report = pilot_report(fetch=args.fetch)
     output = Path("artifacts/raw_pilot.csv")
     output.parent.mkdir(exist_ok=True)
     pl.DataFrame(report).write_csv(output)

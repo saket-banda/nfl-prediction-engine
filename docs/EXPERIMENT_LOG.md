@@ -4,6 +4,22 @@
 proposal. Environment checks and synthetic tests provide no evidence about
 predictive performance.
 
+## A07 · 2026-12-22 · Frozen validation inputs and blocked pilots
+
+Starting from A06 at `cf9534e`, ran `make slate-review`, `make pilot` and
+`make validation-audit` offline. The [coverage report](PIPELINE.md)
+records one inspected raw game for each of the 288, 451 and 495 prior-game
+windows. None of the three inspected end markers had an exact timestamp.
+All three stayed blocked. No real play version or batch entered selection.
+Repeating the checks reproduced the CSVs and preserved the first block times.
+
+Synthetic storage tests covered a newly discovered timely archive, a late
+correction, conflicting retries, a missing season, a database restart and
+attempts to backdate live inputs. The frozen version and plays stayed fixed.
+Ran `make doctor` and `make check`. No MLflow runs, forecasts, model scores,
+training, protocol approval or holdout access. Review the completion
+evidence rule separately from the remaining coverage checks.
+
 ## A06 · 2026-12-22 · Reproducible retrospective ingestion
 
 The owner chose Option B after `397d51f`. Used `make audit`, `make ingest`

@@ -61,3 +61,7 @@ ingest:
 
 verify-ingest:
 	$(PYTHON) -m nfl_prediction_engine.retrospective --verify-only
+
+.PHONY: validation-audit
+validation-audit:
+	$(PYTHON) -m nfl_prediction_engine.validation_audit

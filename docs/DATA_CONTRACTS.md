@@ -82,8 +82,17 @@ stronger evidence for forecast validation. No cloud tables have been created.
    A subsequent Thursday correction cannot change Wednesday's inputs.
    Training labels must independently meet the training boundary.
 
-The prototype checks timestamps and supplied game sets. It cannot authenticate
-evidence, prove that a game is complete, authorize a label join or persist a
-manifest. Before deployment, test those boundaries, duplicate writes and
-replay of the stored data under late changes. Keep publication and source
-clocks in UTC. Both approvals in the [plan](../PROJECT_PLAN.md) are pending.
+## Phase 2D implementation boundary
+
+The [SQLite validation ledger](../sql/local/validation.sql) stores one
+normalized play version per season and immutable reference. Its scope is
+plays only. Each payload maps game IDs to lists of play ID, disposition,
+down, possession and yards. Each must match the required games exactly.
+The schedule request, its evidence and the chosen references persist
+together. A retry keeps the first receipt and reads that same manifest.
+
+The [pilot audit](PIPELINE.md) records only blocked evidence. Real upstream
+payloads still need a verified parser and evidence chain, including final
+times. Synthetic tests cannot prove authentic publication, schedule
+completeness, label availability or production access control.
+Both approvals in the [plan](../PROJECT_PLAN.md) are pending.

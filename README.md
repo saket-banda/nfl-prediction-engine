@@ -4,7 +4,7 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 2D in progress · Option B selected.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 2D complete · Option B selected.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
@@ -72,7 +72,7 @@ uses base R to read historical RDS files and writes `artifacts/nflverse_candidat
 Read the [draft cleaning rules and versioned pipeline](docs/DATA_CONTRACTS.md).
 The play review writes per-season counts to `artifacts/nflverse_play_review.csv`
 and a limited exception list to `artifacts/nflverse_play_exceptions.csv`.
-The snapshot selector has only been exercised with synthetic inputs.
+Successful forecast input freezes have only been exercised with synthetic data.
 
 For [history and reporting delays](docs/HISTORICAL_COVERAGE.md), use
 `make history-fetch` after `make audit-fetch`. This checks 29 processed
@@ -105,6 +105,15 @@ from deployment validation. The local SQLite files isolate game results from
 fixtures and plays. A weekly view includes earlier games only. Revisions can
 still contain information published later. Keep the files out of replay and
 live runs.
+
+## Check forecast evidence
+
+After the three-game pilot setup, run `make validation-audit` offline. Inspect
+`artifacts/validation_coverage.csv` for each blocked week. The [validation ledger](docs/PIPELINE.md#forecast-validation)
+records the reasons separately from usable play versions. All three sampled
+windows lack complete raw history checks and exact end timestamps. No
+historical forecast batch has been frozen. Run `make check` to exercise
+successful freezes and late corrections using synthetic data.
 
 ## Review the study
 

@@ -87,3 +87,73 @@ times are specific to each build.
 Inspect `artifacts/retrospective_quality.csv` and `artifacts/retrospective_weeks.csv`
 locally. Both carry the mode and snapshot ID. These are integrity checks.
 No cross-validation fit, prediction or performance measurement has run.
+
+## Forecast validation
+
+For A07, run `make validation-audit` after the [pilot setup](SOURCE_VERIFICATION.md#can-the-earlier-raw-data-reconstruct-the-proposed-statistics).
+This offline command requires the existing caches, Git and base R. It checks
+the pinned pilot inputs again instead of trusting an editable CSV. The
+processed comparison files and revised schedule serve only as audit checks.
+
+The command writes `artifacts/validation_coverage.csv` and records the
+reasons for each block in `data/warehouse/validation/evidence.sqlite3`.
+The previous season plus games played so far in the current season define
+the pilot coverage check. This is a diagnostic window, independent of the
+eventual feature lookback.
+
+| Pilot | Prior games in window | Raw games inspected | Unchecked | Exact time on inspected end marker |
+| --- | ---: | ---: | ---: | --- |
+| 2022 W2 | 288 | 1 | 287 | Absent |
+| 2023 W13 | 451 | 1 | 450 | Absent |
+| 2023 W16 | 495 | 1 | 494 | Absent |
+
+**All three windows remain blocked.** The [earlier score checks](SOURCE_VERIFICATION.md#schedules-and-outcomes)
+covered these prior game keys, while raw play inspections covered one game
+per window. Unchecked means we have yet to examine that version's contents.
+The windows overlap. Do not add their counts to estimate distinct games
+or use this selected sample to estimate an archive success rate.
+
+The [ledger](../src/nfl_prediction_engine/validation_store.py) has separate
+tables for blocked evidence, play versions, weekly requests and the version
+chosen for each source season. The real local pilot created three blocked
+records and **zero** play versions or frozen batches. Retrying the audit
+preserved all three timestamps. The positive path below uses synthetic
+data in disposable databases.
+
+1. The caller supplies a verified schedule revision, hash, availability
+   and fixtures. Derive the deadline from the earliest target kickoff.
+   Require every prior game in the supplied window. Exclude the entire
+   target week. Unknown or late schedule evidence blocks the request.
+2. Verify the checksum of each normalized play payload. Check its exact
+   game keys, unique play IDs and allowed fields. Reject labels and revised
+   versions. The digest identifies the projection. Upstream verification
+   must still connect the original bytes, parser and publication evidence.
+3. Select one whole timely version per source season. Archive publication
+   can qualify for replay. Live mode requires actual local receipt and a
+   timely freeze. A completed event must precede the cutoff strictly. A
+   version may arrive exactly at the deadline. A newer incomplete version
+   blocks selection instead of mixing rows from different revisions.
+4. Freeze the request and selections in one SQLite transaction. Reread by
+   the stored references on retry. A changed schedule or conflicting bytes
+   under the same key fail. Corrections receive a new key. The application
+   connection rejects updates, deletes and replacements.
+
+The tests include a week spanning two source seasons. We reopened the file,
+inserted a late correction and a newly discovered earlier publication, then
+read the same original values. A later week could use a new complete version.
+Missing seasons rolled back the entire write. These tests check storage
+behavior, with no estimate of forecasting performance. A real capture job,
+independent evidence verification for a complete window, access controls,
+training-label timing and cloud publication remain future work.
+
+### Open evidence decision
+
+The current rule requires exact completion evidence. A stricter requirement
+can reduce coverage if historical final markers lack a clock. A possible
+alternative for replay is a documented **upper bound**. If the exact public
+file contains a final state and a consistent last event, and the verified
+public push was strictly before the cutoff, completion can be bounded by
+that push under the assumption the final state is reliable. Preserve the
+exact completion field as unknown. Never use the push time as playing time
+or for precise rest intervals. This alternative requires owner review.
+Either approach still needs complete verified history.

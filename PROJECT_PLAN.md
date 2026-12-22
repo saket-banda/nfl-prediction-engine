@@ -1,6 +1,6 @@
 # NFL prediction engine · Project plan
 
-**Phase 2D in progress · Option B selected.** The [local pipeline](docs/PIPELINE.md)
+**Phase 2D complete · Option B selected.** The [local pipeline](docs/PIPELINE.md)
 has a reproducible, revised 2010–2023 dataset. No complete season is verified
 for historical replay. No modeling, calibration or performance evaluation has run.
 
@@ -63,10 +63,23 @@ captures. Keep the 24-hour weekly deadline and reserve 2024–2025. This
 decision leaves the final split and both approval gates open.
 
 The revised snapshot reconciles games, results and classified play records.
-Its SQL views restrict history to earlier weeks. The next check exercises
-separate version storage, frozen inputs, late corrections and retries.
+Its SQL views restrict history to earlier weeks. A separate validation
+ledger passed synthetic tests for late corrections, conflicting retries
+and incomplete batches. All three real pilot windows remain blocked.
+See [A06 and A07](docs/PIPELINE.md) for verification and limits.
 
 ## Remaining Phase 2 work
+
+**Next owner review.** Choose whether to retain the exact completion
+requirement or allow a verified pre-deadline final state as a documented
+[upper bound for replay](docs/PIPELINE.md#open-evidence-decision). The
+current selector still requires an exact last-event time. No choice here
+resolves the missing prior-game evidence or changes the forecast deadline.
+
+For the retrospective study, specify the time rule for prior outcomes,
+test label joins and weekly fold boundaries using synthetic data, then
+review coverage, source scope and the split before exploration. Keep
+approval for revised data distinct from evidence for replay.
 
 Before scaling raw data collection, check broader source terms, freeze the
 parser and test it on unseen development games. Record gaps by season and
@@ -105,6 +118,7 @@ selections each week with no real wagering.
 | 2026-12-22 | Retain primary offensive stats in the raw pilot and keep late comparisons separate | The event-level yardage differed on 13 plays. The pilot cannot establish correctness for unseen games or approve a production parser. |
 | 2026-12-22 | Owner selected Option B at the Phase 2C review | A longer retrospective history helps compare methods. Later revisions can affect the comparison, so deployment claims require independent evidence. |
 | 2026-12-22 | Use local SQLite files for inputs and outcomes with one shared snapshot ID | Test constraints and joins offline without cloud spend. File separation reduces accidental joins but cannot enforce production access policy. |
+| 2026-12-22 | Store validation references separately and freeze all required seasons together | Re-selecting the latest known version on retry can rewrite earlier inputs. Missing evidence blocks a batch and can reduce coverage. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

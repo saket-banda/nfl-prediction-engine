@@ -32,7 +32,10 @@
   Use UTC and one deadline per week. Require a verified version at each
   cutoff for replay or live use. Keep outcomes separate and check availability
   at each training boundary. Run `make ingest` and `make verify-ingest` after
-  changing local ingestion or SQL, using the pinned cache.
+  changing local ingestion or SQL, using the pinned cache. Run
+  `make validation-audit` for changes to the pilot or validation ledger.
+  Keep blocked rows out of input joins. A final marker without a time cannot
+  supply an exact completion time. Review any change to this rule first.
 - Test chronological splits, join cardinality, later corrections, missing data
   and retry behavior as those pieces are implemented. Fit every learned step
   inside its training fold. Preserve a final holdout until the procedure is locked.

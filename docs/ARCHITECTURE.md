@@ -44,7 +44,10 @@ run before showing a completed batch. Keep raw data in Delta Lake.
 
 The [Phase 2B table design](DATA_CONTRACTS.md) specifies snapshot keys,
 cleaning precedence and how live capture differs from documented replay.
-An offline selector tests these decisions on synthetic event metadata.
+The [Phase 2D implementation](PIPELINE.md) uses a separate SQLite ledger.
+A transaction saves the weekly schedule request and selected play versions
+across seasons. The pilot writes only to the blocked evidence table.
+A successful freeze has been demonstrated with synthetic data only.
 
 ### Proposed ingestion and storage
 
@@ -69,7 +72,10 @@ An offline selector tests these decisions on synthetic event metadata.
    immutable ID must fail. Test these properties in local storage before
    implementing Delta tables or publishing anything to Supabase.
 
-These are proposed controls. The pilot writes audit reports only.
+The local tests cover the storage and retry behavior above. The broader
+capture, parser and evidence checks remain proposed for full production
+feeds. SQLite assumes a trusted local user. Production roles, permissions
+and a tested capture clock remain necessary.
 
 ### Time rules
 
