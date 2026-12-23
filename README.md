@@ -211,6 +211,9 @@ The rehearsal saves 122 weekly fits and slates before joining evaluation
 labels. Its results include accuracy on decided games, log loss, Brier
 score and calibration. Exact 0.5 picks go to the designated home team.
 Ties are counted separately and remain non-home-wins for probability scores.
+The verified run recorded 62.34% winner accuracy across 1,832 decided
+games, log loss 0.646564 and Brier score 0.227360 across all 1,839 targets.
+See the [run record](docs/EXPERIMENT_LOG.md#model-b--verified-development-engine-rehearsal).
 
 ## Reproduce the expanded coverage check
 

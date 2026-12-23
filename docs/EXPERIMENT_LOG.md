@@ -524,3 +524,41 @@ games. Assign exact 0.5 forecasts to the designated home team for the pick.
 Count ties separately and keep ties as non-home-wins in probability scores.
 The rehearsal tests the interface and measures existing development
 predictions. It introduces no challenger or new feature search.
+
+## Model B · Verified development engine rehearsal
+
+Ran `b-a06-rehearsal-01` at
+`625258075335dee39d1f2ec34d463d20f8dd3456` against the existing A06 snapshot
+`a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Used the approved primary Option C weekly fits, the P01 L2 grid,
+scikit-learn 1.8.0 and one BLAS thread. The learner and selection were
+deterministic. Local MLflow 3.19.0 recorded finished run
+`2bfa03263de64934984a98b34c52ba89`. The ignored run folder contains
+the models, forecasts, summary, tracking database and an independent
+`rehearsal_verification.json` report.
+
+| Period | Targets | Correct / decided | Ties | Winner accuracy | Log loss | Brier |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2017–2023 | 1,839 | 1,142 / 1,832 | 7 | 62.34% | 0.646564 | 0.227360 |
+| 2022–2023 subset | 543 | 329 / 541 | 2 | 60.81% | 0.649004 | 0.228684 |
+
+The full development calibration bands, from lowest to highest, had mean
+probabilities of 16.25%, 33.13%, 50.89%, 68.64% and 84.52%, versus observed
+home-win rates of 22.22%, 32.24%, 49.32%, 66.86% and 79.35%. The band counts
+were 18, 304, 734, 691 and 92. The recent period is a subset of the same
+forecasts. These are retrospective results on revised data.
+
+Independent checks matched 122 model identities, fitting key hashes,
+target slates and cutoffs against the original primary P01 ledger. The
+maximum per-game probability difference was 2.22e-16. Standalone run
+`b-a06-slate-01` fit 2023 Week 18, scored all 16 games in another process,
+and retried the same score successfully. Its fit and predictions matched
+the rehearsal after excluding generation time. No rehearsal execution
+failures were recorded.
+
+`make doctor`, `make check` (248 tests, 15 subtests), `make fold-audit`,
+`make timing-audit` and `make validation-audit` passed. Validation still
+reported three blocked replay windows and zero frozen replay batches.
+The rehearsal read no reserved seasons and produced no verified
+prospective forecast. The next proposed experiment is a small chronological
+Elo benchmark against B on matched A06 slates under a reviewed protocol.

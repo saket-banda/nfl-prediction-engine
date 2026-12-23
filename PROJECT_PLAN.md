@@ -1,21 +1,24 @@
 # NFL prediction engine · Project plan
 
-**P01 A06 development run complete.** On the primary Option C policy,
-HM increased mean log loss by 0.002916 per game relative to B across
-1,839 games. The 2024–2025 holdout remains sealed. No complete season is
-verified for historical replay.
+**Model B local slate workflow verified.** On pinned A06, B picked
+1,142 of 1,832 decided games correctly (62.34%) and had log loss 0.646564
+across 1,839 games. The 2024–2025 holdout remains sealed. No complete
+season is verified for historical replay.
 
 ## Current handoff
 
-**Model B engine first.** Reuse the approved A06 retrospective pipeline and
-P01 B procedure for a local slate workflow. Save training-only scaling,
-coefficients, fit identity and the weekly forecast separately. Rehearse on
-the 2017–2023 chronological development calendar before comparing challengers.
+**Model B local workflow checkpoint.** Implementation at `6252580`
+exports training-only scaling, coefficients, fit identity and separate
+weekly predictions. The rehearsal reproduced all 122 primary P01 slates
+and 1,839 probabilities within 2.23e-16. A separate 16-game slate scored
+successfully after model reload. See the [experiment log](docs/EXPERIMENT_LOG.md).
 Both reserved seasons stay sealed while the final candidate and protocol
 are selected. The earlier B-only final evaluation draft is on hold for this
 review and grants no access. Start prospective shadow forecasts when
 verified pregame inputs support a complete slate and the live pipeline and
-methodology are approved. Keep the 24-hour weekly cutoff.
+methodology are approved. Keep the 24-hour weekly cutoff. The next model
+comparison is a prespecified Elo benchmark, pending protocol and pipeline
+review. Verified prospective operation remains open.
 
 **Phase 3A · Coverage and join checks.** The GitHub handoff was verified
 at `93c6ea0`. The [candidate register](docs/P01_CANDIDATES.md) and join
@@ -77,7 +80,7 @@ cannot establish causation.
 | --- | --- | --- |
 | Research methodology | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [P01 retrospective development methodology](docs/RESEARCH_DESIGN.md) at `f3da676`. Final evaluation and deployment validation require separate decisions. |
 | Data pipeline | **Approved · 2026-12-23 UTC** | Owner explicitly approved `0e7c20b` for local revised-data development, using the pinned 2010–2023 A06 snapshot and the [Phase 2H scope](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review). |
-| Final evaluation methodology and pipeline | **Pending** | The [draft final protocol](docs/P01_FINAL_EVALUATION.md) is for owner review. After reviewing `167673d`, the owner carried B forward for planning. Holdout access, final fitting and scoring require separate approval. |
+| Final evaluation methodology and pipeline | **Pending** | The [earlier B-only draft](docs/P01_FINAL_EVALUATION.md) is on hold during engine improvement. The selected final candidate, methodology, restricted pipeline and holdout access require explicit approval. |
 
 Record explicit owner decisions here with the UTC date, revision and scope.
 A passing test or configuration change grants no approval. Revisit affected
