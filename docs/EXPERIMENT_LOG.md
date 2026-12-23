@@ -696,3 +696,12 @@ It missed the 0.005 improvement criterion and its confidence interval
 crossed zero. Keep B as the engine candidate and close the registered
 comparison. These are revised retrospective results. Neither reserved
 season was accessed and no prospective forecast ran.
+
+## Opponent-adjusted team strength · Draft for approval
+
+The [draft protocol](OPPONENT_ADJUSTED_STRENGTH.md) proposes adjusting B's
+point margins by a shrunken measure of each prior opponent's pregame
+strength. It uses the same primary A06 slates, two correction strengths
+and the existing three L2 settings. It carries forward the paired
+log-loss advancement rule. Methodology and pipeline scope are pending
+review. No fit, outcome evaluation or reserved-season access occurred.
