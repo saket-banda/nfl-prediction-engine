@@ -159,6 +159,20 @@ Keep local run databases under ignored `artifacts/`. The
 [record layout](docs/ARCHITECTURE.md#p01-run-records) explains how to
 trace a prediction to its fold and annual choice.
 
+To run the approved development comparison from a committed revision,
+install the optional MLflow dependency and choose a new local run ID.
+
+```sh
+.venv/bin/python -m pip install -c requirements/dev-constraints.txt -e '.[tracking]'
+.venv/bin/python -m nfl_prediction_engine.p01_development p01-a06-example
+```
+
+The command verifies pinned A06 and writes its SQLite prediction ledger,
+MLflow database and aggregate reports under `artifacts/p01/<run-id>/`.
+It checks all persisted outer predictions against the pinned calendar
+before joining evaluation scores. Each attempt uses a new directory so
+failed attempts and their MLflow run IDs remain available.
+
 ## Reproduce the expanded coverage check
 
 After the three-game pilot setup, run `make coverage-fetch` to retrieve the

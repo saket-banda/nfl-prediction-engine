@@ -424,3 +424,24 @@ confirmed the existing A06 snapshot. `make fold-audit` and
 outer targets and the 543-game recent subset. All fitted probabilities
 in this checkpoint used synthetic data. No A06 fit, MLflow run, outer
 scoring or holdout access occurred.
+
+## P01 · 2026-12-23 · Planned A06 development execution
+
+Use the P01 approvals at `0e7c20b` and `f3da676` and the verified
+Phase 4B base `fd3c4ed`. Test whether HM lowers paired per-game log
+loss against B in Option C primary. The comparison uses the earlier-week
+lag as a sensitivity test, the same targets for every arm, annual
+L2 selection on three preceding seasons, and weekly expanding refits.
+Use the pinned A06 schedule, with one UTC cutoff 24 hours before the
+weekly opener. The 2022–2023 results are a subset of the 2017–2023
+predictions. Keep 2024–2025 sealed.
+
+Check all persisted prediction keys and cutoffs against the audited
+outer calendar before evaluating. Use the registered grid and group
+budget. Report paired log-loss differences, Brier scores, five calibration
+bands and the circular season-stratified week bootstrap with 10,000
+draws and seed 42. Use the 0.005 natural-log-unit threshold for context.
+Report the other arm contrasts as exploratory. Keep the adoption rule
+for a separate final evaluation. Track each policy and arm in local
+MLflow and preserve the run ledger and aggregate evidence in ignored
+local storage. Execution status and run IDs will be appended after the run.
