@@ -1,9 +1,8 @@
 # NFL prediction engine · Project plan
 
-**Phase 3 exploration complete.** P01 has a registered candidate pool,
-verified chronological feature coverage, and a redundancy review on the
-revised A06 snapshot. Phase 4 has verified the L2 learner and durable
-run records on synthetic fixtures. No A06 model has been fit. No complete season is
+**P01 A06 development run complete.** On the primary Option C policy,
+HM increased mean log loss by 0.002916 per game relative to B across
+1,839 games. The 2024–2025 holdout remains sealed. No complete season is
 verified for historical replay.
 
 ## Current handoff
@@ -37,13 +36,19 @@ before scoring, annual selections and complete weekly forecasts. A
 reopened run uses the recorded selection. Failed attempts and conflicting
 retries leave prior evidence intact. See the [experiment log](docs/EXPERIMENT_LOG.md).
 
-**Next checkpoint · A06 development execution.** Use the verified A06
-snapshot and the locked P01 procedure. Prepare the run entry point and
-link the actual Git revision, environment and MLflow runs to the experiment
-log. Verify common scored target membership before any paired comparison.
-Keep one UTC cutoff 24 hours before each opener, 2022–2023 as a subset
-of the 2017–2023 predictions, and 2024–2025 sealed. Bring material
-protocol changes to the owner. All three replay windows remain blocked.
+**Phase 4C · A06 development execution.** Ran P01 at `e5e9913` on the
+pinned snapshot. Verified matching game keys and 24-hour UTC cutoffs
+for 122 outer weeks under both Option C policies before scoring.
+The sensitivity estimate was +0.002881 log-loss units per game for HM
+relative to B. The 2022–2023 subset also favored B under both policies.
+Verified 10 finished local MLflow runs and the fitting keys and cutoffs
+in 346 persisted folds. The [experiment log](docs/EXPERIMENT_LOG.md)
+records the intervals, selections, run IDs and local evidence.
+
+**Remaining decisions.** Any follow-up feature search or locked final
+evaluation requires review with the owner. Keep 2024–2025 sealed.
+The P01 result concerns the revised-data development study. All three
+replay windows remain blocked.
 
 ## Research objective
 

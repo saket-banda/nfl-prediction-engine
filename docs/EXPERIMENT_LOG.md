@@ -445,3 +445,52 @@ Report the other arm contrasts as exploratory. Keep the adoption rule
 for a separate final evaluation. Track each policy and arm in local
 MLflow and preserve the run ledger and aggregate evidence in ignored
 local storage. Execution status and run IDs will be appended after the run.
+
+## P01 · 2026-12-23 · A06 development results
+
+Ran `p01-a06-development-01` at Git revision
+`e5e99136b27f467a6a83fea20b7cc29683e44441` from 06:11:35 to 06:15:02 UTC.
+The snapshot was
+`a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Used the pinned L2 learner with one BLAS thread and local MLflow 3.19.0.
+The local directory `artifacts/p01/p01-a06-development-01/` holds the
+source manifest, dependency versions, SQLite prediction ledger, annual
+selections, aggregate results and MLflow tracking database.
+
+Before outer scoring, the runner verified that all five arms in both
+policies had the same game IDs and cutoffs as the 122 audited weeks.
+The recent slice reused 543 of the 1,839 predictions per arm and policy.
+Independent checks matched all 346 recorded folds to the timing audit's
+target and fitting key hashes and recalculated the primary contrast for
+both periods and policies. There were no recorded fitting failures or
+target subgroup fallbacks. `make fold-audit` and `make timing-audit` passed.
+
+| Policy and period | Games | B log loss | HM log loss | HM minus B | 95% interval, three-week blocks |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Primary, 2017–2023 | 1,839 | 0.646564 | 0.649480 | +0.002916 | [+0.000684, +0.005161] |
+| Sensitivity, 2017–2023 | 1,839 | 0.649001 | 0.651882 | +0.002881 | [+0.000348, +0.005470] |
+| Primary, 2022–2023 | 543 | 0.649004 | 0.653025 | +0.004021 | [+0.001518, +0.006564] |
+| Sensitivity, 2022–2023 | 543 | 0.648604 | 0.654357 | +0.005752 | [+0.002751, +0.009090] |
+
+Positive differences favor B. Both two- and four-week block intervals
+also favored B in each window. B had the lowest pooled log loss and
+Brier score among the five arms under either policy. On the primary
+policy, the pooled exploratory H-minus-B and M-minus-B contrasts were
++0.001601 and +0.001297. The hierarchy kept early-down passing for 2018
+and 2019 under both policies, and early-down rushing for primary 2021
+and sensitivity 2017. No first-down child passed. In 2022–2023, H
+equaled B and HM equaled M under both policies.
+
+The run gives no development evidence of the prespecified 0.005 log-loss
+improvement for HM. The block intervals condition on the forecasts and
+the revised development calendar. Keep the 2024–2025 holdout sealed
+and leave final evaluation and adoption for separate review.
+
+| Policy | B | H | M | HM | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Primary | `c0f2b73dddc3400fa5354067860ab27a` | `e8a7d631bd8f481d800a0690eb1fbb15` | `1a157d684bc9489da08235c331e8cf87` | `695c2a8c13604f80a6fbe64cfa0e23a0` | `ba010ac275044c40af003f5287383efe` |
+| Sensitivity | `a14abdc02976401da8349ebe5d966d4c` | `e9faddd271ca4da583cfa2296990559e` | `ab4a03edf1d84c6d862e2d5dbfc34c35` | `d878dd6ef2f24fc3aae2b0c9bc2a2757` | `3978381517a7471cb08027070be00a7e` |
+
+All 10 MLflow runs finished. The tracking API confirmed their revision
+and snapshot tags, metrics and four registered artifacts per run. No
+holdout, replay or live evaluation ran.

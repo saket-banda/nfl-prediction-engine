@@ -77,8 +77,16 @@ After reopening the database, weekly forecasting reads the recorded
 annual selection. An identical retry keeps the first timestamp. A
 different payload for an existing key fails, and the two policies must
 agree on the targets and cutoff for any week recorded by both. Inner
-evaluation labels stay in the source result store. Outer evaluation
-and MLflow tracking are pending. See the [local schema](../sql/local/p01_runs.sql).
+evaluation labels stay in the source result store. See the
+[local schema](../sql/local/p01_runs.sql).
+
+The development runner loads verified A06 and reads outer predictions
+back from the ledger. It checks each arm and policy against the audited
+target keys and cutoffs, stores the verification manifest, then reads
+evaluation labels. The local MLflow database records one run per policy
+and arm, with the paired result summaries, annual choices and provenance
+as artifacts. The fold and prediction ledger stays next to the tracking
+database under the same ignored run directory.
 
 ## How data would move through the system
 

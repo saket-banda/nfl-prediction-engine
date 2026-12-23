@@ -4,7 +4,13 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 4B synthetic verification complete.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**P01 development run complete.** On pinned A06, HM increased mean
+log loss by 0.002916 per game relative to B under the primary Option C
+policy. Both policies used the same 1,839 development targets. See the
+[experiment log](docs/EXPERIMENT_LOG.md) for the uncertainty intervals,
+recent subset and local MLflow run IDs.
+
+The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
@@ -16,10 +22,9 @@ The [P01 candidate register](docs/P01_CANDIDATES.md) records A06 feature
 coverage, chronological joins, candidate redundancy and the baseline
 rationale. Run `make p01-audit` and `make p01-redundancy` on the pinned cache
 to reproduce the local diagnostics. The [handoff](PROJECT_PLAN.md#current-handoff)
-records the next Phase 4 checkpoint.
+records the current checkpoint.
 Run `make test` to verify annual P01 selection, weekly L2 logistic fits
-and the durable SQLite run records on synthetic fixtures. The A06 study
-run is pending.
+and the durable SQLite run records on synthetic fixtures.
 The [Phase 2H review](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review)
 verifies the chosen 2017–2023 retrospective development calendar under
 Option C, with a 2022–2023 breakdown. It records the revised pipeline's

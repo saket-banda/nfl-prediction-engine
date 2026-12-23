@@ -3,7 +3,8 @@
 **P01 retrospective development protocol · 2026-12-23 UTC.** The owner
 approved this methodology at `f3da676` and the local revised-data pipeline
 at `0e7c20b`. Both approvals cover retrospective development. NFL seasons
-2024–2025 remain sealed. No predictive results exist.
+2024–2025 remain sealed. The A06 development results and execution
+revisions are in the [experiment log](EXPERIMENT_LOG.md).
 
 The [parser audit](PIPELINE_REVIEW.md#phase-2g-parser-review) checks data
 agreement. Games from the same two weeks can share teams and data issues.
