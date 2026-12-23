@@ -226,6 +226,6 @@ that would use them.
 Phase 2 closes with the local retrospective pipeline and its evidence
 review. The owner explicitly approved the pinned local revised-data
 pipeline at `0e7c20b` on 2026-12-23 UTC. The
-[approval record](../PROJECT_PLAN.md#approval-record) tracks this decision
-and the pending P01 methodology approval. The final holdout and
+[approval record](../PROJECT_PLAN.md#approval-record) also records P01
+methodology approval at `f3da676`. The final holdout and
 deployment validation procedure still need separate owner review.

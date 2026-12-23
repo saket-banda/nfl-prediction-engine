@@ -301,3 +301,12 @@ prior games at every target under either Option C policy. This check
 used neither scores nor play-level values. Feature-value coverage and
 training-join cardinality still need checks when those steps are built.
 No execution, model runs or performance evidence accompany this plan.
+
+## P01 · 2026-12-23 · Owner methodology approval
+
+The owner explicitly approved the P01 retrospective development
+methodology at `f3da676`. The local revised-data pipeline approval
+references `0e7c20b`. Phase 3 can begin with the candidate register,
+feature coverage and chronological join checks under the approved
+protocol. Final evaluation and deployment scope still require separate
+review. The 2024–2025 seasons remain sealed. No model run occurred.

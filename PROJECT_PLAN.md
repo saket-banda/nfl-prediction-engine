@@ -13,20 +13,20 @@ verified the weekly keys and documented permitted uses and limits.
 The owner deferred broader raw collection. All three replay windows
 remain blocked. NFL seasons 2024–2025 remain reserved.
 
-**Current checkpoint · P01 methodology review.** The owner approved the
-local retrospective pipeline at `0e7c20b` and chose P01 for the first
-study. The [P01 development protocol](docs/RESEARCH_DESIGN.md) is ready for
-separate approval. Phase 3 starts once the owner approves that protocol
-against its reviewed revision. Keep the 24-hour cutoff and reserve
-2024–2025. The final evaluation and deployment procedures remain open.
+**Next checkpoint · Phase 3 exploration.** The owner approved the local
+retrospective pipeline at `0e7c20b` and the [P01 development protocol](docs/RESEARCH_DESIGN.md)
+at `f3da676`. Start with the candidate register, feature coverage and
+chronological join checks. Keep the 24-hour cutoff and reserve 2024–2025.
+Final evaluation and deployment procedures require separate decisions.
 
-**New chat prompt · after P01 approval is recorded**
+**New chat prompt · Phase 3**
 
 > Read AGENTS.md, PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
-> the latest docs/EXPERIMENT_LOG.md entries. Verify the GitHub revision and
-> both explicit approvals. Begin Phase 3 with the P01 candidate register,
-> feature coverage and chronological join checks. Keep Option C, the
-> 24-hour UTC deadline, 2017–2023 development evaluation with a 2022–2023
+> the latest docs/EXPERIMENT_LOG.md entries. Check the GitHub branch and
+> verify the pipeline approval at `0e7c20b` and the P01 methodology approval
+> at `f3da676`. Begin Phase 3 with the P01 candidate register, feature
+> coverage and chronological join checks on the pinned A06 snapshot.
+> Keep Option C, the 24-hour UTC deadline, 2017–2023 development evaluation with a 2022–2023
 > breakdown, and 2024–2025 sealed. Bring material protocol changes to me
 > before implementing them.
 
@@ -41,7 +41,7 @@ a valid outcome. Predictive importance alone cannot establish causation.
 
 | Decision | Status | Reviewed revision and scope |
 | --- | --- | --- |
-| Research methodology | **Pending** | Proposed P01 retrospective development protocol. Final evaluation and deployment validation require separate decisions. |
+| Research methodology | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [P01 retrospective development methodology](docs/RESEARCH_DESIGN.md) at `f3da676`. Final evaluation and deployment validation require separate decisions. |
 | Data pipeline | **Approved · 2026-12-23 UTC** | Owner explicitly approved `0e7c20b` for local revised-data development, using the pinned 2010–2023 A06 snapshot and the [Phase 2H scope](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review). |
 
 Record explicit owner decisions here with the UTC date, revision and scope.

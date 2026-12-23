@@ -101,6 +101,5 @@ completeness, label availability or production access control.
 The [result check](WEEKLY_BOUNDARIES.md#replay-result-availability) requires
 the frozen schedule revision and an exact one-to-one prior-key match.
 Audit coverage may be partial. The result join must be complete.
-The [approval record](../PROJECT_PLAN.md#approval-record) limits pipeline
-approval to local revised-data development. P01 methodology awaits separate
-approval.
+The [approval record](../PROJECT_PLAN.md#approval-record) covers the
+local revised-data pipeline and the P01 retrospective methodology.

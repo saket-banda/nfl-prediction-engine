@@ -1,9 +1,9 @@
 # Can finer football statistics improve next week's forecasts?
 
 **P01 retrospective development protocol · 2026-12-23 UTC.** The owner
-chose P01 as the first study and approved the local revised-data pipeline
-at `0e7c20b`. This protocol is proposed for separate methodology approval.
-NFL seasons 2024–2025 remain sealed. No predictive results exist.
+approved this methodology at `f3da676` and the local revised-data pipeline
+at `0e7c20b`. Both approvals cover retrospective development. NFL seasons
+2024–2025 remain sealed. No predictive results exist.
 
 The [parser audit](PIPELINE_REVIEW.md#phase-2g-parser-review) checks data
 agreement. Games from the same two weeks can share teams and data issues.
