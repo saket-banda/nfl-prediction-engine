@@ -87,3 +87,7 @@ parser-fetch:
 
 parser-review:
 	$(PYTHON) -m nfl_prediction_engine.parser_review
+
+.PHONY: p01-audit
+p01-audit:
+	$(PYTHON) -m nfl_prediction_engine.p01

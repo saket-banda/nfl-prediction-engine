@@ -4,7 +4,7 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 2 complete through Phase 2H.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 3 in progress.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
@@ -12,8 +12,10 @@ development weeks and matched 353 eligible plays in three prior games.
 No full season has been verified for replay. The 2024 and 2025 seasons remain reserved.
 The owner approved the local revised-data pipeline at `0e7c20b` and the
 [P01 development protocol](docs/RESEARCH_DESIGN.md) at `f3da676`.
-The [Phase 3 handoff](PROJECT_PLAN.md#current-handoff) begins with the
-candidate register, feature coverage and chronological join checks.
+The first Phase 3 checkpoint verified [P01 feature coverage and fitting
+joins](docs/P01_CANDIDATES.md) on A06. Run `make p01-audit` locally against
+the pinned cache to reproduce the checks. The [handoff](PROJECT_PLAN.md#current-handoff)
+tracks remaining exploration.
 The [Phase 2H review](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review)
 verifies the chosen 2017–2023 retrospective development calendar under
 Option C, with a 2022–2023 breakdown. It records the revised pipeline's

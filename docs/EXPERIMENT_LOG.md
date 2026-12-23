@@ -310,3 +310,33 @@ references `0e7c20b`. Phase 3 can begin with the candidate register,
 feature coverage and chronological join checks under the approved
 protocol. Final evaluation and deployment scope still require separate
 review. The 2024–2025 seasons remain sealed. No model run occurred.
+
+## P01 · 2026-12-23 · Phase 3A coverage and chronological joins
+
+Verified the Phase 3 GitHub handoff at `93c6ea0`, the revised pipeline
+approval at `0e7c20b` and methodology approval at `f3da676`. Recorded
+the [candidate register](P01_CANDIDATES.md) and ran `make p01-audit` on
+the verified A06 snapshot. Each Option C policy returned 3,375 complete
+feature rows across 2011–2023, including all 1,839 outer targets and 543
+keys in the recent-period subset. There were zero subgroup fallbacks.
+The audit checked 376,020 primary and 372,853 sensitivity fitting links
+using each game's own feature deadline. Counts describe links across
+weekly windows and can include the same game many times.
+
+The first run of the synthetic duplicate-key case recreated a temporary
+view as a persistent view and failed before exercising the duplicate
+check. Recreating it in the temporary schema let the test exercise the
+intended guard. The synthetic join tests also cover the postponed kickoff
+at the deadline, missing labels and history, franchise-relative margins,
+pooled rates, subgroup fallback and a feature supplied under the wrong
+deadline.
+
+The audit CSVs matched byte for byte on retry. `make verify-ingest`,
+`make fold-audit` and `make timing-audit` passed on the pinned cache.
+`make check` passed 223 tests and 15 subtests.
+
+The audit used revised prior scores for margins and read fitting labels
+for join checks. It did not fit scaling, select candidates, create
+forecasts, analyze outcomes, measure performance or start an MLflow run.
+Both reserved seasons stayed sealed. Phase 3 exploration continues with
+candidate redundancy and baseline rationale.

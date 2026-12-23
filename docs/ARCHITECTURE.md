@@ -37,6 +37,14 @@ The fold and timing exports use the same revised snapshot ID and
 compare game IDs via hashes. Result keys establish join coverage.
 Replay qualification requires separate publication evidence.
 
+Phase 3A builds [P01 candidate inputs](P01_CANDIDATES.md) locally over the
+verified A06 snapshot. It groups eligible plays by game, role, family and
+down, selects the eight most recent eligible games per franchise, and uses
+the separate result file for prior margins. Fitting joins use the later
+week for result eligibility and the source game's own deadline for the
+keyed feature row. Only coverage counts and errors leave the audit. Fold
+scaling, interaction products, model selection and performance are pending.
+
 ## How data would move through the system
 
 Keep reusable Python in `src/nfl_prediction_engine/`. Test locally with small,

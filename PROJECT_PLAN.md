@@ -1,34 +1,27 @@
 # NFL prediction engine · Project plan
 
-**Phase 2 complete through Phase 2H.** The [local pipeline](docs/PIPELINE.md)
-has a reproducible, revised 2010–2023 dataset. No complete season is verified
+**Phase 3 in progress.** The [local pipeline](docs/PIPELINE.md) has a
+reproducible, revised 2010–2023 dataset. No complete season is verified
 for historical replay. No modeling, calibration or performance evaluation has run.
 
 ## Current handoff
 
-**Phase 2H · Calendar and pipeline review complete.** The owner selected
-2017–2023 as the primary development evaluation with a 2022–2023
-breakdown under Option C. [A14](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review)
-verified the weekly keys and documented permitted uses and limits.
-The owner deferred broader raw collection. All three replay windows
-remain blocked. NFL seasons 2024–2025 remain reserved.
+**Phase 3A · P01 candidate coverage and chronological joins verified.**
+The GitHub handoff was verified at `93c6ea0`. The [candidate register](docs/P01_CANDIDATES.md)
+maps the approved B, H, M and HM comparisons to the audited components.
+Pinned A06 produced all 3,375 feature rows per Option C policy, with zero
+subgroup fallbacks. The real fitting joins matched the independently
+audited game keys and synthetic tests exercised the own-week cutoff and
+missing and duplicate inputs. The 1,839 outer target keys include all
+543 keys in the 2022–2023 breakdown. See the [experiment log](docs/EXPERIMENT_LOG.md).
 
-**Next checkpoint · Phase 3 exploration.** The owner approved the local
-retrospective pipeline at `0e7c20b` and the [P01 development protocol](docs/RESEARCH_DESIGN.md)
-at `f3da676`. Start with the candidate register, feature coverage and
-chronological join checks. Keep the 24-hour cutoff and reserve 2024–2025.
-Final evaluation and deployment procedures require separate decisions.
-
-**New chat prompt · Phase 3**
-
-> Read AGENTS.md, PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
-> the latest docs/EXPERIMENT_LOG.md entries. Check the GitHub branch and
-> verify the pipeline approval at `0e7c20b` and the P01 methodology approval
-> at `f3da676`. Begin Phase 3 with the P01 candidate register, feature
-> coverage and chronological join checks on the pinned A06 snapshot.
-> Keep Option C, the 24-hour UTC deadline, 2017–2023 development evaluation with a 2022–2023
-> breakdown, and 2024–2025 sealed. Bring material protocol changes to me
-> before implementing them.
+**Next checkpoint · Phase 3 exploration.** Examine candidate redundancy
+and baseline rationale within the approved scope. Prepare the annual inner
+selection and weekly training procedure before measuring performance.
+Keep the 24-hour UTC weekly cutoff, Option C and the paired 2017–2023
+development calendar. The final evaluation design and deployment
+procedure still require separate decisions. All three replay windows
+remain blocked. NFL seasons 2024–2025 remain sealed.
 
 ## Research objective
 
