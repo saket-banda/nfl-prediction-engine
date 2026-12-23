@@ -635,3 +635,12 @@ improvement was below 0.005 and the interval included zero. Keep B as the
 engine candidate and Elo as a benchmark. The registered comparison is
 closed, including the K grid. These are revised retrospective results.
 Neither reserved season was accessed, and no prospective forecast ran.
+
+## Recency-weighted team form · Draft for approval
+
+The [draft protocol](RECENCY_WEIGHTED_FORM.md) tests recency weighting on
+the same eight prior team games as B. It proposes two half-lives crossed
+with the three existing L2 strengths, one chronological outer run on
+matched A06 slates, and the paired log-loss advancement rule. Methodology
+and pipeline scope are pending review. No recency fits, metrics or
+reserved-season access occurred.
