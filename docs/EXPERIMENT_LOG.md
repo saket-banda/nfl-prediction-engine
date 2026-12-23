@@ -253,3 +253,28 @@ with five unsupported games. The [per-week review](PIPELINE_REVIEW.md#phase-2g-p
 records remaining coverage gaps. Two offline runs produced identical CSV
 hashes. No parser changes followed inspection. No fitting, prediction,
 model comparison, MLflow run or change to replay eligibility.
+
+## A14 · Phase 2H calendar and pipeline review · 2026-12-23 UTC
+
+Starting at `0103799`, ran `make audit`, `make ingest`,
+`make verify-ingest`, `make fold-audit` and `make timing-audit` on the
+verified cache. On the existing A06 snapshot, matched study, snapshot,
+UTC deadlines, target membership and candidate fitting membership across
+all 241 weeks for both timing policies. The prior-season history stayed
+identical at all 14 Week 1 deadlines. Both outer calendar examples
+reconciled to their weekly keys and preceding inner blocks. See the
+[key cross-check](WEEKLY_BOUNDARIES.md#phase-2h-calendar-cross-check).
+
+Re-ran `make validation-audit`, `make coverage-audit` and
+`make parser-review`. The baseline replay checks stayed blocked in all
+three weeks. A11 reproduced 19/45 exact matches and A13 reproduced 24/29
+exact matches on its preselected new games. The
+[closing review](PIPELINE_REVIEW.md#phase-2h-pipeline-review) records
+unconfirmed histories and scope by source. These are coverage findings.
+`make check` passed 217 tests and 15 subtests.
+
+The owner confirmed Option C, selected 2017–2023 for the primary
+retrospective development evaluation and 2022–2023 as a breakdown of
+the same predictions, and deferred broader raw collection. Both approvals
+remain pending. There was no holdout access, model fit, performance
+measurement or MLflow run.

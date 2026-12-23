@@ -4,13 +4,17 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 2G complete · Phase 2 remains open.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 2 complete through Phase 2H.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
 development weeks and matched 353 eligible plays in three prior games.
 No full season has been verified for replay. The 2024 and 2025 seasons remain reserved.
 Both approvals are pending and no models have been fitted.
+The [Phase 2H review](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review)
+verifies the chosen 2017–2023 retrospective development calendar under
+Option C, with a 2022–2023 breakdown. It records the revised pipeline's
+scope and the replay gaps carried forward.
 
 ## Start locally
 
@@ -123,7 +127,9 @@ compares the SQL history with a Python expanding window and checks the
 two draft development calendars without reading score columns. Inspect
 `artifacts/weekly_boundaries.csv` and `artifacts/draft_folds.csv`. The
 separate `make validation-audit` command also writes
-`artifacts/replay_result_coverage.csv`. The calendars are proposals.
+`artifacts/replay_result_coverage.csv`. The audit preserves both original
+calendar examples. Use 2017–2023 for the primary comparison and summarize
+the same predictions for 2022–2023 as a recent-period breakdown.
 
 After `make ingest`, run `make timing-audit` to enforce [Option C](docs/WEEKLY_BOUNDARIES.md#option-c).
 The two policies share every target and weekly deadline. The sensitivity

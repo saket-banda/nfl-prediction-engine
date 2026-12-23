@@ -1,29 +1,33 @@
 # NFL prediction engine · Project plan
 
-**Phase 2G complete · Phase 2 remains open.** The [local pipeline](docs/PIPELINE.md)
+**Phase 2 complete through Phase 2H.** The [local pipeline](docs/PIPELINE.md)
 has a reproducible, revised 2010–2023 dataset. No complete season is verified
 for historical replay. No modeling, calibration or performance evaluation has run.
 
 ## Current handoff
 
-**Phase 2G · Parser review complete.** [A13](docs/PIPELINE_REVIEW.md#phase-2g-parser-review)
-matched 41/45 familiar games and 24/29 newly checked games. Five new games
-remain unsupported. All three historical replay windows remain blocked.
-See the [roadmap](#roadmap) for deliverables across all nine phases.
+**Phase 2H · Calendar and pipeline review complete.** The owner selected
+2017–2023 as the primary development evaluation with a 2022–2023
+breakdown under Option C. [A14](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review)
+verified the weekly keys and documented permitted uses and limits.
+The owner deferred broader raw collection. All three replay windows
+remain blocked. NFL seasons 2024–2025 remain reserved.
 
-**Next proposed checkpoint · Phase 2H.** Obtain the owner's choice of
-development calendar below. Document the split and compare its weekly keys
-against the timing audit. Prepare a pipeline review listing eligible sources,
-unresolved replay gaps and limits on deployment claims. Decide whether to
-extend the raw audit before scaling it. Preserve the 24-hour cutoff, reserved
-2024–2025 seasons and both approval gates. Phase 3 waits for explicit approval.
+**Next checkpoint · Approval review.** Review the revised-data pipeline
+for its retrospective scope and the methodology separately. Settle
+material protocol questions with the owner, including the final evaluation
+design and criteria for choosing a method. Keep the 24-hour cutoff.
+Phase 3 begins after explicit approval of both the methodology and data
+pipeline against the reviewed revision.
 
 **New chat prompt**
 
 > Read AGENTS.md, PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
-> the latest docs/EXPERIMENT_LOG.md entries. Check Git status, branch and
-> remote revision. Resume from the current handoff and decision record.
-> Preserve pending decisions and stop at the next approval gate.
+> the Phase 2H entries in docs/PIPELINE_REVIEW.md and docs/EXPERIMENT_LOG.md.
+> Verify the Phase 2H GitHub revision. Prepare the separate methodology
+> and retrospective pipeline reviews for explicit approval before Phase 3.
+> Keep the 24-hour cutoff, Option C, the 2017–2023 development calendar
+> with a 2022–2023 breakdown, and the 2024–2025 reservation.
 
 ## Research objective
 
@@ -125,17 +129,25 @@ Freeze commit `c055eb1` preceded retrieval. A13 repeated A11 unchanged,
 then checked revised rules on both samples. See the [experiment log](docs/EXPERIMENT_LOG.md).
 The checks establish no prediction performance.
 
-**Next owner decision.** Choose 2017–2023 (122 weeks, 1,839 games) or
-2022–2023 (36 weeks, 543 games) for main development evaluation. We recommend
-the longer period for more weekly comparisons with a prespecified recent
-breakdown to examine changing conditions. The shorter period emphasizes
-recency. Its overlap prevents an independent confirmation.
+## Phase 2H · Calendar and pipeline review
 
-## Remaining Phase 2 work
+**Owner direction, 2026-12-23 UTC, reviewing `0103799`.** Apply Option C
+to development evaluation. Retain the 24-hour cutoff and keep 2024–2025
+reserved. Use 2017–2023 (122 weeks, 1,839 games) for primary development
+evaluation and report 2022–2023 (36 weeks, 543 of those same games)
+separately to examine more recent conditions. Use the same weekly
+predictions in the breakdown. Defer broader raw collection and carry
+the replay gaps forward.
 
-Resolve the final split before exploration. Keep both 2024 and 2025
-reserved meanwhile. Review data scope, sources and the procedure
-separately before approving the pipeline and methodology.
+The revised-data snapshot, quality and reconciliation reports, split
+checks, replay guards and [pipeline review](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review)
+fulfill the Phase 2 deliverables for the selected scope.
+
+## Work after Phase 2
+
+Review data scope, sources and the procedure separately before approving
+the pipeline and methodology. Keep both 2024 and 2025 reserved while the
+final evaluation design remains open.
 
 Before scaling raw collection, review permitted uses and unresolved cases.
 Freeze any further repairs before testing on additional unseen games.
@@ -144,10 +156,9 @@ Record gaps by season and weekly deadline.
 Expand to team and player statistics, injuries, travel, forecast weather and
 timestamped odds only where coverage and timing support the intended use.
 
-**Protect 2024 and 2025 from exploration until the split is settled.** The
+**Protect 2024 and 2025 until the owner approves a locked final evaluation.** The
 audit fetcher allows only 2010–2023 play files and a pre-holdout schedule.
 Use pre-holdout revisions for any raw inspection. Keep game payloads local.
-The two alternatives are recorded in the [research design](docs/RESEARCH_DESIGN.md).
 Use coverage metadata for reserved periods without exposing their outcomes.
 If exact source histories cannot be recovered, discuss a shorter common window,
 a longer uniform lag or prospective capture before changing the study.
@@ -180,6 +191,8 @@ selections each week with no real wagering.
 | 2026-12-22 | Owner chose Option C after `856a7c1` | Preserve recency and measure dependence on the latest week. The sensitivity analysis requires a second run under the same design and cannot replace missing replay evidence. |
 | 2026-12-22 | Keep the frozen 45-game audit separate from future parser revisions | Repairs informed by these games require new independent examples. Completion and play agreement are different checks. |
 | 2026-12-22 | Keep A13 diagnostic only and retain all unsupported games | Dropping difficult cases would inflate agreement. The two new weeks share source revisions with the regression sample. |
+| 2026-12-23 | Owner confirmed Option C and chose 2017–2023 primary development with a 2022–2023 breakdown, reviewing `0103799` | Seven seasons give more weekly comparisons. The recent breakdown reuses a subset and provides descriptive evidence about that period. |
+| 2026-12-23 | Owner deferred broader raw collection during Phase 2H | Close the revised-data milestone with the replay gaps documented. A new parser audit needs another freeze and unseen sample, and alone would leave other required games unchecked. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

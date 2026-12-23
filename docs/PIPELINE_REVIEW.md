@@ -1,4 +1,4 @@
-# Phase 2F · Pipeline review
+# Phase 2 · Pipeline review
 
 **2026-12-22 UTC.** The owner selected the two retrospective timing rules.
 The research methodology and the data pipeline each still need approval.
@@ -6,7 +6,7 @@ The weekly cutoff remains 24 hours before the first scheduled kickoff.
 NFL seasons 2024 and 2025 remain reserved. No models or transformations
 have been fitted and no forecasts have been published.
 
-## Readiness by purpose
+## Phase 2F readiness by purpose
 
 | Purpose | Verified | Still open |
 | --- | --- | --- |
@@ -134,16 +134,15 @@ redistribution assumption for the separate [raw repository](https://github.com/n
 Keep data, play descriptions and scores out of Git. No bulk publication
 or cloud transfer is part of this work.
 
-## Next owner decision
+## Calendar alternatives considered
 
-Choose a development calendar before examining performance. The longer
-2017–2023 window gives 122 weeks and 1,839 games. The shorter 2022–2023
+The 2017–2023 candidate gives 122 weeks and 1,839 games. The shorter 2022–2023
 window gives 36 weeks and 543 games, concentrating on more recent
 conditions. The shorter window sits entirely inside the longer window.
-A practical choice is to use the longer window as the main development
-comparison and predeclare a recent-period breakdown. The overlapping
-breakdown cannot serve as an independent validation set. Neither option
-opens the 2024–2025 holdout.
+The owner selected the longer window with a recent-period breakdown in
+[Phase 2H](#phase-2h-pipeline-review). Because the breakdown reuses
+games from the primary window, it describes recent seasons within the
+same evaluation. Both candidate calendars exclude the reserved seasons.
 
 ## Phase 2G parser review
 
@@ -174,3 +173,56 @@ unresolved in v2. The two new weeks are disjoint from A11 but share its
 archive history. Exact agreement with a processed file cannot establish
 ground truth. Repeat with the README commands. The local per-game file
 is `artifacts/parser_review.csv`. Blank play counts indicate no exact match.
+
+## Phase 2H pipeline review
+
+**A14 · 2026-12-23 UTC.** The owner chose 2017–2023 as the primary
+development period and 2022–2023 as a breakdown of the same predictions.
+Both use Option C with matched targets and a shared weekly UTC cutoff 24
+hours before the opener. Use the same report membership for every arm
+within each policy. Keep NFL seasons 2024 and 2025 reserved.
+
+### Scope for pipeline approval
+
+| Evidence | Use proposed for approval | Limit |
+| --- | --- | --- |
+| Pinned pre-holdout schedule and 14 nflverse processed play files | Local, revised 2010–2023 regular-season schedules, identifiers, play classifications and history. Use the separate results file for eligible historical labels after both approvals. | The revised fields can contain later edits. The kickoff rule orders history on this calendar and provides no proof of actual completion or timely publication. |
+| Exact historical schedule and raw Git revisions with verified push receipts | Local factual coverage, completion and prior result checks at the three specified pilot deadlines. | Every required game and timely input version needs evidence before freezing a batch. Publication bounds cannot measure precise rest or live receipt. |
+| Dated processed archives | Diagnostic comparison of audited fields. | Two pilot comparators arrived after the deadline. All comparison files stay outside replay inputs. |
+| Synthetic validation data | Test result join cardinality, missing evidence, correction handling and retry behavior. | These tests establish behavior on the fixtures. They carry no real forecast or deployment evidence. |
+
+The [source terms review](SOURCE_VERIFICATION.md#source-terms-and-data-handling)
+details attribution and the local factual scope for raw data. Any broader
+reuse needs a source-specific terms and version review. Additional team or
+player statistics, injuries, travel, forecast weather and odds remain
+unreviewed for inclusion in this pipeline. Before adopting any of those
+feeds, verify required fields, coverage and availability for the study
+that would use them.
+
+### Checks and remaining gaps
+
+- The [pinned A06 snapshot](PIPELINE.md#a06--verification-on-2026-12-22-utc)
+  reproduced 3,631 regular-season target and result keys across 241 weeks.
+  It retained 456,018 eligible plays from 643,377 events with zero
+  unresolved classifications. The audit covers recorded play definitions
+  and key reconciliation. Feature-level completeness still needs review
+  for the selected lookbacks and later joins.
+- The [calendar cross-check](WEEKLY_BOUNDARIES.md#phase-2h-calendar-cross-check)
+  confirmed identical targets and deadlines under both timing policies in
+  all 241 weeks. The chosen outer window covers 122 weeks and 1,839
+  target games. Its recent subset covers 36 weeks and 543 games.
+- Replay remains blocked at 2022 W2, 2023 W13 and 2023 W16. The A13
+  recheck confirmed completion and prior result evidence for 16/288,
+  30/451 and 31/495 required games respectively. These windows overlap.
+  Five of the 29 newly checked games remained unsupported by v2. Replay
+  additionally needs full usable inputs and label availability evidence
+  at each training boundary. No real forecast batch was frozen.
+- The owner deferred further raw collection. Preserve both diagnostic
+  parser versions and the frozen samples. A future revision would need an
+  independently selected sample before claiming improved generalization.
+  Deployment validation can use documented complete replay windows or
+  prospective capture, subject to a separate scope decision.
+
+Phase 2 closes with the local retrospective pipeline and its evidence
+review. Both approvals remain pending. The final holdout and deployment
+validation procedure still need owner review before use.

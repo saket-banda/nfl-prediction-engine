@@ -1,6 +1,6 @@
 # Can finer football statistics improve next week's forecasts?
 
-**Phase 1 discussion draft · Updated in Phase 2G.** The owner retained
+**Phase 1 discussion draft · Updated in Phase 2H.** The owner retained
 the 24-hour cutoff and reserved 2024–2025. Both approvals remain pending.
 The [source pilot](SOURCE_VERIFICATION.md) tested three deadlines. No
 model was fit and there are no predictive results.
@@ -41,18 +41,23 @@ Never select the lag based on scores. Replay and live rules remain separate.
 
 ## How the two approaches will be compared
 
-**Current planning boundary.** Reserve 2024–2025 from development while two
-proposals are being considered. The detailed example below is the earlier
-P01 proposal. Its use of 2024 in development is suspended.
+**Current planning boundary.** The owner chose 2017–2023 as the primary
+retrospective development period under Option C, with a 2022–2023
+breakdown using the same predictions and scoring rules within each policy.
+The [key audit](WEEKLY_BOUNDARIES.md#phase-2h-calendar-cross-check)
+verified 122 weeks and 1,839 targets, of which the breakdown contains
+36 weeks and 543 targets. Any future reporting must account for that
+overlap. The split rehearsal uses 2010 for warm-up and three preceding
+seasons as inner validation blocks. Those fitting details remain part of
+the methodology review.
 
-| Option | Development | Final replay | Trade-off |
-| --- | --- | --- | --- |
-| Earlier P01 | Warm up in 2010, initial history through 2016, evaluate forward in 2017–2024 | 2025 | More development weeks, only one season for independent evaluation |
-| Master outline | Use 2010–2021 for history and training with an initial warm-up, validate forward in 2022–2023 | 2024–2025 | More final weeks across two seasons, fewer recent seasons for design decisions |
-
-Keep outcomes from both reserved seasons sealed. In the two-season option,
-lock rules before 2024 and specify in advance whether prior released labels
-may enter subsequent fits. Resolve the choice before exploratory analysis.
+Keep 2024–2025 reserved. The final evaluation design, any use of
+earlier released holdout labels during later weekly fits and deployment
+validation all require separate decisions. The historical P01 dates
+below preserve the original proposal for reference. P01 proposed one
+final season in 2025. The master outline proposed a two-season final
+evaluation in 2024–2025, giving more final weeks at the cost of fewer
+recent seasons for development.
 
 The broader question needs a **flat versus hierarchical** comparison. Give
 both procedures the same eligible inputs, forecast dates, model families and
@@ -100,7 +105,7 @@ than earlier games do. A separate per-game deadline could test that trade-off.
   deadline. Only results released by a fit's deadline may enter that fit.
   Do not rewrite the original features when corrections arrive.
 
-## P01 · 2. Choose seasons before seeing performance
+## P01 · 2. Original season proposal
 
 | Candidate NFL seasons | Purpose | Reason |
 | --- | --- | --- |
@@ -222,7 +227,8 @@ penalties. Both move forward in time. This combines
    Refit coefficients and scaling weekly using all eligible earlier games.
    Learn any imputation or preprocessing only within each fit. Never use a
    random game split or fit a scaler or PCA on the full archive.
-4. Before 2025, lock the procedure and select using 2022–2024 inner blocks.
+4. The original P01 holdout example would lock the procedure before 2025
+   and select using 2022–2024 inner blocks.
    During the replay, earlier 2025 labels may enter subsequent weekly fits
    once released. Do not view 2025 scores, change rules or retune until the
    entire replay ends. A redesign requires another untouched evaluation.

@@ -30,6 +30,13 @@ The [expanded audit](PIPELINE_REVIEW.md) verifies each selected Git object
 and writes diagnostic CSVs locally. Only aggregate blocked assessments
 enter the evidence ledger. No comparison data enters a forecast batch.
 
+The [Phase 2H review](PIPELINE_REVIEW.md#phase-2h-pipeline-review)
+checks the selected outer calendar and its recent-period breakdown
+against the Option C timing views.
+The fold and timing exports use the same revised snapshot ID and
+compare game IDs via hashes. Result keys establish join coverage.
+Replay qualification requires separate publication evidence.
+
 ## How data would move through the system
 
 Keep reusable Python in `src/nfl_prediction_engine/`. Test locally with small,
