@@ -1,9 +1,13 @@
-"""P01 annual selection and weekly fitting boundaries for an injected learner."""
+"""P01 annual selection and weekly fitting on the audited Option C calendar."""
+
+from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
+from functools import cache
 from math import isfinite, log, log1p
 from statistics import mean, pstdev
+from typing import TYPE_CHECKING
 
 from .audit_inputs import YEARS
 from .p01 import (
@@ -16,6 +20,9 @@ from .p01 import (
     FeatureRow,
 )
 from .timing import POLICIES
+
+if TYPE_CHECKING:
+    from .p01_run import P01Run
 
 # Inverse L2 strengths (C). The smallest value is the strongest regularization.
 PENALTIES = (0.01, 0.1, 1.0)
@@ -34,6 +41,7 @@ PRODUCTS = tuple(
 
 Vector = tuple[float, ...]
 Learner = Callable[[tuple[Vector, ...], tuple[int, ...], float], Callable[[Vector], float]]
+Predictions = tuple[tuple[FeatureKey, float], ...]
 
 
 @dataclass(frozen=True)
@@ -127,6 +135,8 @@ class P01Study:
         features: Mapping[FeatureKey, FeatureRow],
         policy: str,
         fit: Learner,
+        *,
+        records: P01Run | None = None,
     ):
         if policy not in POLICIES:
             raise ValueError("Unknown P01 timing policy.")
@@ -134,6 +144,7 @@ class P01Study:
         self.features = features
         self.policy = policy
         self.fit = fit
+        self.records = records
 
     def _slate(self, season: int, week: int) -> tuple[FeatureRow, ...]:
         if season not in YEARS or season < OUTER_START - 3:
@@ -161,9 +172,23 @@ class P01Study:
             raise CoverageError(f"Need both binary label classes for {season} W{week}.")
         return tuple(zip(*joined, strict=True))
 
-    def _predict(self, targets, training, labels, groups, penalty):
+    def _fold(self, season: int, week: int):
+        targets = self._slate(season, week)
+        training, labels = self._training(season, week)
+        if {row.key.game_id for row in targets}.intersection(
+            row.key.game_id for row in training
+        ):
+            raise CoverageError(f"Target labels entered fitting for {season} W{week}.")
+        if self.records is not None:
+            self.records._fold(self.policy, season, week, targets, training)
+        return targets, training, labels
+
+    def _predict(self, targets, training, labels, groups, penalty) -> Predictions:
         transform = _design(training, groups)
-        predict = self.fit(tuple(map(transform, training)), labels, penalty)
+        try:
+            predict = self.fit(tuple(map(transform, training)), labels, penalty)
+        except RuntimeError as error:
+            raise CoverageError(f"Fit failed at {targets[0].key}: {error}") from error
         predictions = tuple((row.key, predict(transform(row))) for row in targets)
         if any(not 0 <= value <= 1 for _, value in predictions):
             raise CoverageError("Learner returned an invalid probability.")
@@ -188,6 +213,7 @@ class P01Study:
             raise CoverageError("Need all three preceding inner seasons.")
 
         trials = []
+        fold = cache(self._fold)
 
         def tune(groups: Groups) -> Trial:
             candidates = []
@@ -197,14 +223,17 @@ class P01Study:
                         prediction
                         for week in weeks[year]
                         for prediction in self._predict(
-                            self._slate(year, week),
-                            *self._training(year, week),
+                            *fold(year, week),
                             groups,
                             penalty,
                         )
                     )
                     for year in inner
                 }
+                if self.records is not None:
+                    self.records._inner_predictions(
+                        self.policy, season, groups, penalty, predictions
+                    )
                 by_year = []
                 for season_predictions in predictions.values():
                     losses = []
@@ -249,7 +278,7 @@ class P01Study:
             tuple(trials),
         )
 
-    def forecast(self, selection: AnnualSelection, week: int):
+    def forecast(self, selection: AnnualSelection, week: int) -> dict[str, Predictions]:
         """Refit a frozen annual selection and predict the common weekly slate."""
         if (selection.snapshot, selection.policy) != (self.candidate.version, self.policy):
             raise ValueError(
@@ -259,8 +288,7 @@ class P01Study:
             raise ValueError("Annual selection is outside the approved outer calendar.")
         if self._slate(selection.season, 1)[0].key.cutoff_utc != selection.cutoff_utc:
             raise CoverageError("Annual selection must be frozen at the season opener cutoff.")
-        targets = self._slate(selection.season, week)
-        training, labels = self._training(selection.season, week)
+        targets, training, labels = self._fold(selection.season, week)
         forecasts = {
             arm: self._predict(targets, training, labels, trial.groups, trial.penalty)
             for arm, trial in selection.arms

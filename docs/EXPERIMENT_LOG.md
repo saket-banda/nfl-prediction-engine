@@ -396,3 +396,31 @@ and matched the Option C boundary counts without reading scores.
 No A06 model was fit, no MLflow run started and no holdout data was
 accessed. The real L2 logistic learner, durable fold and prediction
 records, and the development comparison are pending.
+
+## P01 · 2026-12-23 · Phase 4B learner and durable run records
+
+Verified the Phase 4A base at GitHub revision `57c11b9`. Implemented
+scikit-learn 1.8.0 binary L2 logistic regression with an intercept and
+the approved inverse-strength grid `C = 0.01, 0.1, 1`. The L-BFGS solver
+uses a fixed tolerance and iteration limit. A convergence warning
+fails the fit. No random seed is needed by this solver. Synthetic cases
+checked the penalized first-order condition at all three strengths and
+recovered the class prevalence in an intercept-only fit.
+
+Verified that a separate SQLite connection could read complete inner
+trial predictions before the last evaluation label was opened. A reopened
+run used the stored annual selection to forecast the weekly slate.
+Synthetic checks covered both Option C windows, durable own-week keys,
+identical retry timestamps, failed selection recovery, conflicting
+forecasts, changed run metadata, paired target mismatches and reserved
+season rejection. During verification, the append-only test left a
+failed write transaction open. Wrapping that test write in a transaction
+context allowed the following metadata test to reach its intended check.
+
+`make install`, `make doctor` and `make check` passed. The full suite
+passed 241 tests and 15 subtests. `make ingest` and `make verify-ingest`
+confirmed the existing A06 snapshot. `make fold-audit` and
+`make timing-audit` reconfirmed the pinned calendar, including 1,839
+outer targets and the 543-game recent subset. All fitted probabilities
+in this checkpoint used synthetic data. No A06 fit, MLflow run, outer
+scoring or holdout access occurred.

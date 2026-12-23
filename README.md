@@ -4,7 +4,7 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 4 synthetic checks complete.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 4B synthetic verification complete.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
@@ -17,8 +17,9 @@ coverage, chronological joins, candidate redundancy and the baseline
 rationale. Run `make p01-audit` and `make p01-redundancy` on the pinned cache
 to reproduce the local diagnostics. The [handoff](PROJECT_PLAN.md#current-handoff)
 records the next Phase 4 checkpoint.
-Run `make test` to exercise annual P01 selection and weekly refitting
-with a test learner and synthetic fixtures. The A06 study run is pending.
+Run `make test` to verify annual P01 selection, weekly L2 logistic fits
+and the durable SQLite run records on synthetic fixtures. The A06 study
+run is pending.
 The [Phase 2H review](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review)
 verifies the chosen 2017–2023 retrospective development calendar under
 Option C, with a 2022–2023 breakdown. It records the revised pipeline's
@@ -46,11 +47,11 @@ skip the Git configuration command and integrate the two checks into those hooks
 `make doctor` verifies the exact reference Python, the editable package and
 the standard hook paths. Verify custom hooks separately.
 
-`make install` installs the editable package, the pinned Polars audit reader
-and development tools.
-The [constraints](requirements/dev-constraints.txt) pin pytest's indirect
-dependencies for the reference environment. The package itself uses the
-standard library for configuration. Audits and local ingestion require Polars.
+`make install` installs the editable package, the pinned Polars audit reader,
+the scikit-learn P01 learner and development tools.
+The [constraints](requirements/dev-constraints.txt) pin indirect dependencies
+for the reference environment. The package uses the standard library for
+configuration. Audits and local ingestion require Polars.
 
 `make check` audits Git history, checks dependencies, runs Ruff, validates
 [the draft](config/project.toml) and runs pytest. After installation, these
@@ -144,6 +145,19 @@ The two policies share every target and weekly deadline. The sensitivity
 analysis withholds the preceding in-season week from play history and
 candidate fitting results. See `artifacts/retrospective_timing.csv` for
 counts and membership hashes. No model is trained.
+
+## Rehearse P01 fitting and run records
+
+```sh
+.venv/bin/python -m pytest -q tests/test_p01_logistic.py tests/test_p01_selection.py
+```
+
+The tests use in-memory fixtures and disposable SQLite run files. They
+exercise the same `P01Run.select` and `P01Run.forecast` methods that commit
+records for a caller-supplied snapshot, run ID and full Git revision.
+Keep local run databases under ignored `artifacts/`. The
+[record layout](docs/ARCHITECTURE.md#p01-run-records) explains how to
+trace a prediction to its fold and annual choice.
 
 ## Reproduce the expanded coverage check
 

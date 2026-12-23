@@ -2,8 +2,8 @@
 
 **Phase 3 exploration complete.** P01 has a registered candidate pool,
 verified chronological feature coverage, and a redundancy review on the
-revised A06 snapshot. Phase 4 has exercised selection and fitting on
-synthetic fixtures. No A06 model has been fit. No complete season is
+revised A06 snapshot. Phase 4 has verified the L2 learner and durable
+run records on synthetic fixtures. No A06 model has been fit. No complete season is
 verified for historical replay.
 
 ## Current handoff
@@ -30,13 +30,20 @@ The pinned calendar audits still match 1,839 outer targets and 543
 recent-period targets. The [experiment log](docs/EXPERIMENT_LOG.md)
 records the test coverage and the implementation limits.
 
-**Next checkpoint · P01 learner and run records.** Implement and verify
-the approved L2 logistic learner and the fold, selection and prediction
-records before an A06 development run. Use the pinned calendar with one
-UTC cutoff 24 hours before each weekly opener. Keep 2022–2023 as a subset
+**Phase 4B · Learner and run records.** Verified Phase 4A at `57c11b9`.
+Ran the approved L2 logistic learner with both policies on synthetic
+fixtures. The SQLite ledger freezes fold membership, trial predictions
+before scoring, annual selections and complete weekly forecasts. A
+reopened run uses the recorded selection. Failed attempts and conflicting
+retries leave prior evidence intact. See the [experiment log](docs/EXPERIMENT_LOG.md).
+
+**Next checkpoint · A06 development execution.** Use the verified A06
+snapshot and the locked P01 procedure. Prepare the run entry point and
+link the actual Git revision, environment and MLflow runs to the experiment
+log. Verify common scored target membership before any paired comparison.
+Keep one UTC cutoff 24 hours before each opener, 2022–2023 as a subset
 of the 2017–2023 predictions, and 2024–2025 sealed. Bring material
-protocol changes to the owner before implementing them. All three replay
-windows remain blocked.
+protocol changes to the owner. All three replay windows remain blocked.
 
 ## Research objective
 

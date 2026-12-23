@@ -54,9 +54,31 @@ Phase 4A reuses the Option C views and own-week feature keys. The
 selection code freezes one set of choices per outer season and policy.
 Each weekly fit builds its scaling and interaction products from the
 eligible training rows, then produces predictions on the common slate.
-Synthetic tests use an injected learner and keep trial predictions in
-memory before scoring. The L2 learner and durable run records remain
-to be implemented before A06 fitting.
+Phase 4B verifies that flow using the actual L2 logistic learner and
+local SQLite run records on synthetic fixtures.
+
+### P01 run records
+
+`P01Run` takes a dedicated SQLite connection, a run ID and full Git
+revision, and a candidate snapshot with own-week features. Keep the
+database under ignored `artifacts/`. It stores the snapshot identity,
+runtime, dependency versions, grid and solver settings. The A06 snapshot
+identity resolves to the pinned source manifest.
+
+| Record | Scope and contents |
+| --- | --- |
+| Fold | Policy, season and week. Contains the common cutoff and targets, eligible fitting game IDs with their own feature cutoffs, and target subgroup fallbacks. |
+| Inner predictions | Policy, outer selection season, candidate and C. Stores all three inner seasons' predictions before joining evaluation scores for that trial. |
+| Annual selection | Policy and outer season. Stores the opener cutoff, chosen arm settings and every tested trial's pooled and seasonal losses. |
+| Outer predictions | Policy, outer season and week. Stores all four arms and the training-rate reference in one transaction. Arm predictions carry game ID and cutoff. |
+| Failures | Timestamped attempts with the failing operation, scope and error. |
+
+After reopening the database, weekly forecasting reads the recorded
+annual selection. An identical retry keeps the first timestamp. A
+different payload for an existing key fails, and the two policies must
+agree on the targets and cutoff for any week recorded by both. Inner
+evaluation labels stay in the source result store. Outer evaluation
+and MLflow tracking are pending. See the [local schema](../sql/local/p01_runs.sql).
 
 ## How data would move through the system
 

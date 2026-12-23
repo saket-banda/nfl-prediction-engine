@@ -3,7 +3,7 @@ PYTHON ?= .venv/bin/python
 
 .PHONY: install doctor check test privacy
 install:
-	$(PYTHON) -m pip install -c requirements/dev-constraints.txt -e '.[dev,audit]'
+	$(PYTHON) -m pip install -c requirements/dev-constraints.txt -e '.[dev,audit,model]'
 
 doctor:
 	$(PYTHON) scripts/check_environment.py
