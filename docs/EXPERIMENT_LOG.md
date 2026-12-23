@@ -278,3 +278,26 @@ retrospective development evaluation and 2022–2023 as a breakdown of
 the same predictions, and deferred broader raw collection. Both approvals
 remain pending. There was no holdout access, model fit, performance
 measurement or MLflow run.
+
+## P01 · 2026-12-23 · Revised development protocol for approval
+
+The owner approved the retrospective pipeline at `0e7c20b` for local
+revised-data development and selected P01 as the first experiment. The
+[revised protocol](RESEARCH_DESIGN.md) is proposed for separate
+methodology approval.
+
+| Item | Proposed rule |
+| --- | --- |
+| Hypothesis and controls | The combination of situational features and matchup products lowers paired game log loss relative to broad team form. Use B, H, M and HM under L2 logistic regression. Include a training home-win-rate reference. |
+| Target and data | Designated home win, with ties coded zero, on the pinned A06 regular-season snapshot. Include neutral site. Use eight eligible games per team for point margin and pass/run efficiency. Omit rest. |
+| Calendar and timing | 2010 warm-up, fitting labels from 2011, outer evaluation in 2017–2023, and 2022–2023 as a breakdown of those predictions. One UTC deadline 24 hours before the weekly opener. Apply both Option C policies as specified. |
+| Selection and fitting | Three preceding inner seasons, three L2 settings, at most three hierarchical group comparisons and four fixed matchup products. Freeze features and penalties annually and fit coefficients and scaling weekly on eligible earlier rows. |
+| Coverage and scoring | Match evaluation game keys across arms and policies. Pause on missing core inputs or forecasts. Paired game-weighted log loss is primary, with game pairs kept together in a season-stratified week-block bootstrap. Report Brier score and calibration as diagnostics. |
+| Adoption and holdout | Compare development results with a threshold of 0.005 log-loss units per game. The proposed adoption rule uses the upper interval endpoint on a separately approved locked final evaluation. Keep 2024–2025 sealed. |
+
+During the pre-approval review, a read-only fixture key check counted
+3,375 target games from 2011–2023. Both teams had at least eight eligible
+prior games at every target under either Option C policy. This check
+used neither scores nor play-level values. Feature-value coverage and
+training-join cardinality still need checks when those steps are built.
+No execution, model runs or performance evidence accompany this plan.

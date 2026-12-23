@@ -224,5 +224,8 @@ that would use them.
   prospective capture, subject to a separate scope decision.
 
 Phase 2 closes with the local retrospective pipeline and its evidence
-review. Both approvals remain pending. The final holdout and deployment
-validation procedure still need owner review before use.
+review. The owner explicitly approved the pinned local revised-data
+pipeline at `0e7c20b` on 2026-12-23 UTC. The
+[approval record](../PROJECT_PLAN.md#approval-record) tracks this decision
+and the pending P01 methodology approval. The final holdout and
+deployment validation procedure still need separate owner review.

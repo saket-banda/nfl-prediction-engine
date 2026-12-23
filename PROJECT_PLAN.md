@@ -13,21 +13,22 @@ verified the weekly keys and documented permitted uses and limits.
 The owner deferred broader raw collection. All three replay windows
 remain blocked. NFL seasons 2024–2025 remain reserved.
 
-**Next checkpoint · Approval review.** Review the revised-data pipeline
-for its retrospective scope and the methodology separately. Settle
-material protocol questions with the owner, including the final evaluation
-design and criteria for choosing a method. Keep the 24-hour cutoff.
-Phase 3 begins after explicit approval of both the methodology and data
-pipeline against the reviewed revision.
+**Current checkpoint · P01 methodology review.** The owner approved the
+local retrospective pipeline at `0e7c20b` and chose P01 for the first
+study. The [P01 development protocol](docs/RESEARCH_DESIGN.md) is ready for
+separate approval. Phase 3 starts once the owner approves that protocol
+against its reviewed revision. Keep the 24-hour cutoff and reserve
+2024–2025. The final evaluation and deployment procedures remain open.
 
-**New chat prompt**
+**New chat prompt · after P01 approval is recorded**
 
 > Read AGENTS.md, PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md and
-> the Phase 2H entries in docs/PIPELINE_REVIEW.md and docs/EXPERIMENT_LOG.md.
-> Verify the Phase 2H GitHub revision. Prepare the separate methodology
-> and retrospective pipeline reviews for explicit approval before Phase 3.
-> Keep the 24-hour cutoff, Option C, the 2017–2023 development calendar
-> with a 2022–2023 breakdown, and the 2024–2025 reservation.
+> the latest docs/EXPERIMENT_LOG.md entries. Verify the GitHub revision and
+> both explicit approvals. Begin Phase 3 with the P01 candidate register,
+> feature coverage and chronological join checks. Keep Option C, the
+> 24-hour UTC deadline, 2017–2023 development evaluation with a 2022–2023
+> breakdown, and 2024–2025 sealed. Bring material protocol changes to me
+> before implementing them.
 
 ## Research objective
 
@@ -38,10 +39,10 @@ a valid outcome. Predictive importance alone cannot establish causation.
 
 ## Approval record
 
-| Decision | Status | Evidence required for review |
+| Decision | Status | Reviewed revision and scope |
 | --- | --- | --- |
-| Research methodology | **Pending** | Target and tie policy, cutoff, features, selection budget, splits, metrics and practical decision rule |
-| Data pipeline | **Pending** | Permitted uses, source versions, availability times, reproducible snapshots, quality checks and leakage tests |
+| Research methodology | **Pending** | Proposed P01 retrospective development protocol. Final evaluation and deployment validation require separate decisions. |
+| Data pipeline | **Approved · 2026-12-23 UTC** | Owner explicitly approved `0e7c20b` for local revised-data development, using the pinned 2010–2023 A06 snapshot and the [Phase 2H scope](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review). |
 
 Record explicit owner decisions here with the UTC date, revision and scope.
 A passing test or configuration change grants no approval. Revisit affected
@@ -193,6 +194,7 @@ selections each week with no real wagering.
 | 2026-12-22 | Keep A13 diagnostic only and retain all unsupported games | Dropping difficult cases would inflate agreement. The two new weeks share source revisions with the regression sample. |
 | 2026-12-23 | Owner confirmed Option C and chose 2017–2023 primary development with a 2022–2023 breakdown, reviewing `0103799` | Seven seasons give more weekly comparisons. The recent breakdown reuses a subset and provides descriptive evidence about that period. |
 | 2026-12-23 | Owner deferred broader raw collection during Phase 2H | Close the revised-data milestone with the replay gaps documented. A new parser audit needs another freeze and unseen sample, and alone would leave other required games unchecked. |
+| 2026-12-23 | Owner selected P01 first and requested its revised methodology for review | Hold the learner fixed for the feature comparison. Keep the equal-budget search comparison and final evaluation outside this protocol. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

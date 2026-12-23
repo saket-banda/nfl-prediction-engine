@@ -1,9 +1,9 @@
 # Can finer football statistics improve next week's forecasts?
 
-**Phase 1 discussion draft · Updated in Phase 2H.** The owner retained
-the 24-hour cutoff and reserved 2024–2025. Both approvals remain pending.
-The [source pilot](SOURCE_VERIFICATION.md) tested three deadlines. No
-model was fit and there are no predictive results.
+**P01 retrospective development protocol · 2026-12-23 UTC.** The owner
+chose P01 as the first study and approved the local revised-data pipeline
+at `0e7c20b`. This protocol is proposed for separate methodology approval.
+NFL seasons 2024–2025 remain sealed. No predictive results exist.
 
 The [parser audit](PIPELINE_REVIEW.md#phase-2g-parser-review) checks data
 agreement. Games from the same two weeks can share teams and data issues.
@@ -19,10 +19,10 @@ validation, require documented versions at every relevant cutoff or use
 future captures. Report eligibility, coverage and scores separately for the
 two studies. Never pool the two or substitute one for a missing week.
 
-The [local pipeline](PIPELINE.md) implements the development boundary.
-The detailed P01 as-of evidence requirements below apply to deployment
-validation. The retrospective calendar and event fields are revised.
-Chronological folds and training-only transformations apply to both.
+The [local pipeline](PIPELINE.md) uses the pinned A06 snapshot for
+retrospective development. Its calendar, event fields and prior scores
+are revised. Deployment validation needs separate source and label
+availability evidence and a separately reviewed protocol.
 
 For replay, the owner accepted [verified completion bounds](PIPELINE.md#replay-completion-rule).
 If a trustworthy final game is public by time P and P precedes the cutoff C,
@@ -39,48 +39,14 @@ eligible fitting results in inner and outer windows. Use the same target
 weeks, learners, candidate budgets and scoring rule. Report both contrasts.
 Never select the lag based on scores. Replay and live rules remain separate.
 
-## How the two approaches will be compared
+## Scope of the first comparison
 
-**Current planning boundary.** The owner chose 2017–2023 as the primary
-retrospective development period under Option C, with a 2022–2023
-breakdown using the same predictions and scoring rules within each policy.
-The [key audit](WEEKLY_BOUNDARIES.md#phase-2h-calendar-cross-check)
-verified 122 weeks and 1,839 targets, of which the breakdown contains
-36 weeks and 543 targets. Any future reporting must account for that
-overlap. The split rehearsal uses 2010 for warm-up and three preceding
-seasons as inner validation blocks. Those fitting details remain part of
-the methodology review.
-
-Keep 2024–2025 reserved. The final evaluation design, any use of
-earlier released holdout labels during later weekly fits and deployment
-validation all require separate decisions. The historical P01 dates
-below preserve the original proposal for reference. P01 proposed one
-final season in 2025. The master outline proposed a two-season final
-evaluation in 2024–2025, giving more final weeks at the cost of fewer
-recent seasons for development.
-
-The broader question needs a **flat versus hierarchical** comparison. Give
-both procedures the same eligible inputs, forecast dates, model families and
-search budget. Let the conventional approach examine a broad candidate pool.
-Let the hierarchy investigate components of broad predictors such as scoring
-efficiency. Compare parent only, components only, both and matchup features.
-Allow a parent to be replaced. A variable with weak marginal correlation can
-still help in combination, so preserve candidates and test groups. A gain
-when predicting an intermediate statistic must also be tested on game outcomes.
-
-After approvals, use XGBoost in two distinct roles. Within development folds,
-explore nonlinear candidates with grouped ablations, permutation importance
-and SHAP. Separately fit predictive XGBoost models on both feature sets under
-the same tuning limits. Restrict depth and use early stopping inside training
-windows. Check stability and training versus validation gaps. Correlated
-features complicate attribution. Correct families of exploratory hypothesis
-tests for multiple comparisons. Treat all importance measures as predictive.
-
-Consider a frequency baseline, Elo, regularized regression, tree models,
-PCA via SVD and alternative history weights only when they answer a defined
-question. Use accuracy, ROC-AUC and calibration plots as diagnostics alongside
-the probability scores. The smaller P01 study below isolates feature additions
-under one learner. It cannot prove that a particular search order is superior.
+P01 tests whether situational detail and opponent interactions improve
+weekly home-win forecasts over broad team form under one learner. The
+primary hypothesis is that the combined procedure lowers paired per-game
+log loss. Evaluating the search order itself would require a separately
+budgeted flat search over the same features. Alternative learners,
+including XGBoost, remain outside this first protocol.
 
 ## P01 · 1. Define one forecast
 
@@ -90,43 +56,34 @@ for the two other outcomes together. Predicting point margin would address
 victory size. A three-way classifier would distinguish ties but would need
 enough examples to estimate that outcome.
 
-Freeze the whole week 24 hours before its first scheduled kickoff, using the
-schedule known then. Store the schedule version and deadline in UTC. This
-keeps Thursday outcomes out of Sunday forecasts. Later games lose more news
-than earlier games do. A separate per-game deadline could test that trade-off.
+Use one deadline in UTC for the whole week, 24 hours before its earliest
+scheduled kickoff on the pinned revised calendar. Key every feature row
+and prediction by snapshot, policy, game ID and its own weekly deadline.
+Include the arm for predictions and the candidate, penalty and outer
+selection season for inner predictions. Later games in the slate share
+the same deadline as the opener.
 
 - Include neutral-site games with a flag. Use the designated home team for
   the label. Separate preseason and playoffs from both features and targets.
-- Preserve one forecast per game. Keep a postponed game in its original
-  forecast group and settle it once. Flag cancellations or games with no
-  official result as void. Log any late additions or games already underway
-  at the cutoff as unforecastable. Report coverage and reasons by season.
-- Reconstruct each historical row from information available at its own
-  deadline. Only results released by a fit's deadline may enter that fit.
-  Do not rewrite the original features when corrections arrive.
+- Use the pinned regular-season target keys and week assignments. Earlier
+  games must also have scheduled kickoffs strictly before the deadline to
+  enter history. Retain a single target per game, including when a kickoff
+  moves. Report coverage and failure reasons by season.
 
-## P01 · 2. Original season proposal
+## P01 · 2. Development calendar
 
-| Candidate NFL seasons | Purpose | Reason |
+| NFL seasons | Purpose | Boundary |
 | --- | --- | --- |
-| 2010 | Warm-up only | Seed prior-game statistics for early 2011 |
-| 2011–2016 | Initial training and internal selection | Allow multiple earlier seasons before scoring development forecasts |
-| 2017–2024 | Weekly forward evaluation during development | Check stability across seasons and changes in the game |
-| 2025 | One locked historical replay | Estimate performance after all procedure choices are fixed |
-| 2026 | Outside this comparison | Avoid mixing an unfinished season with full seasons |
+| 2010 | Warm-up | Prior-game inputs only. Fitting target labels start in 2011. |
+| 2011–2016 | Initial training and internal selection | The first outer season uses 2014–2016 as inner validation blocks. |
+| 2017–2023 | Primary development evaluation | 122 weeks, 1,839 target keys. Report paired results by season. |
+| 2022–2023 | Recent-period breakdown | 36 weeks and 543 of the same predictions per arm and policy. Reuse the outer predictions without refitting. |
+| 2024–2025 | Sealed | Owner review of the final evaluation design and any weekly use of earlier holdout labels is required before access. |
 
-This balances sample size against changes in team strategy and rules. The NFL
-[added a 17th game in 2021](https://www.nfl.com/news/nfl-owners-approve-enhanced-schedule-with-17-regular-season-games-per-team).
-Show results by season, including 2020, and summarize development performance
-before and after the change. Do not drop difficult years after seeing scores.
-The [2025 schedule](https://media.nfl.com/football-information/2025/2025-nfl-schedule-announced)
-has 18 weeks. The [2026 schedule](https://media.nfl.com/football-information/2026/news/2026-nfl-schedule-announced)
-extends into January 2027. Season labels follow the NFL season, even in January.
-
-**These dates are conditional.** Missing historical versions can invalidate a
-replay. Revisit dates or plan a future evaluation before measuring performance
-if the [availability audit](DATA_SOURCES.md) fails. Even a clean historical
-holdout is weaker evidence than predictions issued and stored before kickoff.
+The [key audit](WEEKLY_BOUNDARIES.md#phase-2h-calendar-cross-check)
+verified these development counts. Season keys govern inclusion, including
+regular-season games in January. The original P01 season proposal remains
+in the [experiment log](EXPERIMENT_LOG.md#p01--2026-12-20--draft-comparison-for-review).
 
 ## P01 · 3. Change the features while holding the model family fixed
 
@@ -148,24 +105,31 @@ rate. Keep the same games, definitions and cutoffs across all arms.
 
 ### B · Start with team form
 
-For each side use its eight most recent completed regular-season games.
-Require evidence that the inputs for all eight were available by the deadline.
-Allow the previous season to supply early weeks. Eight games balance
-responsiveness against noise. Prior-year form can be stale after roster
-changes. Fixing one window avoids selecting a lucky lookback by score.
+For each franchise use the eight most recent eligible regular-season
+games under the row's Option C policy. Order by revised scheduled kickoff
+and use game ID to break ties. Earlier seasons can supply early weeks.
+Use the same eight games for all features for that franchise and policy.
 
-- Average point margin per game and yards per pass or run, on offense and
-  allowed on defense. Pool yards and attempts across the window. This weights
-  plays equally and can give a high-volume game more influence.
+- Compute mean points scored minus points allowed per prior game. Join
+  those prior scores by eligible game ID to the separate A06 result file.
+  Compute yards per pass and run on offense and allowed on defense by
+  pooling yards and qualifying plays across the eight games. A high-volume
+  game can have more influence on the yardage rates.
 - Use recorded pass and run categories, downs 1–4, with valid yardage. Exclude
   deleted events, no-plays, spikes, kneels and conversion attempts. The
   [Phase 2B draft](DATA_CONTRACTS.md) counts sacks with pass plays and
   scrambles with runs, resolving contradictory flags before aggregation.
   This measures net yards per recorded play in each family. Estimating
   efficiency per designed dropback would require a different definition.
-- Include neutral site and each side's rest days since its previous game,
-  capped at 14 to limit offseason influence. Audit missing core games or fields
-  across all arms together. Do not substitute future records.
+- Include a neutral-site indicator. Rest is outside P01 because the
+  revised schedule provides kickoff times and the study has no verified
+  game end times. A kickoff-gap proxy would require a separate decision.
+- Check the same target coverage for every arm and both policies. Treat
+  a missing game, core field or prior score, a zero denominator for a
+  baseline rate, or a missing forecast as a coverage failure. Record the
+  affected game and reason and pause the affected comparison before
+  scoring. Any change to the common target set or missing-data policy needs
+  review. A complete feed with sparse subgroup plays uses the rule below.
 
 ### H · Let a broad statistic earn a narrower split
 
@@ -176,11 +140,10 @@ to a multilevel random-effects model. The algorithm may stop at B.
    on downs 1–2 **minus the corresponding all-down average**. Each group adds
    four columns, offense and defense for both teams. A hypothetical 7 yards
    per early-down pass and 6 overall gives a feature of +1 yard per play.
-2. With fewer than 30 qualifying plays per team and role, use the broader
-   parent as the estimate, so the extra feature is zero. This avoids repeating
-   a baseline column under penalization. This reduces instability but can hide
-   real differences. Log fallback rates. A missing feed is a data failure and
-   cannot trigger this fallback.
+2. Require 30 qualifying plays in the narrower group for each team and
+   role. Below that count, use the immediate parent average so the extra
+   feature is zero. Log fallback rates. This rule applies to sparse
+   subgroups in a complete feed.
 3. Require lower pooled log loss than B and improvement in at least two of
    the three inner seasons described below. Retain the eligible group with
    lowest pooled loss. If no group qualifies or the best groups tie, stop at B.
@@ -205,7 +168,7 @@ A simple difference A − D is already expressible using the two main effects.
 The product permits the effect to depend on the opponent. Do not search all
 pairs or fit separate models for individual teams.
 
-## P01 · 4. Rehearse the weekly decision
+## P01 · 4. Select annually and fit weekly
 
 The outer loop estimates performance. The inner loop chooses features and
 penalties. Both move forward in time. This combines
@@ -213,32 +176,39 @@ penalties. Both move forward in time. This combines
 [nested selection](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html).
 
 1. At the first weekly cutoff of each outer season, replay its three preceding seasons as inner
-   validation blocks. For 2017 these are 2014, 2015 and 2016. Each inner week
-   trains on eligible games from 2011 through its preceding history, scores
-   that week and advances. No game in that week contributes to its own fit.
-   Only label versions available by the annual selection deadline can count
-   toward the inner scores.
+   validation blocks. Each inner week trains on policy-eligible game
+   labels from 2011 onward, stores that week's predictions and joins its
+   evaluation labels for annual selection only after the predictions are
+   fixed. Require the inner weeks and target kickoffs to precede the annual
+   selection cutoff. Use each training example's features at its own
+   weekly cutoff and its label eligibility at the later fitting cutoff.
+   This eligibility uses revised game keys and scores from A06.
 2. Compare the same three inverse L2 strengths `C = 0.01, 0.1, 1` per candidate
    using pooled per-game log loss. Favor stronger regularization on ties.
    For each H comparison use each candidate's best inner setting to calculate
    which seasons improved. Tune M and HM on the same grid without reopening H discovery.
    H and HM share the extra search, so HM versus B evaluates a whole procedure.
-3. Freeze the feature list and penalty for each arm for the coming season.
-   Refit coefficients and scaling weekly using all eligible earlier games.
-   Learn any imputation or preprocessing only within each fit. Never use a
-   random game split or fit a scaler or PCA on the full archive.
-4. The original P01 holdout example would lock the procedure before 2025
-   and select using 2022–2024 inner blocks.
-   During the replay, earlier 2025 labels may enter subsequent weekly fits
-   once released. Do not view 2025 scores, change rules or retune until the
-   entire replay ends. A redesign requires another untouched evaluation.
+3. Freeze the feature list and penalty for each arm and timing policy for
+   the outer season. Refit coefficients and scaling each week on its
+   eligible earlier rows. Center and scale continuous main effects and
+   subgroup contrasts using the training mean and population standard
+   deviation. Map features constant in training to zero for that fit.
+   Pass the binary neutral-site flag through unchanged. Form the four
+   products from the standardized main effects without a second scaling.
+4. Run these same selection and fitting steps independently for both
+   timing policies with the same grids, target keys and deadlines.
+   Check identical scored target membership before comparing policies.
+   Differences can reflect both the input lag and the feature or penalty
+   choices resulting from applying the same selection procedure.
 
 Treat development results that informed any redesign as exploratory.
 An expanding window stabilizes estimates but keeps older tactics. Treat a
 shorter rolling training history as a separately planned sensitivity check.
 Record the fold manifest, source versions, choices, failures and forecasts
-before joining evaluation labels. Investigate missing predictions without
-silently removing games from a weaker arm.
+before joining evaluation labels. Before fitting, verify one feature row
+and label per eligible game, strict separation from forecast target scores,
+the own-week feature cutoff, common target membership and the absence of
+reserved season keys. Exercise these boundaries with synthetic cases.
 
 ## P01 · 5. Decide what would count as evidence
 
@@ -249,8 +219,12 @@ forecast costs 2.303 and a 55% forecast costs 0.799. Both pick the wrong side.
 The score distinguishes their confidence.
 
 Average the paired loss differences with equal weight per game. Negative
-values favor HM. Report H minus B, M minus B, HM minus H and HM minus M as
-exploratory. A combined gain alone cannot identify which component helped.
+values favor HM. Use the latest-eligible-week policy for the primary
+estimate and repeat the contrast under the lagged policy. For log loss,
+clip all scored probabilities to the interval `[1e-15, 1 - 1e-15]` to
+keep the calculation finite. Report H minus B, M minus B, HM minus H and
+HM minus M as exploratory. A combined gain alone cannot identify which
+component helped.
 To isolate the value of the search order itself, a later experiment could
 compare the hierarchy to a flat search over the same features at equal cost.
 Show Brier score (mean squared probability error) and
@@ -268,14 +242,15 @@ five equal-width probability bands with counts.
   assumes stability within seasons and conditions on the forecasts already
   made. Shared teams, changing form and very few blocks in a single season
   limit precision. More bootstrap draws cannot create more football seasons.
-- Consider a practical threshold of 0.005 fewer natural-log units per game.
+- Prespecify a practical threshold of 0.005 fewer natural-log units per game.
   That represents about a 0.5% relative lift in the geometric mean probability
   assigned to observed outcomes. It is a judgment about added complexity,
-  unrelated to percentage points of accuracy. Use the combined procedure only
-  if the final interval's upper endpoint is below −0.005. Otherwise keep B
-  pending further evidence. An interval spanning meaningful gain and no gain
-  is inconclusive. It does not establish equivalence.
+  unrelated to percentage points of accuracy. Compare development estimates
+  with this threshold for context. The proposed adoption rule requires the
+  upper endpoint of the primary interval on a separately approved, locked
+  final evaluation to be below −0.005. Otherwise keep B pending further
+  evidence. An interval spanning meaningful gain and no gain is inconclusive.
 
-Record the approved rule in the [experiment log](EXPERIMENT_LOG.md) before
-any run. Keep hypothetical selections and their settlement outside model
-selection. A better probability score alone says nothing about those returns.
+Final evaluation scope, source evidence and any within-holdout update
+rule require separate approval while 2024–2025 remain sealed. Keep
+hypothetical selection and settlement outside model selection.
