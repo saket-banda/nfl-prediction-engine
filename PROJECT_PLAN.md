@@ -7,6 +7,13 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Elo benchmark complete.** On the 122 matched A06 development slates,
+Elo minus B was −0.000690 log-loss units per game, with a 95% paired
+interval of [−0.012114, +0.010450]. Elo missed both advancement criteria.
+Keep B as the engine candidate and retain Elo as a benchmark. The next
+proposed comparison is recency-weighted team form with a bounded protocol
+for review. See the [experiment log](docs/EXPERIMENT_LOG.md#elo-benchmark--verified-a06-result).
+
 **Model B local workflow checkpoint.** Implementation at `6252580`
 exports training-only scaling, coefficients, fit identity and separate
 weekly predictions. The rehearsal reproduced all 122 primary P01 slates

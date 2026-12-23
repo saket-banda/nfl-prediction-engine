@@ -590,3 +590,48 @@ selection or outcome scoring. The failed attempt is retained locally.
 The retry compares parsed UTC instants while preserving the pinned
 timestamp in the artifacts. The approved data, rules and targets stay
 the same.
+
+## Elo benchmark · Verified A06 result
+
+Completed `elo-a06-02` at
+`9fe8f388dddea035ff2d5ccdc12a8f8eccf6b02a` on 2026-12-23 UTC after the
+cutoff-format correction. Snapshot
+`a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+The provenance file records the runtime and fingerprints the frozen
+comparators. Local MLflow run `e608fec777334b7da9e2a541ec5f0c23`
+finished. This was the only completed outer comparison.
+
+| Arm, 2017–2023 | Games | Winner accuracy | Log loss | Brier |
+| --- | ---: | ---: | ---: | ---: |
+| Elo | 1,839 | 62.72% (1,149 / 1,832) | 0.645874 | 0.227037 |
+| Model B | 1,839 | 62.34% (1,142 / 1,832) | 0.646564 | 0.227360 |
+| Training home-win rate | 1,839 | 54.53% (999 / 1,832) | 0.690190 | 0.248518 |
+
+All probability scores include the seven ties. Elo minus B was
+**−0.000690** log-loss units per game, with a three-week-block 95%
+interval of **[−0.012114, +0.010450]**. Elo beat the home-win-rate
+reference by 0.044316 log-loss units per game. The 2022–2023 subset
+had Elo minus B **+0.007680**, favoring B on those 543 games.
+The outer-season contrasts vary in sign. In every outer season,
+inner selection picked K=40, the upper edge of the registered grid.
+
+Elo's five calibration bands had mean probabilities of 17.21%, 32.56%,
+50.66%, 68.76% and 84.18%, versus observed home-win rates of 28.57%,
+33.69%, 47.52%, 66.85% and 79.35%. Counts were 14, 279, 745, 709 and 92.
+The full local report provides all arm calibration bands and season
+and recent-period breakdowns.
+
+Independent verification matched 173 rating-history slates to the pinned
+eligibility rule, all seven annual selections to their eligible inner
+predictions, and 1,839 outer keys to 122 audited slates. It recomputed
+probability scores, winner accuracy and the 10,000-draw paired interval
+with seed 42. The ignored `artifacts/elo/elo-a06-02/` folder retains
+the report, verification, forecasts, histories, annual choices and MLflow
+database. The failed attempt remains separate. `make check` passed 251
+tests and 15 subtests. The fold, timing and privacy checks passed.
+
+**Decision under the approved rule.** Elo did not advance. The point
+improvement was below 0.005 and the interval included zero. Keep B as the
+engine candidate and Elo as a benchmark. The registered comparison is
+closed, including the K grid. These are revised retrospective results.
+Neither reserved season was accessed, and no prospective forecast ran.

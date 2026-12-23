@@ -222,3 +222,13 @@ is published atomically, and an exact retry preserves the original record.
 Artifacts sit under ignored local storage. The entry point covers revised
 A06 development slates. A separate verified input adapter and prospective
 capture workflow are required before recording a live forecast.
+
+### Elo benchmark records
+
+The retrospective runner rebuilds weekly Elo ratings using the approved
+A06 timing history and the separate result store. It saves eligible
+game IDs, season-opening tie-rate inputs, inner forecasts and annual
+selections under ignored local storage. It persists matched outer
+forecasts before the evaluation join. Frozen Model B and P01 reference
+records are read-only comparators. MLflow links the paired summary to
+the snapshot and execution revision.

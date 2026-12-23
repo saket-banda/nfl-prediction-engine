@@ -222,14 +222,16 @@ comparator runs named in the [protocol](docs/ELO_BENCHMARK.md), and the
 optional MLflow dependency.
 
 ```sh
-.venv/bin/python -m nfl_prediction_engine.elo_benchmark elo-a06-01
+.venv/bin/python -m nfl_prediction_engine.elo_benchmark elo-a06-new-run
 ```
 
 Use a new run ID only for an approved comparison or to recover a failed
 attempt under the same protocol. The local run folder under
 `artifacts/elo/` holds the ratings input keys, annual selections,
 persisted forecasts and paired summary. The runner covers revised
-development slates through 2023.
+development slates through 2023. The completed `elo-a06-02` comparison
+missed its advancement rule, so B remains the engine candidate.
+[Benchmark results](docs/EXPERIMENT_LOG.md#elo-benchmark--verified-a06-result)
 
 ## Reproduce the expanded coverage check
 
