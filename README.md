@@ -10,6 +10,10 @@ policy. Both policies used the same 1,839 development targets. See the
 [experiment log](docs/EXPERIMENT_LOG.md) for the uncertainty intervals,
 recent subset and local MLflow run IDs.
 
+The owner chose to carry B forward and deferred the follow-up comparison.
+The [draft final evaluation protocol](docs/P01_FINAL_EVALUATION.md) awaits
+approval. The 2024–2025 seasons remain sealed.
+
 The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The

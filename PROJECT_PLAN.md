@@ -45,10 +45,13 @@ Verified 10 finished local MLflow runs and the fitting keys and cutoffs
 in 346 persisted folds. The [experiment log](docs/EXPERIMENT_LOG.md)
 records the intervals, selections, run IDs and local evidence.
 
-**Remaining decisions.** Any follow-up feature search or locked final
-evaluation requires review with the owner. Keep 2024–2025 sealed.
-The P01 result concerns the revised-data development study. All three
-replay windows remain blocked.
+**Owner decision · Carry B forward.** The owner reviewed `167673d`,
+selected B for final-evaluation planning and deferred the follow-up
+comparison. The [draft final protocol](docs/P01_FINAL_EVALUATION.md)
+proposes B versus the pre-holdout home-win rate with a fixed A06 fit.
+Final methodology, pipeline and reserved-season access await explicit
+approval. Both seasons remain sealed and all three replay windows remain
+blocked.
 
 ## Research objective
 
@@ -63,6 +66,7 @@ a valid outcome. Predictive importance alone cannot establish causation.
 | --- | --- | --- |
 | Research methodology | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [P01 retrospective development methodology](docs/RESEARCH_DESIGN.md) at `f3da676`. Final evaluation and deployment validation require separate decisions. |
 | Data pipeline | **Approved · 2026-12-23 UTC** | Owner explicitly approved `0e7c20b` for local revised-data development, using the pinned 2010–2023 A06 snapshot and the [Phase 2H scope](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review). |
+| Final evaluation methodology and pipeline | **Pending** | The [draft final protocol](docs/P01_FINAL_EVALUATION.md) is for owner review. After reviewing `167673d`, the owner carried B forward for planning. Holdout access, final fitting and scoring require separate approval. |
 
 Record explicit owner decisions here with the UTC date, revision and scope.
 A passing test or configuration change grants no approval. Revisit affected
@@ -215,6 +219,7 @@ selections each week with no real wagering.
 | 2026-12-23 | Owner confirmed Option C and chose 2017–2023 primary development with a 2022–2023 breakdown, reviewing `0103799` | Seven seasons give more weekly comparisons. The recent breakdown reuses a subset and provides descriptive evidence about that period. |
 | 2026-12-23 | Owner deferred broader raw collection during Phase 2H | Close the revised-data milestone with the replay gaps documented. A new parser audit needs another freeze and unseen sample, and alone would leave other required games unchecked. |
 | 2026-12-23 | Owner selected P01 first and requested its revised methodology for review | Hold the learner fixed for the feature comparison. Keep the equal-budget search comparison and final evaluation outside this protocol. |
+| 2026-12-23 | Owner carried B forward and deferred the follow-up comparison after reviewing `167673d` | B led on pooled log loss and Brier score under both policies. Draft a separate locked final evaluation for review and keep 2024–2025 sealed. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

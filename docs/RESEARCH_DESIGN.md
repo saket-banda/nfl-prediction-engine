@@ -259,3 +259,6 @@ five equal-width probability bands with counts.
 Final evaluation scope, source evidence and any within-holdout update
 rule require separate approval while 2024–2025 remain sealed. Keep
 hypothetical selection and settlement outside model selection.
+The owner carried B forward after reviewing `167673d` and deferred the
+follow-up comparison. The [draft final protocol](P01_FINAL_EVALUATION.md)
+proposes a separate B-versus-reference evaluation.

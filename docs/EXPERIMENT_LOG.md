@@ -494,3 +494,15 @@ and leave final evaluation and adoption for separate review.
 All 10 MLflow runs finished. The tracking API confirmed their revision
 and snapshot tags, metrics and four registered artifacts per run. No
 holdout, replay or live evaluation ran.
+
+## P01 · 2026-12-23 · Owner decision and draft final evaluation
+
+After reviewing `167673d` and the season-level results, the owner asked
+to carry B forward, defer the follow-up comparison and draft the locked
+final evaluation for review. B led on pooled log loss and Brier score
+under both timing policies. The [draft protocol](P01_FINAL_EVALUATION.md)
+proposes a fixed A06 fit, an A06 home-win-rate reference, and weekly
+updates to team form. Proposed approvals include cutoff-scoped use of
+earlier holdout scores for point-margin inputs and the B-minus-reference
+decision rule. No new fits, reserved-season access or final-methodology
+approval occurred.
