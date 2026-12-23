@@ -579,3 +579,14 @@ On 2026-12-23 UTC, the owner explicitly approved the methodology and
 reuse of the A06 pipeline at `5f064be`. The approval covers the
 registered development benchmark and its advancement rule. The
 2024–2025 holdout remains sealed.
+
+## Elo benchmark · First attempt stopped at cutoff verification
+
+Run `elo-a06-01` at `d058f38` recorded failed MLflow run
+`8fe31a18ffa647df945e392966bfe8e2`. The first outer opener check
+compared the timing audit's `+00:00` string with the pinned calendar's
+equivalent `Z` string. It stopped before any Elo forecast, annual
+selection or outcome scoring. The failed attempt is retained locally.
+The retry compares parsed UTC instants while preserving the pinned
+timestamp in the artifacts. The approved data, rules and targets stay
+the same.

@@ -98,9 +98,13 @@ class EloSlates:
 
     def _history(self, slate: Week) -> tuple[Fixture, ...]:
         timing = self.timing[slate]
-        cutoff = timing["cutoff_utc"]
         targets = self.calendar[slate]
-        if set(targets.values()) != {cutoff}:
+        cutoff = next(iter(targets.values()), None)
+        if (
+            cutoff is None
+            or set(targets.values()) != {cutoff}
+            or datetime.fromisoformat(cutoff) != datetime.fromisoformat(timing["cutoff_utc"])
+        ):
             raise CoverageError(f"Target cutoff differs from the audited slate {slate}.")
         _check_keys(tuple(targets), timing["targets"], timing["target_keys_sha256"])
         keys = self._result_keys("timing_history", slate)
@@ -138,7 +142,7 @@ class EloSlates:
         write_record(
             self.folder / "openers" / f"{season}.json",
             {
-                "cutoff_utc": timing["cutoff_utc"],
+                "cutoff_utc": next(iter(self.calendar[slate].values())),
                 "result_keys": list(keys),
                 "ties": ties,
                 "tie_rate": rate,

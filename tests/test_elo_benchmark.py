@@ -32,7 +32,7 @@ def _audit_row(slate, cutoff, targets, history, fitting):
         "policy": "primary",
         "season": slate[0],
         "week": slate[1],
-        "cutoff_utc": cutoff,
+        "cutoff_utc": cutoff.replace("Z", "+00:00"),
         "targets": len(targets),
         "target_keys_sha256": key_hash(frozenset(targets)),
         "history_games": len(history),
