@@ -366,3 +366,33 @@ the gain from adding a feature. Phase 3 exploration is complete.
 `make check` passed 225 tests and 15 subtests. `make audit` passed on the
 pinned source cache. `make p01-audit` and `make p01-redundancy` reproduced
 both coverage CSVs and both redundancy CSVs byte for byte.
+
+## P01 · 2026-12-23 · Phase 4A synthetic selection and fitting
+
+Verified GitHub branch tip `03c92b9` and checked the recorded pipeline and
+methodology approval revisions. Built on the existing local selection
+draft. Exercised the three-season inner selection and weekly refits with
+an injected deterministic learner and in-memory synthetic fixtures and
+scores. Each trial fixes its inner predictions before scoring them for
+selection. An earlier validation game's label can enter a later weekly
+fit only through the existing Option C views.
+
+Nine synthetic cases cover the pooled per-game loss calculation, the
+regularization tie-break, a hierarchy tie, a pooled improvement in only
+one season, parent and child decisions, fold-local population scaling,
+constant columns, the neutral-site flag and the four fixed products.
+The weekly checks cover shared targets and deadlines, frozen settings,
+Week 1 carryover, the sensitivity gap, a kickoff exactly at a cutoff,
+missing target features and reserved-season rejection. The first test
+run exposed incorrect test expectations for trial counts, sorted labels
+and the neutral-site position in the design vector. Those expectations
+were corrected and the cases rerun.
+
+`make check` passed 234 tests and 15 subtests. `make fold-audit` and
+`make timing-audit` passed on the pinned cache. They confirmed 122 outer
+weeks with 1,839 targets, including 36 recent weeks with 543 targets,
+and matched the Option C boundary counts without reading scores.
+
+No A06 model was fit, no MLflow run started and no holdout data was
+accessed. The real L2 logistic learner, durable fold and prediction
+records, and the development comparison are pending.

@@ -42,14 +42,21 @@ verified A06 snapshot. It groups eligible plays by game, role, family and
 down, selects the eight most recent eligible games per franchise, and uses
 the separate result file for prior margins. Fitting joins use the later
 week for result eligibility and the source game's own deadline for the
-keyed feature row. Only coverage counts and errors leave the audit. Fold
-scaling, interaction products, model selection and performance are pending.
+keyed feature row. Only coverage counts and errors leave the audit.
 
 The Phase 3 redundancy check reuses the chronological P01 feature builder.
 It compares unscaled inputs in the paired development windows and writes
 only aggregate correlations and distinct-value counts to the local
 artifact directory. The diagnostic has no target-label join or role in
 feature selection.
+
+Phase 4A reuses the Option C views and own-week feature keys. The
+selection code freezes one set of choices per outer season and policy.
+Each weekly fit builds its scaling and interaction products from the
+eligible training rows, then produces predictions on the common slate.
+Synthetic tests use an injected learner and keep trial predictions in
+memory before scoring. The L2 learner and durable run records remain
+to be implemented before A06 fitting.
 
 ## How data would move through the system
 

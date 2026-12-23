@@ -2,8 +2,9 @@
 
 **Phase 3 exploration complete.** P01 has a registered candidate pool,
 verified chronological feature coverage, and a redundancy review on the
-revised A06 snapshot. No modeling, calibration or performance evaluation
-has run. No complete season is verified for historical replay.
+revised A06 snapshot. Phase 4 has exercised selection and fitting on
+synthetic fixtures. No A06 model has been fit. No complete season is
+verified for historical replay.
 
 ## Current handoff
 
@@ -21,24 +22,21 @@ rate as its reference. No pruning, fitting or protocol revision followed
 the checks. See the [candidate register](docs/P01_CANDIDATES.md#redundancy-and-baseline-rationale)
 and [experiment log](docs/EXPERIMENT_LOG.md).
 
-**Next checkpoint · Phase 4 feature discovery.** Implement the approved
-P01 annual inner selection and weekly fitting procedure, starting with
-synthetic checks of label eligibility, fold-local scaling, H group
-comparisons and the four fixed M products. Final evaluation, deployment
-and a separate exploratory boosting or flat-search comparison are outside
-this protocol. All three replay windows remain blocked.
+**Phase 4A · Synthetic selection and fitting.** Verified the Phase 3
+GitHub tip at `03c92b9`. The first P01 implementation checks annual H
+selection, weekly refits, fold-local scaling, the four fixed M products
+and both Option C label windows with a deterministic test learner.
+The pinned calendar audits still match 1,839 outer targets and 543
+recent-period targets. The [experiment log](docs/EXPERIMENT_LOG.md)
+records the test coverage and the implementation limits.
 
-**New chat prompt · Phase 4**
-
-> Read AGENTS.md, PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md,
-> docs/P01_CANDIDATES.md and the latest docs/EXPERIMENT_LOG.md entries.
-> Verify the Phase 3 GitHub tip and the approvals against `0e7c20b` and
-> `f3da676`. Begin Phase 4 with the approved P01 annual selection and
-> weekly fitting checks on the pinned A06 pipeline. Keep Option C, one
-> UTC cutoff 24 hours before each weekly opener, 2017–2023 development
-> evaluation with 2022–2023 as a subset of the same predictions, and
-> 2024–2025 sealed. Bring material protocol changes to me before making
-> them. Maintain the private notes and push verified milestones.
+**Next checkpoint · P01 learner and run records.** Implement and verify
+the approved L2 logistic learner and the fold, selection and prediction
+records before an A06 development run. Use the pinned calendar with one
+UTC cutoff 24 hours before each weekly opener. Keep 2022–2023 as a subset
+of the 2017–2023 predictions, and 2024–2025 sealed. Bring material
+protocol changes to the owner before implementing them. All three replay
+windows remain blocked.
 
 ## Research objective
 

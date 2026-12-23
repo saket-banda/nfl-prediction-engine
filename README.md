@@ -4,7 +4,7 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
-**Phase 3 exploration complete.** The [first audit](docs/NFLVERSE_AUDIT.md)
+**Phase 4 synthetic checks complete.** The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
 found raw game filenames for all 54 weekly deadlines in 2021–2023. The
 [source pilot](docs/SOURCE_VERIFICATION.md) verified public pushes for three
@@ -17,6 +17,8 @@ coverage, chronological joins, candidate redundancy and the baseline
 rationale. Run `make p01-audit` and `make p01-redundancy` on the pinned cache
 to reproduce the local diagnostics. The [handoff](PROJECT_PLAN.md#current-handoff)
 records the next Phase 4 checkpoint.
+Run `make test` to exercise annual P01 selection and weekly refitting
+with a test learner and synthetic fixtures. The A06 study run is pending.
 The [Phase 2H review](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review)
 verifies the chosen 2017–2023 retrospective development calendar under
 Option C, with a 2022–2023 breakdown. It records the revised pipeline's
