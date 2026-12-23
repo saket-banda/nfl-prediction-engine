@@ -11,9 +11,9 @@ season is verified for historical replay.
 slates, recency minus B was +0.000728 log-loss units per game with paired
 95% interval [−0.002567, +0.004013]. The challenger missed both advancement
 criteria. Keep B as the engine candidate and close this comparison.
-The [opponent-adjusted team strength draft](docs/OPPONENT_ADJUSTED_STRENGTH.md)
-is ready for methodology and pipeline review. The 2024–2025 holdout
-remains sealed.
+The [opponent-adjusted team strength protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md)
+was approved at `9c24b18` for one A06 development comparison. The
+2024–2025 holdout remains sealed.
 See the [experiment log](docs/EXPERIMENT_LOG.md#recency-weighted-team-form--verified-a06-result).
 
 **Phase 4 handoff.** P01, Elo and recency-weighted team form are complete
@@ -112,7 +112,7 @@ cannot establish causation.
 | Data pipeline | **Approved · 2026-12-23 UTC** | Owner explicitly approved `0e7c20b` for local revised-data development, using the pinned 2010–2023 A06 snapshot and the [Phase 2H scope](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review). |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
-| Opponent-adjusted methodology and pipeline scope | **Pending** | Review the [draft opponent correction](docs/OPPONENT_ADJUSTED_STRENGTH.md), six-setting budget, A06 pipeline reuse and advancement rule. |
+| Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
 | Final evaluation methodology and pipeline | **Pending** | The [earlier B-only draft](docs/P01_FINAL_EVALUATION.md) is on hold during engine improvement. The selected final candidate, methodology, restricted pipeline and holdout access require explicit approval. |
 
 Record explicit owner decisions here with the UTC date, revision and scope.

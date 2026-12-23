@@ -705,3 +705,10 @@ strength. It uses the same primary A06 slates, two correction strengths
 and the existing three L2 settings. It carries forward the paired
 log-loss advancement rule. Methodology and pipeline scope are pending
 review. No fit, outcome evaluation or reserved-season access occurred.
+
+## Opponent-adjusted team strength · Owner approval
+
+On 2026-12-23 UTC, the owner explicitly approved the opponent-adjustment
+methodology and reuse of the A06 pipeline at `9c24b18`. The approval
+covers the six settings, chronological comparison and advancement rule.
+The 2024–2025 holdout remains sealed.

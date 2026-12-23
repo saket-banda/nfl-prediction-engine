@@ -7,9 +7,12 @@ from dataclasses import replace
 import pytest
 
 from nfl_prediction_engine import retrospective, timing
+from nfl_prediction_engine.baseline import write_record
+from nfl_prediction_engine.opponent_adjusted import OpponentStrength, adjusted_features
 from nfl_prediction_engine.p01 import CandidateInputs, CoverageError, FeatureKey
 from nfl_prediction_engine.p01_selection import BASE
-from nfl_prediction_engine.recency import game_weights, verify_fold
+from nfl_prediction_engine.recency import game_weights
+from nfl_prediction_engine.team_form_comparison import verify_fold
 
 
 @pytest.fixture
@@ -168,6 +171,55 @@ def test_recency_fitting_membership_and_missing_target_scores(calendar):
     saved["training"][0][1] = cutoff
     with pytest.raises(CoverageError, match="membership differs"):
         verify_fold((targets, training, labels), saved, target_keys, (2011, 3))
+
+
+def test_opponent_strength_shrinks_prior_margins_and_respects_source_cutoff(calendar):
+    inputs, results = calendar
+    before = OpponentStrength(CandidateInputs(inputs, results, "synthetic"))
+    assert before.strength("warm-1", "A") == 0
+    assert before.strength("warm-2", "A") == 0  # Warm-1 is exactly at this cutoff.
+    assert before.strength("warm-3", "A") == pytest.approx(7 / 5)
+    assert before.strength("warm-3", "B") == pytest.approx(-7 / 5)
+    rating = before.strength("third", "A")
+    record = before.evidence["third"]
+    assert record["source_cutoff_utc"] == "2011-09-17T20:00:00Z"
+    eligible = record["opponents"]["A"]["games"]
+    assert eligible[:2] == ["second", "first"]
+    assert not {"third", "sunday-night", "postponed", "fourth"}.intersection(eligible)
+
+    results.execute(
+        "DELETE FROM results WHERE game_id IN ('third','sunday-night','postponed','fourth')"
+    )
+    after = OpponentStrength(CandidateInputs(inputs, results, "synthetic"))
+    assert after.strength("third", "A") == rating
+    results.execute("DELETE FROM results WHERE game_id='second'")
+    incomplete = OpponentStrength(CandidateInputs(inputs, results, "synthetic"))
+    with pytest.raises(CoverageError, match="score for second"):
+        incomplete.strength("third", "A")
+
+
+def test_opponent_adjustment_preserves_focal_history_and_retries(calendar, tmp_path):
+    candidate = CandidateInputs(*calendar, "synthetic")
+    focal = {}
+    _, baseline, error = next(candidate.features("primary", 2011, 1, histories=focal))
+    assert error is None
+    opponent = OpponentStrength(candidate)
+    offsets, used = opponent.adjustments(baseline, focal["first"])
+    assert used == focal["first"]
+    assert adjusted_features(baseline, offsets, 0) == baseline
+    changed = adjusted_features(baseline, offsets, 1)
+    assert changed.values["away_point_margin"] > baseline.values["away_point_margin"]
+    assert all(
+        changed.values[name] == baseline.values[name] for name in BASE if name not in offsets
+    )
+    assert changed.key == baseline.key
+    record = tmp_path / "opponent_histories.json"
+    write_record(record, opponent.evidence)
+    retry = OpponentStrength(candidate)
+    retry.adjustments(baseline, focal["first"])
+    write_record(record, retry.evidence)
+    with pytest.raises(ValueError, match="Existing record differs"):
+        write_record(record, {})
 
 
 def test_duplicate_and_missing_fitting_keys_fail_closed(calendar):

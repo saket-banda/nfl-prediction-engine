@@ -1,7 +1,8 @@
 # Opponent-adjusted team strength protocol
 
-**Draft for owner approval.** Propose one retrospective A06 comparison
-against frozen Model B. Both reserved seasons remain sealed.
+**Approved · 2026-12-23 UTC.** The owner approved the methodology and
+reuse of pinned A06 at `9c24b18` for one retrospective comparison against
+frozen Model B. Both reserved seasons remain sealed.
 
 ## Hypothesis and control
 

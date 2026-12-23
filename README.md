@@ -249,6 +249,20 @@ outer forecasts, and the paired result. The completed `recency-a06-01`
 comparison missed both advancement criteria.
 [Benchmark results](docs/EXPERIMENT_LOG.md#recency-weighted-team-form--verified-a06-result)
 
+## Run the approved opponent-adjusted comparison
+
+From a clean committed checkout with verified A06, the frozen B and P01
+records, and optional MLflow, run the registered comparison.
+
+```sh
+.venv/bin/python -m nfl_prediction_engine.opponent_adjusted opponent-a06-01
+```
+
+The [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) allows one complete outer
+run. The local run folder under `artifacts/opponent_adjusted/` records
+the source cutoffs and ordered opponent histories alongside the fitting
+keys, annual selections and paired results.
+
 ## Reproduce the expanded coverage check
 
 After the three-game pilot setup, run `make coverage-fetch` to retrieve the
