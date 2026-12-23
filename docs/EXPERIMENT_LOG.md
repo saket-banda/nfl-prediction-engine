@@ -562,3 +562,13 @@ reported three blocked replay windows and zero frozen replay batches.
 The rehearsal read no reserved seasons and produced no verified
 prospective forecast. The next proposed experiment is a small chronological
 Elo benchmark against B on matched A06 slates under a reviewed protocol.
+
+## Elo benchmark · Draft for approval
+
+The [draft protocol](ELO_BENCHMARK.md) proposes a results-only comparison
+against the frozen B and home-win-rate forecasts. It uses the same primary
+A06 targets and closes the search after three prespecified K settings
+and one complete outer comparison. It records the paired log-loss
+advancement rule and secondary winner accuracy, Brier and calibration
+metrics. Methodology and pipeline scope are pending review. No Elo fit,
+run ID, performance result or reserved-season access occurred.
