@@ -169,7 +169,8 @@ The product permits the effect to depend on the opponent. Do not search all
 pairs or fit separate models for individual teams.
 
 The [candidate register](P01_CANDIDATES.md) documents the allowed feature
-sets and the Phase 3A coverage checks for these definitions.
+sets, coverage, descriptive redundancy checks and baseline rationale for
+these definitions.
 
 ## P01 · 4. Select annually and fit weekly
 

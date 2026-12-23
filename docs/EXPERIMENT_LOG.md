@@ -340,3 +340,29 @@ for join checks. It did not fit scaling, select candidates, create
 forecasts, analyze outcomes, measure performance or start an MLflow run.
 Both reserved seasons stayed sealed. Phase 3 exploration continues with
 candidate redundancy and baseline rationale.
+
+## P01 · 2026-12-23 · Phase 3B redundancy and baseline rationale
+
+Starting at `79a7a4c`, ran `make p01-redundancy` on verified A06. Used
+the same 1,839 outer feature keys for each Option C policy and took the
+543 recent keys from those rows. Counted distinct values and computed
+351 signed Pearson correlations among the 27 unscaled inputs for each
+pooled window and each individual season, separately by policy.
+The 0.90 absolute-correlation flag is descriptive. No column was
+constant and no pair reached the flag in any of the checked windows.
+The strongest pooled correlations were between passing offense and
+point margin. The strongest absolute correlation involving an H
+contrast was about 0.114 in either policy across 2017–2023 and about
+0.298 primary and 0.306 sensitivity in the recent subset.
+
+The [candidate register](P01_CANDIDATES.md#redundancy-and-baseline-rationale)
+documents what the B learner and the training-rate reference control
+for. The diagnostic used eligible prior scores for margin and did
+not join target labels. No features were pruned. No fold scaling,
+interaction products, fitting, prediction, scoring, MLflow run or
+holdout access occurred. The audit is descriptive and does not measure
+the gain from adding a feature. Phase 3 exploration is complete.
+
+`make check` passed 225 tests and 15 subtests. `make audit` passed on the
+pinned source cache. `make p01-audit` and `make p01-redundancy` reproduced
+both coverage CSVs and both redundancy CSVs byte for byte.

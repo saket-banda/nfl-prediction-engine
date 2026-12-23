@@ -82,3 +82,75 @@ weekly windows. Feature values and labels are excluded from both CSVs.
 The audit uses revised scores for prior margins and verifies fitting label
 joins. These counts cover feature availability within A06. Historical
 publication remains unverified and predictive performance remains unmeasured.
+
+## Redundancy and baseline rationale
+
+Run `make p01-redundancy` on pinned A06. The diagnostic reused the
+chronological feature builder and checked one complete row per target
+against the audited calendar. It described the 27 unscaled inputs
+(11 B columns and 16 contrasts across both possible H branches) with
+distinct-value counts and signed Pearson correlations. Each game
+contributed one row per policy. Pooled windows cover 2017–2023 and
+its 2022–2023 subset, with individual seasons reported for context.
+The local `artifacts/p01_candidate_correlations.csv` and
+`artifacts/p01_candidate_distinct.csv` contain the aggregates.
+The command reads eligible prior scores for margins. It performs no
+target-label join or preprocessing for a model.
+
+| Option C policy | Window | Games | Strongest pair across all columns | Largest absolute correlation involving an H contrast |
+| --- | --- | ---: | --- | ---: |
+| Primary | 2017–2023 | 1,839 | Home pass offense and home margin (+0.615) | 0.114 |
+| Sensitivity | 2017–2023 | 1,839 | Away pass offense and away margin (+0.614) | 0.114 |
+| Primary | 2022–2023 | 543 | Home pass offense and home margin (+0.713) | 0.298 |
+| Sensitivity | 2022–2023 | 543 | Away pass offense and away margin (+0.701) | 0.306 |
+
+Across both pooled windows and every individual season, each input
+varied and no pair met the descriptive flag of absolute correlation
+at least 0.90. The largest single-season absolute correlation was
+0.739 in 2023 sensitivity, between away passing offense and away
+margin. The strongest recent pair involving H matched the early-down
+and first-down passing offense contrasts for the same side under each
+policy. Shared teams and overlapping eight-game histories limit the
+independence of observations. Pairwise correlations summarize linear
+overlap. They leave multicolumn and nonlinear dependence, coefficient
+stability, and incremental predictive value unresolved.
+
+**B provides a common football baseline.** Prior margin summarizes
+scoring across the prior eight games. Passing and rushing rates describe
+how each offense gains yards and how each defense allows them. Neutral
+site captures whether the designated home team is playing on neutral
+ground. Their shared variation is expected because efficient play can
+help produce positive margins. L2 regularization restrains large
+coefficients when inputs overlap. The common learner, timing policies
+and calendar let P01 ask whether situation and matchup additions help
+beyond broad form.
+
+**The training home-win rate supplies a second reference.** It is a
+constant probability within a given fit, estimated from that fit's
+eligible earlier labels with ties coded zero. It can change across
+weeks and policies as the eligible training rows change. It answers
+whether a matchup model improves on the observed home-win frequency.
+A 0.5 reference would ignore base-rate differences. Computing a
+single rate over the entire development window would expose future
+labels to earlier forecasts. This checkpoint leaves the reference
+rate uncomputed.
+
+**Keep the approved feature groups for P01.** The H contrasts
+retain situation detail relative to their own parent. Adding B's
+all-down rate, the early-down contrast and the first-down contrast
+recovers the first-down rate when subgroup coverage is complete.
+This shared construction can affect correlations. The approved
+regularization operates on contrasts, so swapping to raw situational
+rates would change the fitted objective. The four M interactions
+reuse B components while permitting each offense's effect to depend on
+the opposing defense. Their values depend on weekly training scaling,
+so this descriptive audit covers their inputs and leaves those
+interactions to the approved fitting procedure.
+
+Dropping a correlated B column could simplify coefficient interpretation,
+but it would change the baseline every arm inherits. Pruning H from
+these correlations could remove detail with predictive value and
+would change the approved search. Both changes would require owner
+review before implementation. The redundancy evidence supports leaving
+the planned comparison intact. Model usefulness remains an empirical
+question for the time-ordered comparison.

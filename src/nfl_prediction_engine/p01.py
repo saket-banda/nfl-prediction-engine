@@ -179,6 +179,24 @@ class CandidateInputs:
             yield row, int(home > away)
 
 
+def checked_feature_week(candidate: CandidateInputs, week: dict):
+    policy, season, number = (week[k] for k in ("policy", "season", "week"))
+    rows = {}
+    failures = []
+    keys = set()
+    for key, row, error in candidate.features(policy, season, number):
+        if key.game_id in keys:
+            raise CoverageError(f"Duplicate feature key {key}.")
+        keys.add(key.game_id)
+        if error:
+            failures.append((policy, season, number, key.game_id, key.cutoff_utc, error))
+        else:
+            rows[key] = row
+    if key_hash(frozenset(keys)) != week["target_keys_sha256"]:
+        raise CoverageError("Feature target keys differ from the audited timing calendar.")
+    return rows, failures
+
+
 def audit(inputs: sqlite3.Connection, results: sqlite3.Connection, version: str):
     weeks = [r for r in paired_report(inputs, results, version) if r["season"] > WARMUP]
     candidate = CandidateInputs(inputs, results, version)
@@ -186,23 +204,17 @@ def audit(inputs: sqlite3.Connection, results: sqlite3.Connection, version: str)
     season_totals = defaultdict(Counter)
     failures = []
     for week in weeks:
-        policy, season, number = (week[k] for k in ("policy", "season", "week"))
-        totals = season_totals[policy, season]
+        totals = season_totals[week["policy"], week["season"]]
         totals["weeks"] += 1
         totals["targets"] += week["targets"]
-        keys = set()
-        for key, row, error in candidate.features(policy, season, number):
-            if key.game_id in keys or key in features:
-                raise CoverageError(f"Duplicate feature key {key}.")
-            keys.add(key.game_id)
-            if error:
-                failures.append((policy, season, number, key.game_id, key.cutoff_utc, error))
-            else:
-                features[key] = row
-                totals["complete"] += 1
-                totals.update(row.fallbacks)
-        if key_hash(frozenset(keys)) != week["target_keys_sha256"]:
-            raise CoverageError("Feature target keys differ from the audited timing calendar.")
+        rows, errors = checked_feature_week(candidate, week)
+        if features.keys() & rows.keys():
+            raise CoverageError("Feature key repeated across weeks.")
+        features.update(rows)
+        failures.extend(errors)
+        totals["complete"] += len(rows)
+        for row in rows.values():
+            totals.update(row.fallbacks)
 
     if not failures:
         for week in weeks:
@@ -220,10 +232,15 @@ def audit(inputs: sqlite3.Connection, results: sqlite3.Connection, version: str)
     return season_totals, failures
 
 
-def main() -> None:
+def verified_a06() -> Path:
     folder = build(verify_only=True)
     if folder.name != A06:
         raise ValueError("P01 requires the approved A06 snapshot.")
+    return folder
+
+
+def main() -> None:
+    folder = verified_a06()
     with (
         closing(readonly(folder / "inputs.sqlite3")) as inputs,
         closing(readonly(folder / "results.sqlite3")) as results,

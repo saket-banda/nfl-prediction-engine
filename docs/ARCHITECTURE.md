@@ -45,6 +45,12 @@ week for result eligibility and the source game's own deadline for the
 keyed feature row. Only coverage counts and errors leave the audit. Fold
 scaling, interaction products, model selection and performance are pending.
 
+The Phase 3 redundancy check reuses the chronological P01 feature builder.
+It compares unscaled inputs in the paired development windows and writes
+only aggregate correlations and distinct-value counts to the local
+artifact directory. The diagnostic has no target-label join or role in
+feature selection.
+
 ## How data would move through the system
 
 Keep reusable Python in `src/nfl_prediction_engine/`. Test locally with small,

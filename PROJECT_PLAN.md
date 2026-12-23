@@ -1,27 +1,44 @@
 # NFL prediction engine · Project plan
 
-**Phase 3 in progress.** The [local pipeline](docs/PIPELINE.md) has a
-reproducible, revised 2010–2023 dataset. No complete season is verified
-for historical replay. No modeling, calibration or performance evaluation has run.
+**Phase 3 exploration complete.** P01 has a registered candidate pool,
+verified chronological feature coverage, and a redundancy review on the
+revised A06 snapshot. No modeling, calibration or performance evaluation
+has run. No complete season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 3A · P01 candidate coverage and chronological joins verified.**
-The GitHub handoff was verified at `93c6ea0`. The [candidate register](docs/P01_CANDIDATES.md)
-maps the approved B, H, M and HM comparisons to the audited components.
-Pinned A06 produced all 3,375 feature rows per Option C policy, with zero
-subgroup fallbacks. The real fitting joins matched the independently
-audited game keys and synthetic tests exercised the own-week cutoff and
-missing and duplicate inputs. The 1,839 outer target keys include all
-543 keys in the 2022–2023 breakdown. See the [experiment log](docs/EXPERIMENT_LOG.md).
+**Phase 3A · Coverage and join checks.** The GitHub handoff was verified
+at `93c6ea0`. The [candidate register](docs/P01_CANDIDATES.md) and join
+checks landed at `79a7a4c`. Pinned A06 provided all 3,375 feature rows
+per Option C policy, with zero subgroup fallbacks. The fitting joins
+matched the audited keys and used each example's own forecast cutoff.
 
-**Next checkpoint · Phase 3 exploration.** Examine candidate redundancy
-and baseline rationale within the approved scope. Prepare the annual inner
-selection and weekly training procedure before measuring performance.
-Keep the 24-hour UTC weekly cutoff, Option C and the paired 2017–2023
-development calendar. The final evaluation design and deployment
-procedure still require separate decisions. All three replay windows
-remain blocked. NFL seasons 2024–2025 remain sealed.
+**Phase 3B · Redundancy and baseline rationale.** All 27 unscaled inputs
+varied in each diagnostic window. The strongest pooled overlap was
+between passing efficiency and point margin. The review documents why P01
+uses broad form as its shared comparator and a weekly training home-win
+rate as its reference. No pruning, fitting or protocol revision followed
+the checks. See the [candidate register](docs/P01_CANDIDATES.md#redundancy-and-baseline-rationale)
+and [experiment log](docs/EXPERIMENT_LOG.md).
+
+**Next checkpoint · Phase 4 feature discovery.** Implement the approved
+P01 annual inner selection and weekly fitting procedure, starting with
+synthetic checks of label eligibility, fold-local scaling, H group
+comparisons and the four fixed M products. Final evaluation, deployment
+and a separate exploratory boosting or flat-search comparison are outside
+this protocol. All three replay windows remain blocked.
+
+**New chat prompt · Phase 4**
+
+> Read AGENTS.md, PROJECT_PLAN.md, README.md, docs/RESEARCH_DESIGN.md,
+> docs/P01_CANDIDATES.md and the latest docs/EXPERIMENT_LOG.md entries.
+> Verify the Phase 3 GitHub tip and the approvals against `0e7c20b` and
+> `f3da676`. Begin Phase 4 with the approved P01 annual selection and
+> weekly fitting checks on the pinned A06 pipeline. Keep Option C, one
+> UTC cutoff 24 hours before each weekly opener, 2017–2023 development
+> evaluation with 2022–2023 as a subset of the same predictions, and
+> 2024–2025 sealed. Bring material protocol changes to me before making
+> them. Maintain the private notes and push verified milestones.
 
 ## Research objective
 

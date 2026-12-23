@@ -91,3 +91,7 @@ parser-review:
 .PHONY: p01-audit
 p01-audit:
 	$(PYTHON) -m nfl_prediction_engine.p01
+
+.PHONY: p01-redundancy
+p01-redundancy:
+	$(PYTHON) -m nfl_prediction_engine.p01_redundancy
