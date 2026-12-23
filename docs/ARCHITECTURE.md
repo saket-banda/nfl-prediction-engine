@@ -232,3 +232,14 @@ selections under ignored local storage. It persists matched outer
 forecasts before the evaluation join. Frozen Model B and P01 reference
 records are read-only comparators. MLflow links the paired summary to
 the snapshot and execution revision.
+
+### Recency-weighted team form records
+
+The recency runner uses the B history builder and grouped A06 plays.
+It changes only the weight assigned to each of the eight eligible games
+when aggregating point margin, yards and play counts. It saves ordered
+history hashes for both half-lives alongside the unweighted hash and
+matches each fitting fold to the frozen B keys and own-week cutoffs.
+Inner predictions, annual selections and paired outer forecasts are
+separate local records. Elo and recency use the same frozen comparator
+verification and paired score calculation.

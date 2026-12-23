@@ -245,7 +245,9 @@ run records, and the optional MLflow dependency, use the registered runner.
 The [protocol](docs/RECENCY_WEIGHTED_FORM.md) allows one complete outer
 comparison. The ignored run folder under `artifacts/recency/` preserves
 ordered history and fitting hashes, inner forecasts, selected settings,
-outer forecasts, and the paired result.
+outer forecasts, and the paired result. The completed `recency-a06-01`
+comparison missed both advancement criteria.
+[Benchmark results](docs/EXPERIMENT_LOG.md#recency-weighted-team-form--verified-a06-result)
 
 ## Reproduce the expanded coverage check
 

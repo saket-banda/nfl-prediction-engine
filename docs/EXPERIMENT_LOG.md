@@ -651,3 +651,48 @@ On 2026-12-23 UTC, the owner approved the recency-weighted protocol and
 reuse of the A06 pipeline at `2910c74`. The approval covers the six
 settings, chronological development comparison and advancement rule.
 The 2024–2025 holdout remains sealed.
+
+## Recency-weighted team form · Verified A06 result
+
+Completed `recency-a06-01` at
+`010d5768d08ee21beaa80830c40b6cdf48fe74cf` on 2026-12-23 UTC against
+A06 snapshot `a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Local MLflow run `4bbba15fe86e46c8840ba0966ee0a965` finished. The
+deterministic L2 fits used scikit-learn 1.8.0 and one BLAS thread.
+The provenance file records dependencies, source and comparator
+fingerprints, and the approved budget. No execution retry was needed.
+
+| Arm, 2017–2023 | Games | Winner accuracy | Log loss | Brier |
+| --- | ---: | ---: | ---: | ---: |
+| Recency-weighted B | 1,839 | 61.74% (1,131 / 1,832) | 0.647292 | 0.227882 |
+| Frozen Model B | 1,839 | 62.34% (1,142 / 1,832) | 0.646564 | 0.227360 |
+
+There were seven ties. Recency minus B was **+0.000728** log-loss
+units per game, with a paired three-week-block 95% interval of
+**[−0.002567, +0.004013]**. The 543-game recent subset favored B on
+log loss by 0.003876. The season-level log-loss differences favored
+recency in 2017–2019 and B in 2020–2023. Inner selection chose a
+four-game half-life in every outer season. The selected C was 0.1 in
+2017, 1.0 in 2021, and 0.01 in the other five seasons.
+
+Recency's five development calibration bands had mean probabilities
+of 15.79%, 32.89%, 50.66%, 68.27% and 84.67%, versus observed home-win
+rates of 22.22%, 33.69%, 47.99%, 66.33% and 83.70%. Counts were
+18, 282, 746, 701 and 92. The local results include both models'
+bands and the seasonal breakdowns.
+
+Independent verification reconstructed 224 ordered weekly feature
+histories from pinned fixtures, matched 173 fitting-fold hashes to
+the timing audit, and recomputed selection from all six inner
+settings for each outer year. It checked 122 outer slates with
+1,839 matched keys and reproduced the metrics and paired interval
+from saved predictions. The ignored `artifacts/recency/recency-a06-01/`
+folder contains the evidence and tracking database. `make check`
+passed 253 tests and 15 subtests. The source, P01 coverage, fold, timing
+and privacy checks passed.
+
+**Decision under the approved rule.** Recency-weighted B did not advance.
+It missed the 0.005 improvement criterion and its confidence interval
+crossed zero. Keep B as the engine candidate and close the registered
+comparison. These are revised retrospective results. Neither reserved
+season was accessed and no prospective forecast ran.

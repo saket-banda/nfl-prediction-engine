@@ -7,6 +7,14 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Recency-weighted comparison complete.** On the same 122 A06 development
+slates, recency minus B was +0.000728 log-loss units per game with paired
+95% interval [−0.002567, +0.004013]. The challenger missed both advancement
+criteria. Keep B as the engine candidate and close this comparison.
+The next proposed comparison is opponent-adjusted team strength, pending
+protocol and pipeline review. The 2024–2025 holdout remains sealed.
+See the [experiment log](docs/EXPERIMENT_LOG.md#recency-weighted-team-form--verified-a06-result).
+
 **Elo benchmark complete.** On the 122 matched A06 development slates,
 Elo minus B was −0.000690 log-loss units per game, with a 95% paired
 interval of [−0.012114, +0.010450]. Elo missed both advancement criteria.
