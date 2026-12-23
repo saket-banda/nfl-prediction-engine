@@ -187,7 +187,7 @@ class P01Study:
             self.records._fold(self.policy, season, week, targets, training)
         return targets, training, labels
 
-    def _predict(self, targets, training, labels, groups, penalty) -> Predictions:
+    def predict_fold(self, targets, training, labels, groups, penalty) -> Predictions:
         transform = _design(training, groups)
         try:
             predict = self.fit(tuple(map(transform, training)), labels, penalty)
@@ -226,7 +226,7 @@ class P01Study:
                     year: tuple(
                         prediction
                         for week in weeks[year]
-                        for prediction in self._predict(
+                        for prediction in self.predict_fold(
                             *fold(year, week),
                             groups,
                             penalty,
@@ -303,7 +303,7 @@ class P01Study:
             raise CoverageError("Annual selection must be frozen at the season opener cutoff.")
         targets, training, labels = self.fold(selection.season, week)
         forecasts = {
-            arm: self._predict(targets, training, labels, trial.groups, trial.penalty)
+            arm: self.predict_fold(targets, training, labels, trial.groups, trial.penalty)
             for arm, trial in selection.arms
         }
         forecasts["reference"] = tuple((row.key, mean(labels)) for row in targets)

@@ -1,7 +1,8 @@
 # Recency-weighted team form protocol
 
-**Draft for owner approval.** Propose one retrospective A06 comparison
-against the frozen Model B forecasts. The 2024–2025 holdout remains sealed
+**Approved · 2026-12-23 UTC.** The owner approved the methodology and
+reuse of pinned A06 at `2910c74` for one retrospective comparison against
+the frozen Model B forecasts. The 2024–2025 holdout remains sealed
 through development and final candidate selection.
 
 ## Hypothesis and comparison

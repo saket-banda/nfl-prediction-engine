@@ -92,15 +92,20 @@ class CandidateInputs:
                     by_team[team].append((game, home, away))
         return by_team
 
-    def _team_form(self, team: str, history: tuple) -> tuple[dict[str, float], tuple[str, ...]]:
+    def _team_form(
+        self, team: str, history: tuple, weights: tuple[float, ...] | None = None
+    ) -> tuple[dict[str, float], tuple[str, ...]]:
         if len(history) != LOOKBACK or len({game for game, _, _ in history}) != LOOKBACK:
             raise CoverageError(f"Require {LOOKBACK} distinct games for {team}.")
         margin = 0
         totals = defaultdict(float)
         counts = Counter()
-        for game, home, away in history:
+        game_weights = (1,) * LOOKBACK if weights is None else weights
+        for (game, home, away), weight in zip(history, game_weights, strict=True):
             home_score, away_score = self.score(game)
-            margin += home_score - away_score if team == home else away_score - home_score
+            margin += weight * (
+                home_score - away_score if team == home else away_score - home_score
+            )
             if game not in self.plays:
                 raise CoverageError(f"Missing eligible plays for {game}.")
             for offense, defense, family, down, count, yards in self.plays[game]:
@@ -108,10 +113,10 @@ class CandidateInputs:
                     raise CoverageError(f"Invalid eligible play group for {game}.")
                 role = "offense" if team == offense else "defense"
                 key = (family, role, down)
-                counts[key] += count
-                totals[key] += yards
+                counts[key] += weight * count
+                totals[key] += weight * yards
 
-        values = {"point_margin": margin / LOOKBACK}
+        values = {"point_margin": margin / sum(game_weights)}
         fallbacks = []
         for family in FAMILIES:
             for role in ROLES:
@@ -123,6 +128,8 @@ class CandidateInputs:
                 if not count:
                     raise CoverageError(f"Zero qualifying {name} plays for {team}.")
                 parent = values[f"{name}_yp"] = sum(y for _, y in by_down) / count
+                if weights is not None:
+                    continue
                 for subgroup, downs in (("early", by_down[:2]), ("first", by_down[:1])):
                     column = f"{name}_{subgroup}_delta"
                     count = sum(n for n, _ in downs)
@@ -137,7 +144,15 @@ class CandidateInputs:
             raise CoverageError(f"Non-finite feature value for {team}.")
         return values, tuple(fallbacks)
 
-    def features(self, policy: str, season: int, week: int):
+    def features(
+        self,
+        policy: str,
+        season: int,
+        week: int,
+        *,
+        weights: tuple[float, ...] | None = None,
+        histories: dict | None = None,
+    ):
         history = self.history(policy, season, week)
         for game, cutoff, home, away, location in self.inputs.execute(
             """SELECT game_id, cutoff_utc, home_franchise, away_franchise, location
@@ -150,10 +165,15 @@ class CandidateInputs:
                     raise CoverageError("Invalid P01 target season or location.")
                 values = {"neutral_site": int(location == "Neutral")}
                 applied = []
+                selected = {}
                 for side, team in (("home", home), ("away", away)):
-                    form, fallbacks = self.team_form(team, tuple(history[team]))
+                    team_history = tuple(history[team])
+                    selected[side] = [game for game, _, _ in team_history]
+                    form, fallbacks = self.team_form(team, team_history, weights)
                     values.update({f"{side}_{name}": value for name, value in form.items()})
                     applied.extend(f"{side}_{name}" for name in fallbacks)
+                if histories is not None:
+                    histories[game] = selected
                 yield key, FeatureRow(key, values, tuple(applied)), None
             except CoverageError as error:
                 yield key, None, str(error)
@@ -183,12 +203,20 @@ class CandidateInputs:
             yield row, int(home > away)
 
 
-def checked_feature_week(candidate: CandidateInputs, week: dict):
+def checked_feature_week(
+    candidate: CandidateInputs,
+    week: dict,
+    *,
+    weights: tuple[float, ...] | None = None,
+    histories: dict | None = None,
+):
     policy, season, number = (week[k] for k in ("policy", "season", "week"))
     rows = {}
     failures = []
     keys = set()
-    for key, row, error in candidate.features(policy, season, number):
+    for key, row, error in candidate.features(
+        policy, season, number, weights=weights, histories=histories
+    ):
         if key.game_id in keys:
             raise CoverageError(f"Duplicate feature key {key}.")
         keys.add(key.game_id)

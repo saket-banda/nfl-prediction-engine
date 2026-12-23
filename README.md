@@ -233,6 +233,20 @@ development slates through 2023. The completed `elo-a06-02` comparison
 missed its advancement rule, so B remains the engine candidate.
 [Benchmark results](docs/EXPERIMENT_LOG.md#elo-benchmark--verified-a06-result)
 
+## Run the approved recency-weighted comparison
+
+From a clean committed checkout with verified A06, the frozen B and P01
+run records, and the optional MLflow dependency, use the registered runner.
+
+```sh
+.venv/bin/python -m nfl_prediction_engine.recency recency-a06-01
+```
+
+The [protocol](docs/RECENCY_WEIGHTED_FORM.md) allows one complete outer
+comparison. The ignored run folder under `artifacts/recency/` preserves
+ordered history and fitting hashes, inner forecasts, selected settings,
+outer forecasts, and the paired result.
+
 ## Reproduce the expanded coverage check
 
 After the three-game pilot setup, run `make coverage-fetch` to retrieve the

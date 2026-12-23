@@ -644,3 +644,10 @@ with the three existing L2 strengths, one chronological outer run on
 matched A06 slates, and the paired log-loss advancement rule. Methodology
 and pipeline scope are pending review. No recency fits, metrics or
 reserved-season access occurred.
+
+## Recency-weighted team form · Owner approval
+
+On 2026-12-23 UTC, the owner approved the recency-weighted protocol and
+reuse of the A06 pipeline at `2910c74`. The approval covers the six
+settings, chronological development comparison and advancement rule.
+The 2024–2025 holdout remains sealed.

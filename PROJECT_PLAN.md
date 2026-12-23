@@ -11,8 +11,8 @@ season is verified for historical replay.
 Elo minus B was −0.000690 log-loss units per game, with a 95% paired
 interval of [−0.012114, +0.010450]. Elo missed both advancement criteria.
 Keep B as the engine candidate and retain Elo as a benchmark. The
-[recency-weighted team form draft](docs/RECENCY_WEIGHTED_FORM.md) is ready
-for methodology and pipeline review. No recency experiment has started.
+[recency-weighted team form protocol](docs/RECENCY_WEIGHTED_FORM.md) was
+approved at `2910c74` for one A06 development comparison.
 See the [experiment log](docs/EXPERIMENT_LOG.md#elo-benchmark--verified-a06-result).
 
 **Model B local workflow checkpoint.** Implementation at `6252580`
@@ -90,7 +90,7 @@ cannot establish causation.
 | Research methodology | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [P01 retrospective development methodology](docs/RESEARCH_DESIGN.md) at `f3da676`. Final evaluation and deployment validation require separate decisions. |
 | Data pipeline | **Approved · 2026-12-23 UTC** | Owner explicitly approved `0e7c20b` for local revised-data development, using the pinned 2010–2023 A06 snapshot and the [Phase 2H scope](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review). |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
-| Recency-weighted methodology and pipeline scope | **Pending** | Review the [draft weighting rule](docs/RECENCY_WEIGHTED_FORM.md), the six-setting budget, reuse of the pinned A06 pipeline, and the advancement rule. |
+| Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Final evaluation methodology and pipeline | **Pending** | The [earlier B-only draft](docs/P01_FINAL_EVALUATION.md) is on hold during engine improvement. The selected final candidate, methodology, restricted pipeline and holdout access require explicit approval. |
 
 Record explicit owner decisions here with the UTC date, revision and scope.

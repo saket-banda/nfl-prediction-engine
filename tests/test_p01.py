@@ -8,6 +8,8 @@ import pytest
 
 from nfl_prediction_engine import retrospective, timing
 from nfl_prediction_engine.p01 import CandidateInputs, CoverageError, FeatureKey
+from nfl_prediction_engine.p01_selection import BASE
+from nfl_prediction_engine.recency import game_weights, verify_fold
 
 
 @pytest.fixture
@@ -113,6 +115,61 @@ def test_two_clocks_and_no_target_scores(calendar):
         list(candidate.training_rows("primary", 2011, 3, features))
 
 
+def test_recency_unit_weights_and_weighted_play_pooling(calendar):
+    candidate = CandidateInputs(*calendar, "synthetic")
+    original = {}
+    unit = {}
+    weighted = {}
+    _, baseline, _ = next(candidate.features("primary", 2011, 1, histories=original))
+    _, reproduced, _ = next(
+        candidate.features("primary", 2011, 1, weights=(1,) * 8, histories=unit)
+    )
+    weights = game_weights(2)
+    _, recent, _ = next(
+        candidate.features("primary", 2011, 1, weights=weights, histories=weighted)
+    )
+    assert set(reproduced.values) == set(BASE)
+    assert reproduced.values == {name: baseline.values[name] for name in BASE}
+    assert original == unit == weighted
+    assert original["first"]["home"] == [f"warm-{week}" for week in range(9, 1, -1)]
+    assert weights[2] == 0.5
+    assert recent.values["home_point_margin"] == pytest.approx(
+        7 * (sum(weights) - 2) / sum(weights)
+    )
+    assert recent.values["home_pass_offense_yp"] == pytest.approx(
+        (30 * sum(weights) + 14 * weights[-1]) / (5 * sum(weights) + weights[-1])
+    )
+
+
+def test_recency_fitting_membership_and_missing_target_scores(calendar):
+    inputs, results = calendar
+    results.execute("DELETE FROM results WHERE game_id IN ('third','sunday-night','postponed')")
+    candidate = CandidateInputs(inputs, results, "synthetic")
+    features = {
+        key: row
+        for week in (1, 2, 3)
+        for key, row, error in candidate.features(
+            "primary", 2011, week, weights=game_weights(4)
+        )
+        if error is None
+    }
+    training, labels = zip(*candidate.training_rows("primary", 2011, 3, features), strict=True)
+    targets = tuple(
+        row for key, row in features.items() if key.game_id in ("sunday-night", "third")
+    )
+    cutoff = "2011-09-17T20:00:00Z"
+    target_keys = {row.key.game_id: cutoff for row in targets}
+    saved = {
+        "cutoff_utc": cutoff,
+        "targets": list(target_keys),
+        "training": [["first", "2011-09-03T20:00:00Z"], ["second", "2011-09-10T20:00:00Z"]],
+    }
+    assert verify_fold((targets, training, labels), saved, target_keys, (2011, 3))
+    saved["training"][0][1] = cutoff
+    with pytest.raises(CoverageError, match="membership differs"):
+        verify_fold((targets, training, labels), saved, target_keys, (2011, 3))
+
+
 def test_duplicate_and_missing_fitting_keys_fail_closed(calendar):
     inputs, results = calendar
     candidate = CandidateInputs(inputs, results, "synthetic")
@@ -143,11 +200,15 @@ def test_duplicate_and_missing_fitting_keys_fail_closed(calendar):
 def test_missing_feature_inputs_record_target_and_reason(calendar, change, message):
     inputs, results = calendar
     inputs.execute(change)
-    key, row, error = next(
-        CandidateInputs(inputs, results, "synthetic").features("primary", 2011, 1)
-    )
+    candidate = CandidateInputs(inputs, results, "synthetic")
+    key, row, error = next(candidate.features("primary", 2011, 1))
     assert key.game_id == "first"
     assert row is None
+    _, row, weighted_error = next(
+        candidate.features("primary", 2011, 1, weights=game_weights(2))
+    )
+    assert row is None
+    assert message in weighted_error
     assert message in error
 
 
