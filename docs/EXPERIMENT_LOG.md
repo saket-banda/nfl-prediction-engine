@@ -572,3 +572,10 @@ and one complete outer comparison. It records the paired log-loss
 advancement rule and secondary winner accuracy, Brier and calibration
 metrics. Methodology and pipeline scope are pending review. No Elo fit,
 run ID, performance result or reserved-season access occurred.
+
+## Elo benchmark · Owner approval
+
+On 2026-12-23 UTC, the owner explicitly approved the methodology and
+reuse of the A06 pipeline at `5f064be`. The approval covers the
+registered development benchmark and its advancement rule. The
+2024–2025 holdout remains sealed.

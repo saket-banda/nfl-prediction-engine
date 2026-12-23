@@ -97,10 +97,14 @@ def probability_summary(rows: list[tuple[float, int]]) -> dict:
     }
 
 
-def _intervals(weekly: dict[int, list[tuple[int, float]]], draws: int) -> dict:
+def block_intervals(
+    weekly: dict[int, list[tuple[int, float]]],
+    draws: int,
+    blocks: tuple[int, ...] = BLOCK_LENGTHS,
+) -> dict:
     """Resample circular blocks within each season, retaining all games per week."""
     intervals = {}
-    for block in BLOCK_LENGTHS:
+    for block in blocks:
         rng = Random(BOOTSTRAP_SEED)
         estimates = []
         for _ in range(draws):
@@ -169,7 +173,7 @@ def summarize(
                 counts = [pair for weeks in weekly.values() for pair in weeks]
                 contrast = {"mean": sum(loss for _, loss in counts) / sum(n for n, _ in counts)}
                 if (challenger, baseline) == CONTRASTS[0] and name in ("development", "recent"):
-                    contrast["interval_95_by_block_weeks"] = _intervals(weekly, draws)
+                    contrast["interval_95_by_block_weeks"] = block_intervals(weekly, draws)
                 summaries[name]["contrasts"][f"{challenger}_minus_{baseline}"] = contrast
         report[policy] = summaries
     return {

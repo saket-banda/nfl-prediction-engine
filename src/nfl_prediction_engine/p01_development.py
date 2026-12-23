@@ -78,13 +78,15 @@ def tracking(
     dataset: str,
     arms: tuple[str, ...] = ARMS,
     policies: tuple[str, ...] = tuple(POLICIES),
+    study: str = "P01",
+    model_params: dict | None = None,
 ):
     from mlflow import MlflowClient
 
     uri = "sqlite:///" + str(folder.resolve() / "mlflow.sqlite3")
     client = MlflowClient(tracking_uri=uri, registry_uri=uri)
     experiment = client.create_experiment(
-        f"P01-{dataset}-development",
+        f"{study}-{dataset}-development",
         artifact_location=(folder / "mlflow-artifacts").resolve().as_uri(),
     )
     run_ids: dict[str, dict[str, str]] = {}
@@ -98,7 +100,7 @@ def tracking(
                     experiment,
                     run_name=f"{policy}-{arm}",
                     tags={
-                        "study": "P01",
+                        "study": study,
                         "dataset": dataset,
                         "comparison_id": run_id,
                         "git_revision": revision,
@@ -112,7 +114,9 @@ def tracking(
                 run_ids[policy][arm] = mlflow_id
                 _write_json(folder / "mlflow_runs.json", run_ids)
                 params = {"cutoff_hours": 24, "extra_weeks": lag, "outer_start": OUTER_START}
-                if arm != "reference":
+                if model_params is not None:
+                    params.update(model_params)
+                elif arm != "reference":
                     params.update(SETTINGS | {"C_grid": ",".join(map(str, PENALTIES))})
                 for key, value in params.items():
                     client.log_param(mlflow_id, key, value)

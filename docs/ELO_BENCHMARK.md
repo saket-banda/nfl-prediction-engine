@@ -1,8 +1,8 @@
 # Elo benchmark protocol
 
-**Draft for owner approval.** This proposal covers one retrospective
-development comparison on pinned A06. It does not authorize fitting,
-scoring, changes to Model B, or access to either reserved season.
+**Approved · 2026-12-23 UTC.** The owner approved the methodology and reuse
+of the pinned A06 pipeline at `5f064be` for one retrospective development
+comparison. Both reserved seasons remain sealed.
 
 ## Question and controls
 
@@ -111,6 +111,6 @@ Record the Git revision, snapshot, update keys, annual choices,
 predictions, code and dependency versions, bootstrap seed, MLflow
 run ID and failures in the experiment log or linked local run evidence.
 
-Approval requested for the Elo procedure and A06 result-key reuse, the
-three-setting budget, and the proposed advancement rule. Final evaluation
-methodology, pipeline and reserved-season access remain separate approvals.
+The registered scope covers the Elo procedure, A06 result-key reuse, the
+three-setting budget, and the advancement rule. Final evaluation
+methodology, pipeline and reserved-season access require separate approvals.

@@ -17,9 +17,8 @@ are selected. The earlier B-only final evaluation draft is on hold for this
 review and grants no access. Start prospective shadow forecasts when
 verified pregame inputs support a complete slate and the live pipeline and
 methodology are approved. Keep the 24-hour weekly cutoff. The
-[Elo benchmark draft](docs/ELO_BENCHMARK.md) is ready for methodology and
-A06 result-key reuse review. It proposes one bounded comparison on the
-same primary slates. No Elo fitting or scoring has started. Verified
+[Elo benchmark](docs/ELO_BENCHMARK.md) was approved at `5f064be` for one
+bounded comparison on the same primary slates. Verified
 prospective operation remains open.
 
 **Phase 3A · Coverage and join checks.** The GitHub handoff was verified
@@ -82,7 +81,7 @@ cannot establish causation.
 | --- | --- | --- |
 | Research methodology | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [P01 retrospective development methodology](docs/RESEARCH_DESIGN.md) at `f3da676`. Final evaluation and deployment validation require separate decisions. |
 | Data pipeline | **Approved · 2026-12-23 UTC** | Owner explicitly approved `0e7c20b` for local revised-data development, using the pinned 2010–2023 A06 snapshot and the [Phase 2H scope](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review). |
-| Elo methodology and pipeline scope | **Pending** | Review the [draft](docs/ELO_BENCHMARK.md) for the rating update, bounded annual selection, reuse of A06 result keys and advancement rule. |
+| Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Final evaluation methodology and pipeline | **Pending** | The [earlier B-only draft](docs/P01_FINAL_EVALUATION.md) is on hold during engine improvement. The selected final candidate, methodology, restricted pipeline and holdout access require explicit approval. |
 
 Record explicit owner decisions here with the UTC date, revision and scope.

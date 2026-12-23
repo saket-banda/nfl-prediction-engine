@@ -42,6 +42,15 @@ class CoverageError(ValueError):
     """Required feature or join data are missing or invalid."""
 
 
+def result_score(results: sqlite3.Connection, game_id: str) -> tuple[int, int]:
+    rows = results.execute(
+        "SELECT home_score, away_score FROM results WHERE game_id=?", (game_id,)
+    ).fetchall()
+    if len(rows) != 1 or any(type(x) is not int or x < 0 for x in rows[0]):
+        raise CoverageError(f"Missing, duplicate or invalid score for {game_id}.")
+    return rows[0]
+
+
 class CandidateInputs:
     """Read eligible historical scores and pool eligible plays by game and role."""
 
@@ -56,12 +65,7 @@ class CandidateInputs:
 
         @cache
         def score(game_id: str) -> tuple[int, int]:
-            rows = results.execute(
-                "SELECT home_score, away_score FROM results WHERE game_id=?", (game_id,)
-            ).fetchall()
-            if len(rows) != 1 or any(type(x) is not int or x < 0 for x in rows[0]):
-                raise CoverageError(f"Missing, duplicate or invalid score for {game_id}.")
-            return rows[0]
+            return result_score(results, game_id)
 
         self.score = score
         self.team_form = cache(self._team_form)

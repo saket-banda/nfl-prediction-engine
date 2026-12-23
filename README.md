@@ -215,6 +215,22 @@ The verified run recorded 62.34% winner accuracy across 1,832 decided
 games, log loss 0.646564 and Brier score 0.227360 across all 1,839 targets.
 See the [run record](docs/EXPERIMENT_LOG.md#model-b--verified-development-engine-rehearsal).
 
+## Run the approved Elo benchmark
+
+From a clean committed checkout, use the pinned A06 cache, the two frozen
+comparator runs named in the [protocol](docs/ELO_BENCHMARK.md), and the
+optional MLflow dependency.
+
+```sh
+.venv/bin/python -m nfl_prediction_engine.elo_benchmark elo-a06-01
+```
+
+Use a new run ID only for an approved comparison or to recover a failed
+attempt under the same protocol. The local run folder under
+`artifacts/elo/` holds the ratings input keys, annual selections,
+persisted forecasts and paired summary. The runner covers revised
+development slates through 2023.
+
 ## Reproduce the expanded coverage check
 
 After the three-game pilot setup, run `make coverage-fetch` to retrieve the
