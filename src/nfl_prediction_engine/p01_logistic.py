@@ -17,10 +17,10 @@ SETTINGS = {
 }
 
 
-def fit_logistic(
+def fit_estimator(
     rows: tuple[Vector, ...], labels: tuple[int, ...], c: float
-) -> Callable[[Vector], float]:
-    """Return P(designated home win) for rows transformed by the current fit."""
+) -> LogisticRegression:
+    """Fit the approved learner on already transformed training rows."""
     if c not in PENALTIES:
         raise ValueError("L2 strength must be on the approved P01 grid.")
     if set(labels) != {0, 1}:
@@ -32,6 +32,14 @@ def fit_logistic(
             model.fit(rows, labels)
         except ConvergenceWarning as error:
             raise RuntimeError(f"P01 logistic fit did not converge at C={c}.") from error
+    return model
+
+
+def fit_logistic(
+    rows: tuple[Vector, ...], labels: tuple[int, ...], c: float
+) -> Callable[[Vector], float]:
+    """Return P(designated home win) for rows transformed by the current fit."""
+    model = fit_estimator(rows, labels, c)
     home_win = list(model.classes_).index(1)
 
     def probability(row: Vector) -> float:

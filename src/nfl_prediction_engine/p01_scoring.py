@@ -76,7 +76,7 @@ def target_manifest(calendar: Calendar) -> dict:
     }
 
 
-def _arm_summary(rows: list[tuple[float, int]]) -> dict:
+def probability_summary(rows: list[tuple[float, int]]) -> dict:
     bands = [[] for _ in range(5)]
     for probability, label in rows:
         bands[min(int(probability * 5), 4)].append((probability, label))
@@ -154,7 +154,7 @@ def summarize(
                 for arm in ARMS
             }
             summaries[name] = {
-                "arms": {arm: _arm_summary(observations) for arm, observations in rows.items()},
+                "arms": {arm: probability_summary(data) for arm, data in rows.items()},
                 "contrasts": {},
             }
             for challenger, baseline in CONTRASTS:

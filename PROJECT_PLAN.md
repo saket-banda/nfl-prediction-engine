@@ -7,6 +7,16 @@ verified for historical replay.
 
 ## Current handoff
 
+**Model B engine first.** Reuse the approved A06 retrospective pipeline and
+P01 B procedure for a local slate workflow. Save training-only scaling,
+coefficients, fit identity and the weekly forecast separately. Rehearse on
+the 2017–2023 chronological development calendar before comparing challengers.
+Both reserved seasons stay sealed while the final candidate and protocol
+are selected. The earlier B-only final evaluation draft is on hold for this
+review and grants no access. Start prospective shadow forecasts when
+verified pregame inputs support a complete slate and the live pipeline and
+methodology are approved. Keep the 24-hour weekly cutoff.
+
 **Phase 3A · Coverage and join checks.** The GitHub handoff was verified
 at `93c6ea0`. The [candidate register](docs/P01_CANDIDATES.md) and join
 checks landed at `79a7a4c`. Pinned A06 provided all 3,375 feature rows
@@ -55,10 +65,11 @@ blocked.
 
 ## Research objective
 
-Estimate calibrated win probabilities, report predicted winners and study how
-opposing teams' strengths interact. Compare conventional machine learning
-against recursive feature discovery on the same games. A simpler model remains
-a valid outcome. Predictive importance alone cannot establish causation.
+Build a reliable weekly engine that estimates calibrated home-win probabilities
+and reports predicted winners. Use experiments to improve its forecasts.
+Retain the study of opposing strengths and selective hierarchical discovery
+where a football hypothesis warrants testing. Predictive importance alone
+cannot establish causation.
 
 ## Approval record
 
@@ -75,17 +86,46 @@ outcome-driven feature discovery or tuning until both approvals are recorded.**
 
 ## Roadmap
 
+The nine phases remain the project structure. Deliver the local Model B
+workflow first (Phase 5), rehearse and verify it on development data
+(Phase 6), and prepare for prospective shadow forecasting (Phase 7).
+Focused research in Phase 4 resumes after the baseline works.
+
 | Phase | Work | Deliverables and exit evidence |
 | --- | --- | --- |
 | 1 · Setup | Inspect existing work, configure local Python, tests, GitHub Actions, privacy and cloud templates | Verified install, automated checks, architecture and review documents |
 | 2 · Historical data | Check terms and versions first. Collect approved sources, profile, clean and store reproducible snapshots | Source inventory, missingness and reconciliation reports, replay and leakage tests, pipeline review |
 | 3 · Exploration | Examine eligible development data and compare broad predictors after approvals | Candidate register, availability evidence, redundancy analysis and baseline rationale |
-| 4 · Feature discovery | Compare broad, component, combined and opponent-specific inputs. Investigate nonlinear relationships with XGBoost | Time-ordered ablations, recorded search budgets, stability across seasons and rejected candidates |
-| 5 · Predictive modeling | Train conventional and hierarchical feature sets under comparable model families and tuning budgets | Reproducible MLflow runs, parameters, seeds, dependencies and out-of-fold predictions |
-| 6 · Evaluation | Assess calibration, probability loss, classification, uncertainty and leakage. Lock the procedure before final replay | Paired comparisons, sensitivity checks, untouched evaluation and justified model choice |
+| 4 · Focused improvement | Compare Elo, recency weighting, opponent adjustment, reliable pregame QB data and regularized XGBoost. Test matchup or hierarchy features selectively | Chronological comparisons, bounded search budgets and logged advancement decisions |
+| 5 · Predictive modeling | Package B first as a reusable fit and complete weekly slate scorer | Versioned model, timestamped game forecasts, run provenance and safe retries |
+| 6 · Evaluation | Rehearse on A06 and compare challengers on matched development slates. Approve and freeze the final candidate, methodology and pipeline before reserved access | Accuracy, log loss, Brier score, calibration, uncertainty and an untouched final test |
 | 7 · Publication | Add Supabase migrations, scheduled forecasts and separate hypothetical selection tracking | Access tests, timestamped immutable records, safe retries, reconciled settlements and prospective history |
 | 8 · Dashboard | Build and deploy a read-only Streamlit and Plotly interface | Weekly forecasts, team rankings, matchup factors, trends and paper results traceable to stored records |
 | 9 · Report and audit | Explain the question, sources, exploration, methods, findings, failures, limitations and next research | Final report, reproducibility audit, updated documentation and personal interview notes |
+
+### Focused experiment sequence
+
+Use the same chronological development targets and cutoff per comparison.
+Before fitting, record the expected gain, comparator, metric, budget and a
+stopping rule. Use paired log loss as the proposed primary metric and report
+winner accuracy, Brier score and calibration alongside it. Set the minimum
+useful gain and advancement criteria with the owner for each protocol.
+End the registered comparison once its budget is used. Carry null and
+negative results forward before considering further variants.
+
+| Priority | Proposed question and limit |
+| --- | --- |
+| Elo | Can a simple sequential rating provide a stronger benchmark? Compare a small prespecified rating grid with B and the home-win-rate reference. |
+| Recency and opponent adjustment | Does weighting recent games or accounting for opponent quality improve B? Test each change in isolation with a fixed small budget. |
+| Starting QB availability | Add this signal only if cutoff-scoped source coverage and player identity can be verified. Stop at the coverage review if those conditions fail. |
+| XGBoost | Compare a small regularized tree grid with logistic regression using the same broad predictors and chronological folds. |
+| Matchups and hierarchy | Test a specified football mechanism where existing evidence or available data justifies it. Keep a bounded group comparison and preserve the option to stop at B. |
+
+Pause broad historical parser reconstruction, searches around unsuccessful
+P01 feature combinations and standalone methodological comparisons.
+Retain the audit history and keep replay gaps separate from revised results.
+Supabase publication, its database contracts, a read-only dashboard, the
+final report and private learning notes remain deliverables.
 
 ## Phase 2 · Historical data review
 

@@ -9,8 +9,9 @@ from math import log
 
 import pytest
 
-from nfl_prediction_engine import retrospective, timing
+from nfl_prediction_engine import baseline, retrospective, timing
 from nfl_prediction_engine.p01 import CandidateInputs, CoverageError, FeatureKey, FeatureRow
+from nfl_prediction_engine.p01_logistic import fit_logistic
 from nfl_prediction_engine.p01_run import P01Run
 from nfl_prediction_engine.p01_selection import BASE, Groups, P01Study, _design
 
@@ -72,6 +73,41 @@ def study_inputs():
                     values[f"{side}_run_{role}_first_delta"] = 2.0
             features[key] = FeatureRow(key, values, ())
         yield CandidateInputs(inputs, results, VERSION), features
+
+
+def test_baseline_artifact_reloads_without_target_labels(study_inputs, tmp_path, monkeypatch):
+    candidate, features = study_inputs
+    monkeypatch.setattr(baseline, "A06", VERSION)
+    study = P01Study(candidate, features, "primary", fit_logistic)
+    selection = study.select(2017, baseline_only=True)
+    assert len(selection.trials) == 3
+    expected = dict(study.forecast(selection, 2)["B"])
+
+    # The fixture has no Week 2 outcomes. Inference must only use its features.
+    candidate.features = lambda *args: ((key, features[key], None) for key in expected)
+    path = tmp_path / "model.json"
+    model = baseline.fit_baseline(study, selection, 2, SYNTHETIC_CODE_REVISION)
+    baseline.write_record(path, model)
+    saved = json.loads(path.read_text())
+    forecast = baseline.score_slate(candidate, saved, 2017, 2)
+    assert {
+        row["game_id"]: row["home_win_probability"] for row in forecast["predictions"]
+    } == pytest.approx({key.game_id: value for key, value in expected.items()})
+    with pytest.raises(CoverageError, match="must match"):
+        baseline.score_slate(candidate, saved, 2017, 1)
+    with pytest.raises(ValueError, match="modified"):
+        baseline.score_slate(candidate, saved | {"intercept": 99}, 2017, 2)
+
+    output = tmp_path / "predictions.json"
+    baseline.write_record(output, forecast)
+    baseline.write_record(output, forecast | {"generated_at_utc": "later"})
+    assert json.loads(output.read_text()) == forecast
+    with pytest.raises(ValueError, match="Existing record differs"):
+        baseline.write_record(output, forecast | {"predictions": []})
+
+    candidate.features = lambda *args: iter(())
+    with pytest.raises(CoverageError, match="no prediction"):
+        baseline.score_slate(candidate, saved, 2017, 2)
 
 
 @pytest.mark.parametrize(

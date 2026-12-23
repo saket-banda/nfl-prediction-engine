@@ -10,9 +10,10 @@ policy. Both policies used the same 1,839 development targets. See the
 [experiment log](docs/EXPERIMENT_LOG.md) for the uncertainty intervals,
 recent subset and local MLflow run IDs.
 
-The owner chose to carry B forward and deferred the follow-up comparison.
-The [draft final evaluation protocol](docs/P01_FINAL_EVALUATION.md) awaits
-approval. The 2024–2025 seasons remain sealed.
+The owner chose B for the local prediction engine and deferred the P01
+follow-up comparison. The 2024–2025 seasons remain sealed during focused
+development comparisons and final candidate selection. The earlier
+[draft final evaluation protocol](docs/P01_FINAL_EVALUATION.md) is on hold.
 
 The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
@@ -181,6 +182,35 @@ MLflow database and aggregate reports under `artifacts/p01/<run-id>/`.
 It checks all persisted outer predictions against the pinned calendar
 before joining evaluation scores. Each attempt uses a new directory so
 failed attempts and their MLflow run IDs remain available.
+
+## Fit and score a Model B development slate
+
+From a clean committed checkout with the verified A06 cache, run the
+two commands separately to save a weekly fit and reload it for scoring.
+
+```sh
+.venv/bin/python -m nfl_prediction_engine.baseline fit b-example 2023 18
+.venv/bin/python -m nfl_prediction_engine.baseline score b-example 2023 18
+```
+
+Read `model.json` and `predictions.json` under
+`artifacts/baseline/b-example/2023-W18/`. Each prediction includes the
+designated home-win probability and a team pick. The forecast records
+its model version, slate cutoff and actual UTC generation time. Exact
+score retries preserve the original file. The model artifact is bound to
+its A06 development week and the output is labeled revised retrospective.
+
+With the optional MLflow dependency installed, run the chronological
+rehearsal under a new run ID.
+
+```sh
+.venv/bin/python -m nfl_prediction_engine.baseline rehearse b-a06-rehearsal
+```
+
+The rehearsal saves 122 weekly fits and slates before joining evaluation
+labels. Its results include accuracy on decided games, log loss, Brier
+score and calibration. Exact 0.5 picks go to the designated home team.
+Ties are counted separately and remain non-home-wins for probability scores.
 
 ## Reproduce the expanded coverage check
 

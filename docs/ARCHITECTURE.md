@@ -205,3 +205,20 @@ application roles. Give the Streamlit and Plotly dashboard read-only views
 that separate live forecasts from replays and expose pending results explicitly.
 Keep credentials in local or managed secret storage, outside Git, browser
 code and experiment logs.
+
+### Model B local slate workflow
+
+The baseline uses the same chronological A06 feature and result joins and
+annual B penalty selection as P01. Each week exports a JSON model with
+feature order, training-only scaler, coefficients, intercept, code and
+snapshot identifiers, selection evidence, and eligible training-key hash.
+The scorer reloads the artifact and requires an exact match to its pinned
+weekly slate and cutoff. JSON avoids loading executable model state.
+
+The forecast record contains game IDs, teams, scheduled kickoffs,
+home-win probabilities and picks, with one model version, historical
+cutoff and actual UTC generation time for the batch. Each complete record
+is published atomically, and an exact retry preserves the original record.
+Artifacts sit under ignored local storage. The entry point covers revised
+A06 development slates. A separate verified input adapter and prospective
+capture workflow are required before recording a live forecast.

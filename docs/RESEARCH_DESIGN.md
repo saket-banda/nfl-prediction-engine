@@ -262,3 +262,17 @@ hypothetical selection and settlement outside model selection.
 The owner carried B forward after reviewing `167673d` and deferred the
 follow-up comparison. The [draft final protocol](P01_FINAL_EVALUATION.md)
 proposes a separate B-versus-reference evaluation.
+
+## Model B engine and follow-up comparisons
+
+The local rehearsal retains the approved primary Option C B training and
+scaling procedure on A06. Report winner-pick accuracy on games with a
+winner and count ties separately. Pick the designated home team at an
+exact 0.5. For probability scores, the binary label still treats ties as
+non-home-wins. The lagged P01 sensitivity remains in the experiment log.
+
+Future comparisons need a recorded hypothesis, common chronological
+targets, a metric and a stopping rule before outcome-driven work. Choose
+the final candidate and approve its evaluation and data pipeline before
+opening either reserved season. The earlier B-only final protocol is an
+unapproved draft for that review.

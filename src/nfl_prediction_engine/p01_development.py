@@ -31,7 +31,7 @@ def _write_json(path: Path, payload: dict) -> None:
     stage.replace(path)
 
 
-def _prepare(inputs: sqlite3.Connection, results: sqlite3.Connection, snapshot: str):
+def prepare(inputs: sqlite3.Connection, results: sqlite3.Connection, snapshot: str):
     timing = paired_report(inputs, results, snapshot)
     candidate = CandidateInputs(inputs, results, snapshot)
     features = {}
@@ -69,7 +69,16 @@ def evaluate(
 
 
 @contextmanager
-def tracking(folder: Path, snapshot: str, revision: str, run_id: str, *, dataset: str):
+def tracking(
+    folder: Path,
+    snapshot: str,
+    revision: str,
+    run_id: str,
+    *,
+    dataset: str,
+    arms: tuple[str, ...] = ARMS,
+    policies: tuple[str, ...] = tuple(POLICIES),
+):
     from mlflow import MlflowClient
 
     uri = "sqlite:///" + str(folder.resolve() / "mlflow.sqlite3")
@@ -81,9 +90,10 @@ def tracking(folder: Path, snapshot: str, revision: str, run_id: str, *, dataset
     run_ids: dict[str, dict[str, str]] = {}
     status = "FAILED"
     try:
-        for policy, lag in POLICIES.items():
+        for policy in policies:
+            lag = POLICIES[policy]
             run_ids[policy] = {}
-            for arm in ARMS:
+            for arm in arms:
                 run = client.create_run(
                     experiment,
                     run_name=f"{policy}-{arm}",
@@ -165,7 +175,7 @@ def run_development(run_id: str, revision: str, folder: Path) -> None:
             tracking(folder, snapshot.name, revision, run_id, dataset="A06") as (client, runs),
             threadpool_limits(limits=1, user_api="blas"),
         ):
-            candidate, features, calendar = _prepare(inputs, results, snapshot.name)
+            candidate, features, calendar = prepare(inputs, results, snapshot.name)
             run = P01Run(ledger, run_id, revision, candidate, features)
             selections = {}
             for policy in POLICIES:

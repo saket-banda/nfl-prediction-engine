@@ -506,3 +506,21 @@ updates to team form. Proposed approvals include cutoff-scoped use of
 earlier holdout scores for point-margin inputs and the B-minus-reference
 decision rule. No new fits, reserved-season access or final-methodology
 approval occurred.
+
+## Model B · Planned development engine rehearsal
+
+The owner redirected work toward an operational B baseline and focused
+challengers. Reuse the approved A06 retrospective pipeline and the approved
+P01 B inner selection and weekly fitting rules under Option C primary.
+The rehearsal checks packaging and forecast equivalence on the same 122
+outer weeks and 1,839 target games. It keeps 2024–2025 sealed.
+
+Require complete pinned slates, preserved fit identities and probabilities
+matching the existing primary B ledger within absolute tolerance 1e-12.
+Run the full calendar once after synthetic checks, with retries only to
+diagnose execution failures. Report pooled and recent-subset log loss,
+Brier score, five calibration bands, and winner accuracy among decided
+games. Assign exact 0.5 forecasts to the designated home team for the pick.
+Count ties separately and keep ties as non-home-wins in probability scores.
+The rehearsal tests the interface and measures existing development
+predictions. It introduces no challenger or new feature search.

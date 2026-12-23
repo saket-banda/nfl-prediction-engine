@@ -1,5 +1,9 @@
 # P01 final evaluation protocol
 
+**On hold during engine development.** Revisit this draft after selecting the
+final candidate on chronological development data. Both seasons remain sealed
+pending review and explicit approval of the final methodology and pipeline.
+
 **Draft for owner review · 2026-12-23 UTC.** The owner carried B forward
 after reviewing development results at `167673d` and deferred the follow-up
 comparison. Both 2024 and 2025 remain sealed. The rules below are proposed

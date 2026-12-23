@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
-from functools import cache
+from functools import cache, partial
 from math import isfinite, log, log1p
 from statistics import mean, pstdev
 from typing import TYPE_CHECKING
@@ -89,26 +89,30 @@ def _value(row: FeatureRow, name: str) -> float:
     return value
 
 
-def _design(training: tuple[FeatureRow, ...], groups: Groups) -> Callable[[FeatureRow], Vector]:
-    columns = groups.columns
+def fit_scaling(training: tuple[FeatureRow, ...], columns: tuple[str, ...]) -> dict:
     scaling = {}
     for name in columns:
         if name != NEUTRAL:
             values = [_value(row, name) for row in training]
             scaling[name] = mean(values), pstdev(values)
 
-    def transform(row: FeatureRow) -> Vector:
-        values = {}
-        for name in columns:
-            value = _value(row, name)
-            if name != NEUTRAL:
-                center, spread = scaling[name]
-                value = (value - center) / spread if spread else 0.0
-            values[name] = value
-        products = (values[a] * values[b] for a, b in PRODUCTS) if groups.matchup else ()
-        return (*values.values(), *products)
+    return scaling
 
-    return transform
+
+def transform(row: FeatureRow, groups: Groups, scaling: Mapping) -> Vector:
+    values = {}
+    for name in groups.columns:
+        value = _value(row, name)
+        if name != NEUTRAL:
+            center, spread = scaling[name]
+            value = (value - center) / spread if spread else 0.0
+        values[name] = value
+    products = (values[a] * values[b] for a, b in PRODUCTS) if groups.matchup else ()
+    return (*values.values(), *products)
+
+
+def _design(training: tuple[FeatureRow, ...], groups: Groups) -> Callable[[FeatureRow], Vector]:
+    return partial(transform, groups=groups, scaling=fit_scaling(training, groups.columns))
 
 
 def _log_loss(probability: float, label: int) -> float:
@@ -172,7 +176,7 @@ class P01Study:
             raise CoverageError(f"Need both binary label classes for {season} W{week}.")
         return tuple(zip(*joined, strict=True))
 
-    def _fold(self, season: int, week: int):
+    def fold(self, season: int, week: int):
         targets = self._slate(season, week)
         training, labels = self._training(season, week)
         if {row.key.game_id for row in targets}.intersection(
@@ -194,7 +198,7 @@ class P01Study:
             raise CoverageError("Learner returned an invalid probability.")
         return predictions
 
-    def select(self, season: int) -> AnnualSelection:
+    def select(self, season: int, *, baseline_only: bool = False) -> AnnualSelection:
         if season not in YEARS or season < OUTER_START:
             raise ValueError("Season outside the approved P01 outer calendar.")
         cutoff = self._slate(season, 1)[0].key.cutoff_utc
@@ -213,7 +217,7 @@ class P01Study:
             raise CoverageError("Need all three preceding inner seasons.")
 
         trials = []
-        fold = cache(self._fold)
+        fold = cache(self.fold)
 
         def tune(groups: Groups) -> Trial:
             candidates = []
@@ -252,6 +256,15 @@ class P01Study:
             return min(candidates, key=lambda trial: (trial.pooled_loss, trial.penalty))
 
         baseline = tune(Groups())
+        if baseline_only:
+            return AnnualSelection(
+                self.candidate.version,
+                self.policy,
+                season,
+                cutoff,
+                (("B", baseline),),
+                tuple(trials),
+            )
         parents = [tune(Groups(family)) for family in FAMILIES]
         eligible = sorted(
             (trial for trial in parents if _improves(trial, baseline)),
@@ -288,7 +301,7 @@ class P01Study:
             raise ValueError("Annual selection is outside the approved outer calendar.")
         if self._slate(selection.season, 1)[0].key.cutoff_utc != selection.cutoff_utc:
             raise CoverageError("Annual selection must be frozen at the season opener cutoff.")
-        targets, training, labels = self._fold(selection.season, week)
+        targets, training, labels = self.fold(selection.season, week)
         forecasts = {
             arm: self._predict(targets, training, labels, trial.groups, trial.penalty)
             for arm, trial in selection.arms
