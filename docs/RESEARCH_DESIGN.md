@@ -280,3 +280,12 @@ fixed A06 fits, one per Option C policy, and a comparison with the matching
 training home-win rates. Eligible earlier scores can update form while the
 fit and reference stay fixed. The final study and deployment validation
 have separate approval scopes.
+
+## Renewed predictive development
+
+The [dynamic scoring protocol](DYNAMIC_SCORING.md) compares a fixed-budget
+challenger with frozen Model B on the same A06 slates and cutoffs. Both decay
+settings and three logistic penalties are selected on preceding inner
+seasons. The 2024–2025 holdout stays sealed. The
+[market protocol](MARKET_BENCHMARK.md) defines a separate matched cohort
+with prospective time-aligned quotes and paper-only tracking.

@@ -834,3 +834,59 @@ The intake approval and fit-seal checks passed without accessing either
 reserved season. Exact restricted asset identities, coverage and the
 comparison of A06 fit membership against the actual first 2024 cutoff
 remain pending. No holdout forecasts or outcome scores were produced.
+
+## Phase 4 · Dynamic scoring screen
+
+The [registered screen](DYNAMIC_SCORING.md) used pinned A06
+`a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+The primary execution `dynamic-a06-01` ran at
+`d9b2e33f352eddb21dbd69db8734313ef399926a` and finished local MLflow run
+`338e5824f59e4606a125007731869e51`. The one-week-lag confirmation
+`dynamic-a06-lag-01` ran the same grid at
+`58cc42e6a1341d53a34f8554a25658c840445721` and finished local MLflow run
+`066159c114554062911958534a9e4e8b`. The lag run's comparator provenance
+retained the baseline rehearsal label in its display field. Its persisted
+fingerprint and forecasts identify the P01 sensitivity ledger, which was
+independently verified. The runner now names that comparator explicitly.
+
+| Policy and arm | Log loss | Brier | Winner accuracy |
+| --- | ---: | ---: | ---: |
+| Primary · B | 0.646564 | 0.227360 | 62.34% |
+| Primary · dynamic scoring | 0.640074 | 0.224175 | 64.08% |
+| Sensitivity · B | 0.649001 | 0.228465 | 62.34% |
+| Sensitivity · dynamic scoring | 0.643471 | 0.225866 | 63.43% |
+
+Both policies matched the same 122 slates and 1,839 games. Probability
+scores include seven ties and accuracy uses 1,832 decided games. Dynamic
+minus B was −0.006491 with a paired 95% interval [−0.011653, −0.001257]
+on primary and −0.005530 [−0.010406, −0.000666] under sensitivity. Both
+pass the registered advancement rule. The 2022–2023 subset favored B by
+0.001546 and 0.002615 log-loss units respectively, driven by 2023. Primary
+dynamic forecasts in the 0.4–0.6 band averaged 50.65% versus 50.56%
+observed. Its lowest band averaged 16.25% versus 26.19% observed (42
+games, versus 18 in B's lowest band). This suggests checking probability
+extremes and recent-season stability prospectively before promotion.
+
+Each run retained six tested settings, seven annual selections, 224
+rating history hashes, 173 fit memberships and 122 complete outer slates.
+Verification matched histories and folds to regenerated key-only timing
+audits, recalculated annual log-loss choices and outer metrics from
+saved forecasts, and checked both B comparators against the P01 ledger.
+Python 3.14.6, NumPy 2.5.5 and scikit-learn 1.8.0 ran with one BLAS thread.
+The deterministic model fits used no random seed. Paired intervals used
+10,000 three-week circular-block draws with seed 42.
+The records are under ignored `artifacts/dynamic_scoring/`.
+
+Carry the challenger forward with its fixed procedure and keep B as the
+operational benchmark. The weaker recent slice and repeated use of the
+same development years favor prospective confirmation over further A06
+tuning. There were no holdout accesses or prospective predictions.
+
+## Phase 7 workstream · Kalshi benchmark foundation
+
+The [market protocol](MARKET_BENCHMARK.md) records the official API sample,
+coverage limits, contract matching and fee requirements. Verified local
+PostgreSQL storage and synthetic paired scoring support model and market
+probabilities, an optional combined arm and hypothetical paper decisions.
+No matched NFL performance, returns or advantage can be established
+from the endpoint probe. Hosted deployment and the live feed are pending.

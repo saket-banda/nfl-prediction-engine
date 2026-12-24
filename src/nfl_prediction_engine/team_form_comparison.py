@@ -268,7 +268,11 @@ def run_team_form(
                     "policy": policy,
                     "snapshot": A06,
                     "source_manifest": fingerprint(snapshot / "manifest.json"),
-                    "comparator": {"B": BASELINE.name, "folds": P01_RUN, **fingerprints},
+                    "comparator": {
+                        "B": BASELINE.name if policy == POLICY else P01_RUN,
+                        "folds": P01_RUN,
+                        **fingerprints,
+                    },
                     "runtime": {"python": python_version(), "sqlite": sqlite3.sqlite_version}
                     | {
                         name: version(name)

@@ -10,7 +10,16 @@ policy. Both policies used the same 1,839 development targets. See the
 [experiment log](docs/EXPERIMENT_LOG.md) for the uncertainty intervals,
 recent subset and local MLflow run IDs.
 
-The owner closed Phase 4 with Model B as the candidate and deferred
+**Dynamic scoring challenger.** A bounded A06 test of recency-weighted,
+opponent-adjusted offense and defense scoring ratings lowered log loss from
+0.646564 to 0.640074 across the same 1,839 development games. The result
+also passed the lag sensitivity screen. The 2022–2023 subset favored B
+on log loss. Model B remains the current engine and the challenger moves
+to prospective shadow comparison. Both reserved seasons are sealed.
+The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
+reader, a locally tested Supabase migration and matched evaluation.
+
+Before renewed optimization, the owner selected Model B and deferred
 starting-QB coverage and XGBoost. The [B-only final evaluation protocol](docs/P01_FINAL_EVALUATION.md)
 and [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) were approved
 at `a5befb8`, along with 2024–2025 access for this evaluation. The approved

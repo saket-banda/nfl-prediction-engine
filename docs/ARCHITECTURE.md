@@ -264,3 +264,21 @@ Source game IDs, opponent franchise IDs, ordered history keys and
 shrunken strengths are saved separately from the outer predictions.
 The recency and opponent-adjustment runners share the chronological L2
 fold verification, annual selection and paired scoring workflow.
+
+### Dynamic scoring
+
+The challenger derives expected team scores at each feature row's own
+cutoff from time-weighted league scoring history. Weekly logistic fitting
+uses the same audited join as B and selects rating decay and logistic
+regularization using prior seasons only. The primary and lagged paired
+runs store separate provenance and forecast evidence. The existing Model B
+artifact and slate scorer remain the operational baseline.
+
+### Market benchmark
+
+A read-only Kalshi adapter records exact receipts and reviewed contract
+identity, with minute bars for historical analysis and order books for
+prospective use. Supabase stores immutable forecasts, game and contract
+keys, snapshots, paper decisions and revisioned settlements in the
+private `nfl_market` schema. The paired and paper-result views supply
+the dashboard's future read path. See the [market protocol](MARKET_BENCHMARK.md).

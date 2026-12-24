@@ -7,12 +7,21 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 4 reopened · 2026-12-24 UTC.** The owner made out-of-sample
-performance the priority and authorized independent development experiments.
-Model B remains the benchmark and operational fallback. Pause the approved
-Phase 6 intake sequence and keep both 2024–2025 seasons sealed. The first
-new experiment is the bounded [dynamic scoring screen](docs/DYNAMIC_SCORING.md).
-Market benchmarking follows core model work and remains paper-only.
+**Phase 4 follow-up · Dynamic scoring challenger verified, 2026-12-24 UTC.**
+Dynamic scoring beat B on both fixed A06 timing policies. Primary log loss fell
+from 0.646564 to 0.640074 on 1,839 games, a paired reduction of 0.006491
+with a 95% interval of 0.001257–0.011653. The 2022–2023 subset favored B
+on log loss under both policies. Keep B as the functioning benchmark and
+advance dynamic scoring to a prospective shadow comparison. Pause further
+A06 tuning around this result. Both reserved seasons remain sealed and the
+earlier B-only reserved intake is paused. See the
+[run and decision record](docs/EXPERIMENT_LOG.md#phase-4--dynamic-scoring-screen).
+
+**Phase 7 workstream · Market benchmark foundation.** The Kalshi archive
+probe verified minute quote availability for one 2026 event. The local
+Supabase migration and matched evaluation code are ready for a verified
+prospective fixture and a connected hosted database. Paper results are
+hypothetical. See the [market protocol](docs/MARKET_BENCHMARK.md).
 
 **Phase 6 · Pre-intake checkpoint verified, 2026-12-24 UTC.** The owner
 approved the final methodology, restricted pipeline and 2024–2025 access
@@ -22,8 +31,8 @@ A06 fits on 3,375 games per policy. Each selected `C = 0.01`. The
 approval and fit-seal gate passed. See the
 [freeze record](docs/EXPERIMENT_LOG.md#phase-6--verified-a06-final-fit-freeze).
 
-Both reserved seasons remain unopened. When the final procedure is locked, recheck the scope before resuming the
-[approved restricted intake](docs/P01_RESTRICTED_PIPELINE.md), verify
+Both reserved seasons remain unopened. When the final procedure is locked,
+recheck the scope before resuming the [approved restricted intake](docs/P01_RESTRICTED_PIPELINE.md), verify
 the exact source lock and full coverage, and reconcile the frozen A06
 membership to the first 2024 cutoff. The real source and forecast
 adapters, final evaluation and prospective validation remain open.
@@ -170,8 +179,8 @@ Focused research in Phase 4 resumes after the baseline works.
 Use the same chronological development targets and cutoff per comparison.
 Before fitting, record the expected gain, comparator, metric, budget and a
 stopping rule. Use paired log loss as the proposed primary metric and report
-winner accuracy, Brier score and calibration alongside it. Set the minimum
-useful gain and advancement criteria with the owner for each protocol.
+winner accuracy, Brier score and calibration alongside it. Record the minimum
+useful gain and advancement criteria before each protocol runs.
 End the registered comparison once its budget is used. Carry null and
 negative results forward before considering further variants.
 
@@ -179,6 +188,7 @@ negative results forward before considering further variants.
 | --- | --- |
 | Elo | Can a simple sequential rating provide a stronger benchmark? Compare a small prespecified rating grid with B and the home-win-rate reference. |
 | Recency and opponent adjustment | Does weighting recent games or accounting for opponent quality improve B? Test each change in isolation with a fixed small budget. |
+| Dynamic scoring | Passed both A06 screens. Carry the fixed challenger into prospective shadow comparison and inspect recent-period stability. |
 | Starting QB availability · Deferred | Revisit when cutoff-scoped source coverage and player identity can be verified. |
 | XGBoost · Deferred | A later protocol can compare a small regularized tree grid with logistic regression using the same broad predictors and chronological folds. |
 | Matchups and hierarchy | Test a specified football mechanism where existing evidence or available data justifies it. Keep a bounded group comparison and preserve the option to stop at B. |
