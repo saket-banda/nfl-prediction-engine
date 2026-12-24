@@ -7,13 +7,19 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 6 · Final evaluation approved, pre-intake checkpoint.** On
-2026-12-24 UTC the owner approved the methodology, restricted pipeline
-and 2024–2025 access at `a5befb8`. Follow the [B-only protocol](docs/P01_FINAL_EVALUATION.md)
-and [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md).
-Rehearse the controls and freeze and verify both A06 fits before any
-reserved source lookup or intake. Final evaluation and prospective
-validation remain open.
+**Phase 6 · Pre-intake checkpoint verified, 2026-12-24 UTC.** The owner
+approved the final methodology, restricted pipeline and 2024–2025 access
+at `a5befb8`. The synthetic rehearsal passed. Run
+`b-a06-final-freeze-01` at `ea030d3` froze and independently verified both
+A06 fits on 3,375 games per policy. Each selected `C = 0.01`. The
+approval and fit-seal gate passed. See the
+[freeze record](docs/EXPERIMENT_LOG.md#phase-6--verified-a06-final-fit-freeze).
+
+Both reserved seasons remain unopened. Next, implement and run the
+[approved restricted intake](docs/P01_RESTRICTED_PIPELINE.md), verify
+the exact source lock and full coverage, and reconcile the frozen A06
+membership to the first 2024 cutoff. The real source and forecast
+adapters, final evaluation and prospective validation remain open.
 
 **Phase 4 closed · 2026-12-24 UTC.** The owner selected Model B for
 final-evaluation preparation after reviewing `4f5afe4` and deferred both

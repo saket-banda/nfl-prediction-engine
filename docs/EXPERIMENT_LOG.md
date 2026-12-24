@@ -807,3 +807,30 @@ complete-ledger requirement before opening evaluation results.
 `make check` passed 271 tests and 15 subtests. The pinned A06 fold and
 timing audits passed. The fixture rehearsal establishes control behavior
 on synthetic inputs.
+
+## Phase 6 · Verified A06 final fit freeze
+
+Completed `b-a06-final-freeze-01` on 2026-12-24 UTC using
+execution revision `ea030d36f098623330b2fcfe6a67643a75c0e1d9` and
+pinned A06 `a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+The execution used Python 3.14.6, scikit-learn 1.8.0 and one BLAS thread.
+The local provenance records the approved scope, package versions,
+solver settings and fixed grid. The L2 solver used no random seed.
+
+| Policy | Inner games per setting | Fixed fit games | Selected C | Reference home-win rate | Local MLflow run |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Primary | 815 | 3,375 | 0.01 | 55.4963% | `37bea43789b348319cfe96f869646cae` |
+| Sensitivity | 815 | 3,375 | 0.01 | 55.4963% | `31f168e0b53347908fcafaffe04151eb` |
+
+The verifier derived all 54 inner weeks and fit keys per policy from the
+pinned A06 fixtures, reproduced the selection from persisted probabilities,
+and checked the frozen training membership, own-week cutoffs, scalers,
+references and L2 objective gradients. Maximum absolute gradients were
+5.59e-9 and 8.10e-9 for primary and sensitivity. Both MLflow runs finished.
+The verified seal and its inputs are local under
+`artifacts/p01-final/b-a06-final-freeze-01/`. The seal SHA-256 is
+`23a7e9373510e94294299e4902573a8cb61fc165234211a08076cc1863a7dbd0`.
+The intake approval and fit-seal checks passed without accessing either
+reserved season. Exact restricted asset identities, coverage and the
+comparison of A06 fit membership against the actual first 2024 cutoff
+remain pending. No holdout forecasts or outcome scores were produced.

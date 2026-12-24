@@ -15,7 +15,9 @@ starting-QB coverage and XGBoost. The [B-only final evaluation protocol](docs/P0
 and [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) were approved
 at `a5befb8`, along with 2024–2025 access for this evaluation. The approved
 sequence uses fixed A06 fits, updated eligible team form and a fixed
-home-win-rate reference. The verified A06 fit seal is required before intake.
+home-win-rate reference. Both A06 fits are frozen and independently
+verified. The 2024–2025 seasons remain unopened. See the
+[pre-intake record](docs/EXPERIMENT_LOG.md#phase-6--verified-a06-final-fit-freeze).
 
 The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)
