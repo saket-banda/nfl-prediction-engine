@@ -11,9 +11,11 @@ policy. Both policies used the same 1,839 development targets. See the
 recent subset and local MLflow run IDs.
 
 The owner closed Phase 4 with Model B as the candidate and deferred
-starting-QB coverage and XGBoost. The next milestone is to prepare the
-[B-only final evaluation protocol](docs/P01_FINAL_EVALUATION.md) for
-approval. The 2024–2025 seasons remain sealed.
+starting-QB coverage and XGBoost. The [B-only final evaluation protocol](docs/P01_FINAL_EVALUATION.md)
+and [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) are ready
+for review. The proposal uses fixed A06 fits, updated eligible team form
+and a fixed home-win-rate reference. Methodology, pipeline and holdout
+access each require explicit approval. The 2024–2025 seasons remain sealed.
 
 The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)

@@ -79,7 +79,7 @@ the same deadline as the opener.
 | 2011–2016 | Initial training and internal selection | The first outer season uses 2014–2016 as inner validation blocks. |
 | 2017–2023 | Primary development evaluation | 122 weeks, 1,839 target keys. Report paired results by season. |
 | 2022–2023 | Recent-period breakdown | 36 weeks and 543 of the same predictions per arm and policy. Reuse the outer predictions without refitting. |
-| 2024–2025 | Sealed | Owner review of the final evaluation design and any weekly use of earlier holdout labels is required before access. |
+| 2024–2025 | Sealed | Explicit approval of final methodology, restricted pipeline and holdout access, plus a verified A06 fit freeze, is required before intake. |
 
 The [key audit](WEEKLY_BOUNDARIES.md#phase-2h-calendar-cross-check)
 verified these development counts. Season keys govern inclusion, including
@@ -274,5 +274,9 @@ non-home-wins. The lagged P01 sensitivity remains in the experiment log.
 Future comparisons need a recorded hypothesis, common chronological
 targets, a metric and a stopping rule before outcome-driven work. Choose
 the final candidate and approve its evaluation and data pipeline before
-opening either reserved season. The earlier B-only final protocol is an
-unapproved draft for that review.
+opening either reserved season. The [B-only final protocol](P01_FINAL_EVALUATION.md)
+and [restricted pipeline plan](P01_RESTRICTED_PIPELINE.md) propose two
+fixed A06 fits, one per Option C policy, and a comparison with the matching
+training home-win rates. Eligible earlier scores can update form while the
+fit and reference stay fixed. The final study and deployment validation
+have separate approval scopes.

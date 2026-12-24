@@ -773,3 +773,20 @@ model-family comparison. The next phase prepares the B-only final
 evaluation and restricted pipeline for approval. Final methodology,
 pipeline and holdout access remain pending. The 2024–2025 seasons
 remain sealed.
+
+## Phase 6 · B-only final evaluation draft for owner review
+
+The [protocol](P01_FINAL_EVALUATION.md) proposes one fixed A06 fit per
+Option C policy and B minus a fixed training home-win rate as the paired
+contrast. The primary evidence rule uses the latest eligible week and
+the upper endpoint of its three-week-block 95% interval. Weekly feature
+histories can use eligible prior holdout scores. Both seasons stay
+excluded from the fits, reference rates and penalty selection.
+
+The [restricted pipeline plan](P01_RESTRICTED_PIPELINE.md) specifies a
+separate source lock, forecast history access by policy and slate, a
+coverage gate, and a complete forecast seal before evaluation scoring.
+The existing A06 scorer remains bound to development slates. This
+checkpoint produced review documents. No final fit, reserved-source
+discovery, data access, coverage results, scores or run IDs were produced.
+The three owner approvals remain pending.

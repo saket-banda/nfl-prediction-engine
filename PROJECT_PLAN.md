@@ -7,22 +7,24 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 6 · Final evaluation review package drafted.** Phase 4 is closed
+with B as the candidate. Review the [B-only methodology](docs/P01_FINAL_EVALUATION.md)
+and [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) at this
+revision. The proposal freezes a primary and lagged A06 fit before
+restricted access and compares B with a fixed training home-win rate on
+the same 2024–2025 games. Weekly form may use eligible earlier results.
+Exact restricted sources and coverage are still unverified. The three
+approvals below remain pending. After methodology and pipeline approval,
+rehearse the controls and freeze both models using A06. Open neither
+season until access is explicitly approved and the freeze is verified.
+Final evaluation and prospective validation remain open.
+
 **Phase 4 closed · 2026-12-24 UTC.** The owner selected Model B for
 final-evaluation preparation after reviewing `4f5afe4` and deferred both
 starting-QB coverage and the bounded XGBoost comparison. The verified
 local Model B workflow and Phase 6 development rehearsal are ready for
-the next review. Revise the [B-only final evaluation draft](docs/P01_FINAL_EVALUATION.md)
-for owner approval. Final methodology, restricted pipeline and holdout
-access remain pending. Both 2024 and 2025 stay sealed. Prospective
-validation remains open. See the [closeout record](docs/EXPERIMENT_LOG.md#phase-4--owner-decision-and-closeout).
-
-**New chat prompt**
-
-> Read the current handoff in `PROJECT_PLAN.md`. Phase 4 is closed
-> with Model B as the candidate. Prepare the B-only final evaluation
-> protocol and restricted pipeline plan for my approval. Keep 2024–2025
-> sealed until I explicitly approve the final methodology, restricted
-> pipeline and holdout access.
+the final evaluation review. Both 2024 and 2025 stay sealed. See the
+[closeout record](docs/EXPERIMENT_LOG.md#phase-4--owner-decision-and-closeout).
 
 **Opponent-adjusted comparison complete.** On 122 matched A06 development
 slates, opponent-adjusted B minus frozen B was +0.000393 log-loss units
@@ -125,7 +127,9 @@ cannot establish causation.
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
 | Phase 4 candidate and deferrals | **Decided · 2026-12-24 UTC** | The owner selected B and deferred starting-QB coverage and XGBoost after reviewing `4f5afe4`. |
-| Final evaluation methodology, pipeline and access | **Pending** | Prepare the [B-only draft](docs/P01_FINAL_EVALUATION.md) for review. The final methodology, restricted pipeline and holdout access each require explicit approval. |
+| Final evaluation methodology | **Pending** | [B-only protocol](docs/P01_FINAL_EVALUATION.md). Approve the revised retrospective scope, fixed fits and reference, weekly history policy and evidence rule. |
+| Final restricted pipeline | **Pending** | [Pipeline plan](docs/P01_RESTRICTED_PIPELINE.md). Approve the source lock, storage and access boundaries, coverage and forecast seals, and retry rules. |
+| 2024–2025 holdout access | **Pending** | Explicitly approve restricted intake for this evaluation. The intake stage also requires the two approvals above and a verified A06 freeze. |
 
 Record explicit owner decisions here with the UTC date, revision and scope.
 A passing test or configuration change grants no approval. Revisit affected

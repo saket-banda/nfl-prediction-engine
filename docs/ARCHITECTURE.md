@@ -223,6 +223,16 @@ Artifacts sit under ignored local storage. The entry point covers revised
 A06 development slates. A separate verified input adapter and prospective
 capture workflow are required before recording a live forecast.
 
+### Proposed restricted final evaluation
+
+The final workflow uses separate A06 fit, restricted intake, forecast and
+scoring stages. The fixed fit is sealed before restricted intake. The
+forecast adapter reads one policy and slate's eligible history and verifies
+the pinned target calendar independently of the fit. Scoring can read
+evaluation labels after both seasons and policies have a complete sealed
+forecast ledger. The [restricted pipeline plan](P01_RESTRICTED_PIPELINE.md)
+defines the local stores, provenance, gates and retry rules.
+
 ### Elo benchmark records
 
 The retrospective runner rebuilds weekly Elo ratings using the approved
