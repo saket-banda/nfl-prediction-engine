@@ -1,13 +1,13 @@
 # P01 final evaluation protocol
 
-**On hold during engine development.** Revisit this draft after selecting the
-final candidate on chronological development data. Both seasons remain sealed
-pending review and explicit approval of the final methodology and pipeline.
+**Draft for revision after Phase 4.** The owner selected Model B on
+2026-12-24 UTC after reviewing `4f5afe4`. Both seasons remain sealed
+pending explicit approval of the final methodology, restricted pipeline
+and holdout access.
 
-**Draft for owner review · 2026-12-23 UTC.** The owner carried B forward
-after reviewing development results at `167673d` and deferred the follow-up
-comparison. Both 2024 and 2025 remain sealed. The rules below are proposed
-for a single final evaluation and take effect only after explicit approval.
+The rules below are the proposal drafted on 2026-12-23 UTC for a single
+final evaluation. Review and revise them for the selected candidate before
+requesting approval.
 
 ## Question and decision rule
 

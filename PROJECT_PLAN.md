@@ -7,6 +7,23 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 4 closed · 2026-12-24 UTC.** The owner selected Model B for
+final-evaluation preparation after reviewing `4f5afe4` and deferred both
+starting-QB coverage and the bounded XGBoost comparison. The verified
+local Model B workflow and Phase 6 development rehearsal are ready for
+the next review. Revise the [B-only final evaluation draft](docs/P01_FINAL_EVALUATION.md)
+for owner approval. Final methodology, restricted pipeline and holdout
+access remain pending. Both 2024 and 2025 stay sealed. Prospective
+validation remains open. See the [closeout record](docs/EXPERIMENT_LOG.md#phase-4--owner-decision-and-closeout).
+
+**New chat prompt**
+
+> Read the current handoff in `PROJECT_PLAN.md`. Phase 4 is closed
+> with Model B as the candidate. Prepare the B-only final evaluation
+> protocol and restricted pipeline plan for my approval. Keep 2024–2025
+> sealed until I explicitly approve the final methodology, restricted
+> pipeline and holdout access.
+
 **Opponent-adjusted comparison complete.** On 122 matched A06 development
 slates, opponent-adjusted B minus frozen B was +0.000393 log-loss units
 per game, with a 95% paired interval of [−0.000712, +0.001465]. Both
@@ -23,18 +40,6 @@ was approved at `9c24b18` for one A06 development comparison. The
 2024–2025 holdout remains sealed.
 See the [experiment log](docs/EXPERIMENT_LOG.md#recency-weighted-team-form--verified-a06-result).
 
-**Phase 4 handoff.** P01, Elo, recency-weighted team form and opponent
-adjustment are complete checkpoints.
-The local Phase 5 Model B workflow and Phase 6 development rehearsal
-are already verified. Next, review whether QB coverage, the bounded
-XGBoost comparison or any other remaining Phase 4 item should run or
-be deferred. Close Phase 4 after
-recording those decisions and verifying its checks, notes and GitHub
-revision. Start a new chat for the next major phase after that handoff.
-If the next step is final evaluation preparation, use the verified
-local Model B workflow and keep the holdout sealed through candidate,
-methodology and pipeline review.
-
 **Elo benchmark complete.** On the 122 matched A06 development slates,
 Elo minus B was −0.000690 log-loss units per game, with a 95% paired
 interval of [−0.012114, +0.010450]. Elo missed both advancement criteria.
@@ -48,9 +53,8 @@ exports training-only scaling, coefficients, fit identity and separate
 weekly predictions. The rehearsal reproduced all 122 primary P01 slates
 and 1,839 probabilities within 2.23e-16. A separate 16-game slate scored
 successfully after model reload. See the [experiment log](docs/EXPERIMENT_LOG.md).
-Both reserved seasons stay sealed while the final candidate and protocol
-are selected. The earlier B-only final evaluation draft is on hold for this
-review and grants no access. Start prospective shadow forecasts when
+Both reserved seasons stay sealed through final methodology and pipeline
+review. Start prospective shadow forecasts when
 verified pregame inputs support a complete slate and the live pipeline and
 methodology are approved. Keep the 24-hour weekly cutoff. The
 [Elo benchmark](docs/ELO_BENCHMARK.md) was approved at `5f064be` for one
@@ -120,7 +124,8 @@ cannot establish causation.
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
-| Final evaluation methodology and pipeline | **Pending** | The [earlier B-only draft](docs/P01_FINAL_EVALUATION.md) is on hold during engine improvement. The selected final candidate, methodology, restricted pipeline and holdout access require explicit approval. |
+| Phase 4 candidate and deferrals | **Decided · 2026-12-24 UTC** | The owner selected B and deferred starting-QB coverage and XGBoost after reviewing `4f5afe4`. |
+| Final evaluation methodology, pipeline and access | **Pending** | Prepare the [B-only draft](docs/P01_FINAL_EVALUATION.md) for review. The final methodology, restricted pipeline and holdout access each require explicit approval. |
 
 Record explicit owner decisions here with the UTC date, revision and scope.
 A passing test or configuration change grants no approval. Revisit affected
@@ -139,7 +144,7 @@ Focused research in Phase 4 resumes after the baseline works.
 | 1 · Setup | Inspect existing work, configure local Python, tests, GitHub Actions, privacy and cloud templates | Verified install, automated checks, architecture and review documents |
 | 2 · Historical data | Check terms and versions first. Collect approved sources, profile, clean and store reproducible snapshots | Source inventory, missingness and reconciliation reports, replay and leakage tests, pipeline review |
 | 3 · Exploration | Examine eligible development data and compare broad predictors after approvals | Candidate register, availability evidence, redundancy analysis and baseline rationale |
-| 4 · Focused improvement | Compare Elo, recency weighting, opponent adjustment, reliable pregame QB data and regularized XGBoost. Test matchup or hierarchy features selectively | Chronological comparisons, bounded search budgets and logged advancement decisions |
+| 4 · Focused improvement | Completed P01, Elo, recency weighting and opponent adjustment. The owner deferred starting-QB coverage and bounded XGBoost | Verified chronological comparisons and Model B selected for final-evaluation preparation |
 | 5 · Predictive modeling | Package B first as a reusable fit and complete weekly slate scorer | Versioned model, timestamped game forecasts, run provenance and safe retries |
 | 6 · Evaluation | Rehearse on A06 and compare challengers on matched development slates. Approve and freeze the final candidate, methodology and pipeline before reserved access | Accuracy, log loss, Brier score, calibration, uncertainty and an untouched final test |
 | 7 · Publication | Add Supabase migrations, scheduled forecasts and separate hypothetical selection tracking | Access tests, timestamped immutable records, safe retries, reconciled settlements and prospective history |
@@ -160,8 +165,8 @@ negative results forward before considering further variants.
 | --- | --- |
 | Elo | Can a simple sequential rating provide a stronger benchmark? Compare a small prespecified rating grid with B and the home-win-rate reference. |
 | Recency and opponent adjustment | Does weighting recent games or accounting for opponent quality improve B? Test each change in isolation with a fixed small budget. |
-| Starting QB availability | Add this signal only if cutoff-scoped source coverage and player identity can be verified. Stop at the coverage review if those conditions fail. |
-| XGBoost | Compare a small regularized tree grid with logistic regression using the same broad predictors and chronological folds. |
+| Starting QB availability · Deferred | Revisit when cutoff-scoped source coverage and player identity can be verified. |
+| XGBoost · Deferred | A later protocol can compare a small regularized tree grid with logistic regression using the same broad predictors and chronological folds. |
 | Matchups and hierarchy | Test a specified football mechanism where existing evidence or available data justifies it. Keep a bounded group comparison and preserve the option to stop at B. |
 
 Pause broad historical parser reconstruction, searches around unsuccessful

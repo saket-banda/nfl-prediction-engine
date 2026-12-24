@@ -757,3 +757,19 @@ advance. Log loss increased and the paired interval crossed zero.
 Keep B as the engine candidate and close the registered comparison.
 Both reserved seasons remain sealed. These are revised retrospective
 results.
+
+## Phase 4 · Owner decision and closeout
+
+On 2026-12-24 UTC, after reviewing `4f5afe4`, the owner closed Phase 4
+with Model B as the candidate and deferred both starting-QB coverage
+and the bounded XGBoost comparison. No new experiment was run for the
+closeout. P01's combined challenger, Elo, recency weighting and opponent
+adjustment each missed their registered criteria for advancing over B.
+The Model B development rehearsal remains the verified local baseline.
+
+QB coverage can be reconsidered when a timestamped source supports
+cutoff-scoped player identity. XGBoost remains a separate future
+model-family comparison. The next phase prepares the B-only final
+evaluation and restricted pipeline for approval. Final methodology,
+pipeline and holdout access remain pending. The 2024–2025 seasons
+remain sealed.
