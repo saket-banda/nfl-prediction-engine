@@ -7,6 +7,13 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 4 reopened · 2026-12-24 UTC.** The owner made out-of-sample
+performance the priority and authorized independent development experiments.
+Model B remains the benchmark and operational fallback. Pause the approved
+Phase 6 intake sequence and keep both 2024–2025 seasons sealed. The first
+new experiment is the bounded [dynamic scoring screen](docs/DYNAMIC_SCORING.md).
+Market benchmarking follows core model work and remains paper-only.
+
 **Phase 6 · Pre-intake checkpoint verified, 2026-12-24 UTC.** The owner
 approved the final methodology, restricted pipeline and 2024–2025 access
 at `a5befb8`. The synthetic rehearsal passed. Run
@@ -15,7 +22,7 @@ A06 fits on 3,375 games per policy. Each selected `C = 0.01`. The
 approval and fit-seal gate passed. See the
 [freeze record](docs/EXPERIMENT_LOG.md#phase-6--verified-a06-final-fit-freeze).
 
-Both reserved seasons remain unopened. Next, implement and run the
+Both reserved seasons remain unopened. When the final procedure is locked, recheck the scope before resuming the
 [approved restricted intake](docs/P01_RESTRICTED_PIPELINE.md), verify
 the exact source lock and full coverage, and reconcile the frozen A06
 membership to the first 2024 cutoff. The real source and forecast
@@ -125,6 +132,7 @@ cannot establish causation.
 | --- | --- | --- |
 | Research methodology | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [P01 retrospective development methodology](docs/RESEARCH_DESIGN.md) at `f3da676`. Final evaluation and deployment validation require separate decisions. |
 | Data pipeline | **Approved · 2026-12-23 UTC** | Owner explicitly approved `0e7c20b` for local revised-data development, using the pinned 2010–2023 A06 snapshot and the [Phase 2H scope](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review). |
+| Renewed development methodology and pipeline scope | **Owner direction · 2026-12-24 UTC** | Owner authorized independent predictive optimization with B as benchmark at `bf49967`, using chronological development and a sealed holdout. The first protocol reuses the A06 pipeline approved at `0e7c20b`. New source intake follows its own availability and verification gates. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
