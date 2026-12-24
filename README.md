@@ -12,10 +12,10 @@ recent subset and local MLflow run IDs.
 
 The owner closed Phase 4 with Model B as the candidate and deferred
 starting-QB coverage and XGBoost. The [B-only final evaluation protocol](docs/P01_FINAL_EVALUATION.md)
-and [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) are ready
-for review. The proposal uses fixed A06 fits, updated eligible team form
-and a fixed home-win-rate reference. Methodology, pipeline and holdout
-access each require explicit approval. The 2024–2025 seasons remain sealed.
+and [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) were approved
+at `a5befb8`, along with 2024–2025 access for this evaluation. The approved
+sequence uses fixed A06 fits, updated eligible team form and a fixed
+home-win-rate reference. The verified A06 fit seal is required before intake.
 
 The [first audit](docs/NFLVERSE_AUDIT.md)
 reconciled 2010–2023 game IDs. The [coverage review](docs/HISTORICAL_COVERAGE.md)

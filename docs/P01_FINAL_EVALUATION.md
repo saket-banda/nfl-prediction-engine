@@ -1,9 +1,9 @@
 # P01 · Model B final evaluation protocol
 
-**Proposed for owner approval after Phase 4.** The owner selected Model B
-after reviewing `4f5afe4`. The final methodology, restricted pipeline and
-access to NFL seasons 2024–2025 are pending. The [restricted pipeline
-plan](P01_RESTRICTED_PIPELINE.md) defines what each approval permits.
+**Owner approved at `a5befb8` on 2026-12-24 UTC.** The
+[restricted pipeline plan](P01_RESTRICTED_PIPELINE.md) defines the gates
+for the approved 2024–2025 evaluation. The holdout stays sealed until
+the A06 freeze has been independently verified.
 
 ## Question and evidence rule
 
@@ -122,10 +122,8 @@ enter here because point margin is one of B's predeclared inputs.
   prospective records distinct. Holdout-informed changes need fresh
   independent evaluation for a confirmatory claim.
 
-## Owner review
+## Approval record
 
-Approve the methodology against this revision if the fixed A06 fit,
-earlier holdout scores as eligible inputs, B versus the fixed base rate,
-two timing policies and directional evidence rule answer the intended
-question. The separate pipeline and holdout-access decisions are listed
-in the [approval record](../PROJECT_PLAN.md#approval-record).
+The owner approved the fixed fit, timing policies, reference and evidence
+rule at `a5befb8`. The [project plan](../PROJECT_PLAN.md#approval-record)
+records the separate methodology, pipeline and access decisions.

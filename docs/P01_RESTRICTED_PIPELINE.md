@@ -1,9 +1,8 @@
 # P01 · Restricted Model B final evaluation pipeline
 
-**Proposed for owner approval.** This plan supports the [B-only final
-protocol](P01_FINAL_EVALUATION.md). It describes an implementation and
-run sequence. There has been no restricted source discovery, intake,
-coverage check or final fit for this draft.
+**Owner approved at `a5befb8` on 2026-12-24 UTC.** This plan
+supports the [B-only final protocol](P01_FINAL_EVALUATION.md). Restricted
+intake requires a verified A06 fit seal.
 
 ## Gates and sequence
 

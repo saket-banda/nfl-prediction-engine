@@ -790,3 +790,20 @@ The existing A06 scorer remains bound to development slates. This
 checkpoint produced review documents. No final fit, reserved-source
 discovery, data access, coverage results, scores or run IDs were produced.
 The three owner approvals remain pending.
+
+## Phase 6 · Owner approval for final evaluation
+
+On 2026-12-24 UTC the owner explicitly approved the final methodology,
+the restricted pipeline and 2024–2025 holdout access at `a5befb8`.
+The approved sequence rehearses the controls and freezes and independently
+verifies both A06 fits before intake. The decisions are recorded in the
+[project plan](../PROJECT_PLAN.md#approval-record).
+
+The synthetic rehearsal passed 16 tests of the local controls. It covered
+approval and fit seals, missing and duplicated input rows, result
+orientation, strict kickoff eligibility, Week 1 and the prior-week lag,
+future-row isolation, interrupted and conflicting writes, and the
+complete-ledger requirement before opening evaluation results.
+`make check` passed 271 tests and 15 subtests. The pinned A06 fold and
+timing audits passed. The fixture rehearsal establishes control behavior
+on synthetic inputs.
