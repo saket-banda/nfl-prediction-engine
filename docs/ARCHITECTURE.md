@@ -284,4 +284,10 @@ private `nfl_market` schema. The paired and paper-result views supply
 the dashboard's read path. A local Week 17 launch agent reconciles
 season-scoped score and play receipts, runs the two frozen models, captures
 books and uploads the complete paper batch with an expiring scoped role.
-See the [prospective run record](PROSPECTIVE_SLATE.md).
+The local Streamlit dashboard uses a different TLS login and can read
+only the two prospective dashboard views in the market schema. The
+views restrict the season range and model families. The dashboard
+combines results at identical game and cutoff keys and keeps paper
+decisions grouped by strategy and model version.
+See the [prospective run record](PROSPECTIVE_SLATE.md) and
+[dashboard guide](../dashboard/README.md).

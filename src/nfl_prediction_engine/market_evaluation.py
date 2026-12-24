@@ -14,16 +14,20 @@ def evaluate_market(rows, *, study, versions):
     """Use common decided games across the specified model versions and Kalshi."""
     if study not in ("historical", "prospective"):
         raise ValueError("Select one market evidence study.")
-    if not {"independent"} <= versions.keys() <= {"independent", "combined"}:
-        raise ValueError("Select an independent model and optionally a combined model.")
+    if not {"independent"} <= versions.keys() <= {"independent", "combined", "shadow"}:
+        raise ValueError(
+            "Select an independent model and optionally a shadow or combined model."
+        )
+    by_version = {
+        ("independent" if arm == "shadow" else arm, version): arm
+        for arm, version in versions.items()
+    }
+    if len(by_version) != len(versions):
+        raise ValueError("Independent models need distinct model versions.")
     groups = defaultdict(dict)
     for row in rows:
-        arm = row["arm"]
-        if (
-            row["study"] != study
-            or arm not in versions
-            or row["model_version"] != versions[arm]
-        ):
+        arm = by_version.get((row["arm"], row["model_version"]))
+        if row["study"] != study or arm is None:
             continue
         key = row["game_id"], row["cutoff_at"]
         if arm in groups[key]:
@@ -86,8 +90,7 @@ def evaluate_market(rows, *, study, versions):
             )
     comparisons = {}
     contrasts = [(arm, "kalshi") for arm in versions]
-    if "combined" in versions:
-        contrasts.append(("combined", "independent"))
+    contrasts.extend((arm, "independent") for arm in ("combined", "shadow") if arm in versions)
     for arm, benchmark in contrasts:
         weeks = defaultdict(list)
         for season, week, label, p in games:

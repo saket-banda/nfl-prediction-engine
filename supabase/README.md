@@ -18,7 +18,11 @@ A prospective forecast and quote must both be available by the same weekly
 cutoff. The archived one-minute quote is a historical probability proxy.
 Keep historical and prospective cohorts separate. The SQL views expose
 matched rows and after-fee paper P&L with version and revision provenance.
-Give the eventual dashboard its own read-only view access.
+The local dashboard uses a separate TLS login granted only the
+prospective odds and paper views in
+[migration `20261224061847`](migrations/20261224061847_readonly_market_dashboard.sql).
+It cannot alter market evidence or view raw tables. See the
+[dashboard guide](../dashboard/README.md).
 
 [Migration `20261224052952`](migrations/20261224052952_market_benchmark.sql)
 is deployed to the existing `nfl-prediction-engine` Supabase project.

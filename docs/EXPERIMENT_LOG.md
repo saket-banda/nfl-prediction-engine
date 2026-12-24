@@ -938,3 +938,21 @@ retry, paired score and paper P&L test using the scoped TLS login.
 The transaction rolled back. Approved launch agents were loaded for
 Dec 30 source verification, Dec 31 capture, and Jan 5–9 settlement
 checks. See the [run record](PROSPECTIVE_SLATE.md).
+
+## Phase 8 workstream · Local read-only dashboard
+
+Deployed hosted migration `20261224061847` with a dedicated read-only
+login and two prospective views filtered to 2026 or later and the two
+independent model families. Verified TLS, the login's read-only default,
+and its lack of raw forecast reads or inserts. Anonymous and
+authenticated roles lacked market schema access. A rolled-back hosted
+fixture verified both prospective model rows, exclusion of a synthetic
+historical row, and a paper result net of fees. It retained zero fixture
+rows.
+
+Streamlit 1.69.0 and Plotly 7.3.0 run in a separate local environment.
+An app rehearsal displayed the populated odds, matched-cohort metrics
+and both models' paper-result paths. The actual browser showed the 16
+upcoming matchups and pending capture status with no persisted odds or
+paper results. The local login service is bound to loopback and the
+Week 17 capture jobs remain armed. No reserved seasons were accessed.

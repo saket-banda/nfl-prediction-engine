@@ -27,6 +27,14 @@ rolled-back transaction. Week 16 verification follows its actual final
 games. The host needs to be awake and online at capture. Both reserved
 seasons remain sealed. See the [run record](docs/PROSPECTIVE_SLATE.md).
 
+**Phase 8 workstream · Local read-only dashboard running, 2026-12-24 UTC.**
+The dashboard shows the 16 Week 17 matchups and is connected to private
+Supabase views for both models, Kalshi, and paper results. Verified the
+dedicated TLS reader and a rollback test for populated views. Before capture
+it displays the verified fixtures and awaits odds. The local login service
+serves it at [localhost](http://127.0.0.1:8501). See the
+[dashboard guide](dashboard/README.md).
+
 **Phase 7 workstream · Hosted market schema verified, 2026-12-24 UTC.**
 Migration `20261224052952` is deployed to the existing NFL Supabase project.
 Verified the private schema, seven append-only tables, three read views and

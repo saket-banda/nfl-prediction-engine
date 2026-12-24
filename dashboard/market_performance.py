@@ -6,8 +6,9 @@ ARM_LABELS = {"independent": "Independent model", "kalshi": "Kalshi", "combined"
 METRIC_LABELS = {"log_loss": "Log loss", "brier": "Brier score", "winner_accuracy": "Accuracy"}
 
 
-def render_market_performance(st, go, evaluation, paper=None):
+def render_market_performance(st, go, evaluation, paper=None, *, labels=None):
     """Render one selected historical or prospective cohort from the read views."""
+    labels = ARM_LABELS | (labels or {})
     st.header("Market performance")
     matched = evaluation["matched_decided_games"]
     candidates = evaluation["candidate_games"]
@@ -19,7 +20,7 @@ def render_market_performance(st, go, evaluation, paper=None):
         st.dataframe(
             [
                 {
-                    "Forecast": ARM_LABELS[arm],
+                    "Forecast": labels[arm],
                     "Log loss": scores["log_loss"],
                     "Brier score": scores["brier"],
                     "Accuracy": scores["winner_accuracy"],
@@ -48,7 +49,7 @@ def render_market_performance(st, go, evaluation, paper=None):
                 x=[f"{row['season']} W{row['week']:02}" for row in weekly],
                 y=[row[metric] for row in weekly],
                 mode="lines+markers",
-                name=ARM_LABELS[arm],
+                name=labels[arm],
             )
             bins = [band for band in scores["calibration"] if band["count"]]
             calibration.add_scatter(
@@ -56,7 +57,7 @@ def render_market_performance(st, go, evaluation, paper=None):
                 y=[band["observed_rate"] for band in bins],
                 text=[f"{band['count']} games" for band in bins],
                 mode="lines+markers",
-                name=ARM_LABELS[arm],
+                name=labels[arm],
             )
         performance.update_layout(xaxis_title="NFL week", yaxis_title=METRIC_LABELS[metric])
         calibration.update_layout(
@@ -68,7 +69,7 @@ def render_market_performance(st, go, evaluation, paper=None):
         st.dataframe(
             [
                 {
-                    "Comparison": contrast.replace("_", " "),
+                    "Comparison": " − ".join(labels[arm] for arm in contrast.split("_minus_")),
                     "Metric": METRIC_LABELS[metric_key],
                     "Mean difference": result["mean_difference"],
                     "95% interval": result["interval_95"],
