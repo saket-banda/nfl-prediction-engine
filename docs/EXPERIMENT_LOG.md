@@ -889,4 +889,22 @@ coverage limits, contract matching and fee requirements. Verified local
 PostgreSQL storage and synthetic paired scoring support model and market
 probabilities, an optional combined arm and hypothetical paper decisions.
 No matched NFL performance, returns or advantage can be established
-from the endpoint probe. Hosted deployment and the live feed are pending.
+from the endpoint probe.
+
+## Phase 7 workstream · Hosted market schema verification
+
+On 2026-12-24 UTC, applied the checked-in market migration from `e9863bf`
+to the existing NFL Supabase project. Supabase recorded it as
+`20261224052952_market_benchmark`. The checked-in migration version now
+matches the hosted migration history. PostgreSQL 17.12 reported seven
+market tables, three read views and seven enabled append-only triggers.
+The writer had insert and view-read privileges and lacked forecast update
+privileges. Both client roles lacked schema access. Supabase security
+advisors reported no findings.
+
+The hosted smoke test checked forecast and quote pairing, appended outcome
+revisions, fee-adjusted paper settlement, and rejection of late forecasts
+and early decisions. The test transaction rolled back. Hosted forecasts,
+snapshots, paired games and paper results were empty after verification.
+The next checkpoint is a prospective slate with verified inputs and
+timely market quotes. No reserved-season data was accessed.

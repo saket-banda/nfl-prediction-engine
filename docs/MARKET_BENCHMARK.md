@@ -67,7 +67,7 @@ P&L and return on total entry cost for settled selections. This is a
 top-of-book hypothetical; it does not establish fillability or market edge.
 The API client only issues public data GET requests.
 
-The [Supabase migration](../supabase/README.md) and synthetic tests establish
-the storage and calculation contract. The first usable comparison requires
+The [hosted Supabase migration](../supabase/README.md) and synthetic tests
+verify the storage and calculation contract. The first usable comparison requires
 a verified schedule-to-contract mapping, immutable matched forecasts and
 book receipts, and enough settled games. Start with a prospective cohort.

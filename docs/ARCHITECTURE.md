@@ -8,7 +8,7 @@ reads Git trees without retrieving raw game files. The [Phase 2C pilot](SOURCE_V
 separately verified six public pushes and examined three raw games.
 Neither check establishes complete season coverage. GitHub Actions runs
 offline checks using synthetic fixtures. Raw data stays in the ignored local
-cache. No Databricks or Supabase resources have been provisioned by this work.
+cache. The existing Supabase project hosts the private market schema.
 The [local SQLite pipeline](PIPELINE.md) stores the revised development
 snapshot in an input file and a separate result file. Both share the same
 snapshot ID. Forecast validation has a separate storage boundary.
@@ -281,4 +281,5 @@ identity, with minute bars for historical analysis and order books for
 prospective use. Supabase stores immutable forecasts, game and contract
 keys, snapshots, paper decisions and revisioned settlements in the
 private `nfl_market` schema. The paired and paper-result views supply
-the dashboard's future read path. See the [market protocol](MARKET_BENCHMARK.md).
+the dashboard's future read path. The schema is deployed and verified, and
+prospective capture is pending. See the [market protocol](MARKET_BENCHMARK.md).

@@ -17,7 +17,8 @@ also passed the lag sensitivity screen. The 2022–2023 subset favored B
 on log loss. Model B remains the current engine and the challenger moves
 to prospective shadow comparison. Both reserved seasons are sealed.
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
-reader, a locally tested Supabase migration and matched evaluation.
+reader, a verified hosted Supabase schema and matched evaluation code.
+Prospective matched evidence collection is pending.
 
 Before renewed optimization, the owner selected Model B and deferred
 starting-QB coverage and XGBoost. The [B-only final evaluation protocol](docs/P01_FINAL_EVALUATION.md)

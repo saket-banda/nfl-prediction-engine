@@ -17,11 +17,13 @@ A06 tuning around this result. Both reserved seasons remain sealed and the
 earlier B-only reserved intake is paused. See the
 [run and decision record](docs/EXPERIMENT_LOG.md#phase-4--dynamic-scoring-screen).
 
-**Phase 7 workstream · Market benchmark foundation.** The Kalshi archive
-probe verified minute quote availability for one 2026 event. The local
-Supabase migration and matched evaluation code are ready for a verified
-prospective fixture and a connected hosted database. Paper results are
-hypothetical. See the [market protocol](docs/MARKET_BENCHMARK.md).
+**Phase 7 workstream · Hosted market schema verified, 2026-12-24 UTC.**
+Migration `20261224052952` is deployed to the existing NFL Supabase project.
+Verified the private schema, seven append-only tables, three read views and
+hosted synthetic pairing and fee-adjusted settlement checks in a rolled-back
+transaction. The next Phase 7 checkpoint requires a verified prospective
+slate and cutoff-eligible engine inputs and market captures. See the
+[market protocol](docs/MARKET_BENCHMARK.md).
 
 **Phase 6 · Pre-intake checkpoint verified, 2026-12-24 UTC.** The owner
 approved the final methodology, restricted pipeline and 2024–2025 access

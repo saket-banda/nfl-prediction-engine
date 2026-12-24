@@ -20,6 +20,9 @@ Keep historical and prospective cohorts separate. The SQL views expose
 matched rows and after-fee paper P&L with version and revision provenance.
 Give the eventual dashboard its own read-only view access.
 
-The migration and access checks were exercised on local PostgreSQL.
-A hosted Supabase project connection and production capture are pending.
-See the [market protocol and coverage probe](../docs/MARKET_BENCHMARK.md).
+[Migration `20261224052952`](migrations/20261224052952_market_benchmark.sql)
+is deployed to the existing `nfl-prediction-engine` Supabase project.
+Hosted synthetic pairing, timings and paper settlement tests passed in a
+rolled-back transaction. Production capture is pending a verified
+prospective slate. See the
+[market protocol and coverage probe](../docs/MARKET_BENCHMARK.md).
