@@ -51,6 +51,56 @@ def result_score(results: sqlite3.Connection, game_id: str) -> tuple[int, int]:
     return rows[0]
 
 
+def team_form(team, history, plays, score, weights=None):
+    """Aggregate the frozen eight-game play and score features."""
+    if len(history) != LOOKBACK or len({game for game, _, _ in history}) != LOOKBACK:
+        raise CoverageError(f"Require {LOOKBACK} distinct games for {team}.")
+    margin = 0
+    totals = defaultdict(float)
+    counts = Counter()
+    game_weights = (1,) * LOOKBACK if weights is None else weights
+    for (game, home, away), weight in zip(history, game_weights, strict=True):
+        home_score, away_score = score(game)
+        margin += weight * (
+            home_score - away_score if team == home else away_score - home_score
+        )
+        if game not in plays:
+            raise CoverageError(f"Missing eligible plays for {game}.")
+        for offense, defense, family, down, count, yards in plays[game]:
+            if {offense, defense} != {home, away} or yards is None or not isfinite(yards):
+                raise CoverageError(f"Invalid eligible play group for {game}.")
+            role = "offense" if team == offense else "defense"
+            key = (family, role, down)
+            counts[key] += weight * count
+            totals[key] += weight * yards
+
+    values = {"point_margin": margin / sum(game_weights)}
+    fallbacks = []
+    for family in FAMILIES:
+        for role in ROLES:
+            name = f"{family}_{role}"
+            by_down = [(counts[family, role, d], totals[family, role, d]) for d in range(1, 5)]
+            count = sum(n for n, _ in by_down)
+            if not count:
+                raise CoverageError(f"Zero qualifying {name} plays for {team}.")
+            parent = values[f"{name}_yp"] = sum(y for _, y in by_down) / count
+            if weights is not None:
+                continue
+            for subgroup, downs in (("early", by_down[:2]), ("first", by_down[:1])):
+                column = f"{name}_{subgroup}_delta"
+                count = sum(n for n, _ in downs)
+                if count < SUBGROUP_MIN:
+                    fallbacks.append(column)
+                    average = parent
+                else:
+                    average = sum(y for _, y in downs) / count
+                values[column] = average - parent
+                parent = average
+    if not all(isfinite(value) for value in values.values()):
+        raise CoverageError(f"Non-finite feature value for {team}.")
+    return values, tuple(fallbacks)
+
+
 class CandidateInputs:
     """Read eligible historical scores and pool eligible plays by game and role."""
 
@@ -95,54 +145,7 @@ class CandidateInputs:
     def _team_form(
         self, team: str, history: tuple, weights: tuple[float, ...] | None = None
     ) -> tuple[dict[str, float], tuple[str, ...]]:
-        if len(history) != LOOKBACK or len({game for game, _, _ in history}) != LOOKBACK:
-            raise CoverageError(f"Require {LOOKBACK} distinct games for {team}.")
-        margin = 0
-        totals = defaultdict(float)
-        counts = Counter()
-        game_weights = (1,) * LOOKBACK if weights is None else weights
-        for (game, home, away), weight in zip(history, game_weights, strict=True):
-            home_score, away_score = self.score(game)
-            margin += weight * (
-                home_score - away_score if team == home else away_score - home_score
-            )
-            if game not in self.plays:
-                raise CoverageError(f"Missing eligible plays for {game}.")
-            for offense, defense, family, down, count, yards in self.plays[game]:
-                if {offense, defense} != {home, away} or yards is None or not isfinite(yards):
-                    raise CoverageError(f"Invalid eligible play group for {game}.")
-                role = "offense" if team == offense else "defense"
-                key = (family, role, down)
-                counts[key] += weight * count
-                totals[key] += weight * yards
-
-        values = {"point_margin": margin / sum(game_weights)}
-        fallbacks = []
-        for family in FAMILIES:
-            for role in ROLES:
-                name = f"{family}_{role}"
-                by_down = [
-                    (counts[family, role, d], totals[family, role, d]) for d in range(1, 5)
-                ]
-                count = sum(n for n, _ in by_down)
-                if not count:
-                    raise CoverageError(f"Zero qualifying {name} plays for {team}.")
-                parent = values[f"{name}_yp"] = sum(y for _, y in by_down) / count
-                if weights is not None:
-                    continue
-                for subgroup, downs in (("early", by_down[:2]), ("first", by_down[:1])):
-                    column = f"{name}_{subgroup}_delta"
-                    count = sum(n for n, _ in downs)
-                    if count < SUBGROUP_MIN:
-                        fallbacks.append(column)
-                        average = parent
-                    else:
-                        average = sum(y for _, y in downs) / count
-                    values[column] = average - parent
-                    parent = average
-        if not all(isfinite(value) for value in values.values()):
-            raise CoverageError(f"Non-finite feature value for {team}.")
-        return values, tuple(fallbacks)
+        return team_form(team, history, self.plays, self.score, weights)
 
     def features(
         self,

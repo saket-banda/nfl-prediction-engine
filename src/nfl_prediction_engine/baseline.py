@@ -135,8 +135,8 @@ def _validate_model(model: dict) -> None:
         raise ValueError("Invalid baseline coefficients or scaling.")
 
 
-def _probability(model: dict, row) -> float:
-    inputs = transform(row, Groups(), model["scaling"])
+def _probability(model: dict, row, groups=None) -> float:
+    inputs = transform(row, groups if groups is not None else Groups(), model["scaling"])
     logit = model["intercept"] + sum(
         coefficient * value
         for coefficient, value in zip(model["coefficients"], inputs, strict=True)

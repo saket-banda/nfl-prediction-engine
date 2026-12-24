@@ -32,23 +32,34 @@ Exact receipts, checksums and mapping evidence stay in the ignored local
 `artifacts/prospective/week-17-preflight/` directory. The earlier 15-match
 attempt and subsequent Jacksonville resolution are preserved there.
 
-## Decision and run gate
+## Approved Week 17 run
 
-The registered dynamic predictor estimates ratings from the entire eligible
-league score history and chooses settings from prior development seasons.
-Using the 2024–2025 games would break the holdout seal. A separate
-2026-initialized shadow variant could keep the holdout sealed and use
-fixed settings based on the approved A06 training data, after the owner
-decides whether to change the live rating history. Record its distinct
-identity and scope if selected. Model B's eight-game feature history can
-be supplied by 2026 only at this point in the season, subject to complete
-verified game, play and score receipts. Its sealed A06 fit is already
-available locally.
+The owner approved a separately versioned, same-season challenger while
+leaving 2024–2025 sealed. The A06 Model B artifact supplies fixed
+coefficients. For the challenger, fit the original broad inputs plus two
+opponent-adjusted expected scores on A06 games from 2011–2023 after Week 1.
+Construct each rating from eligible games in its own season only. Fix the
+120-day half-life and logistic `C = 0.01` based on the most frequently
+selected primary A06 settings. Scope the live rating history to 2026.
+Neither model updates its logistic coefficients from 2026 outcomes.
 
-To qualify, freeze the complete eligible source batch and score both
-versions on the official 16 targets by the one cutoff. Recheck kickoff
-milestones and capture the 16 contemporaneous books in the final minute.
-Only a fully verified run may publish its paired predictions, quote
-evidence and paper decisions. Corrected results or payout revisions append
-under their own publication times. This preflight produced no forecasts,
-cutoff quotes, paper selections, or settlements.
+Use season- and week-scoped ESPN scoreboard receipts for independent
+schedule, home/away, neutral-site and final-score evidence. Match each prior
+game to the 2026-only nflverse file. Require one non-deleted terminal
+`END GAME` record at the last play and the same score. The actual local
+receipts must precede the cutoff. The freezer retains evidence by content
+digest and preserves the frozen development parser and source locks.
+
+For the cutoff job, score both frozen models on the same verified history,
+recheck all 16 game-start milestones and winner rules, and sample the
+Kalshi books in the last minute. Publish the sealed batch to Supabase in
+one idempotent transaction. Both model IDs are independent of Kalshi.
+The paper-only strategy applies the verified taker rate with conservative
+cent rounding, then uses the recorded exchange payout. Only a fully
+settled Week 17 slate publishes the settlement batch. Local credentials
+are excluded from Git and the publisher role expires on January 11 UTC.
+
+The Mac runs the verification, capture and settlement jobs through launchd.
+The cutoff will be missed if the Mac is offline or asleep through the
+capture window. A retried publication may upload an already sealed batch.
+Do not backdate a new batch when evidence arrives after the cutoff.
