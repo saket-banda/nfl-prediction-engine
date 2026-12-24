@@ -95,3 +95,18 @@ under ignored `artifacts/prospective/week-17/launchd-*.log`.
 Week 16 showed 16 scheduled games and zero finals on December 24.
 No real Week 16 validation, Week 17 probabilities, cutoff quotes or paper
 results existed when this setup was verified.
+
+## Monitoring · 2026-12-24 UTC
+
+The device-local **Week 17 run watch** is active in the project chat.
+It checks the local job logs and read-only dashboard after verification,
+capture and settlement. It reports once when the dashboard has both
+forecast versions and a matched Kalshi quote for each of the 16 games.
+It flags new failures and can retry publication of an already sealed,
+timely batch. The first post-cutoff check is December 30 at 8:30 p.m. ET.
+
+After all exchange payouts are available, it reports each model's
+selection count, recorded fees, net paper P&L and return on cost. The
+watch stops after the settlement recap or reports any unresolved status
+after the final scheduled check. The dashboard was healthy at setup and
+had no published Week 17 odds or paper rows.

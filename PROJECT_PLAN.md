@@ -24,8 +24,10 @@ reconciled 224 games from 2026 Weeks 1–15 and scored 16 Week 17 targets
 with sealed Model B and the separately versioned same-season challenger.
 Supabase passed an insert, retry and fee-adjusted settlement test in a
 rolled-back transaction. Week 16 verification follows its actual final
-games. The host needs to be awake and online at capture. Both reserved
-seasons remain sealed. See the [run record](docs/PROSPECTIVE_SLATE.md).
+games. The host needs to be awake and online at capture. The device-local
+Week 17 run watch reports verification or capture failures, dashboard
+publication and settlement in the project chat. Both reserved seasons
+remain sealed. See the [run record](docs/PROSPECTIVE_SLATE.md).
 
 **Phase 8 workstream · Local read-only dashboard running, 2026-12-24 UTC.**
 The dashboard shows the 16 Week 17 matchups and is connected to private
