@@ -25,6 +25,7 @@ class ContractMatch:
     home_label: str
     rules_primary: str
     rules_secondary: str
+    week: int | None = None
 
 
 def _get(path, **query):
@@ -63,7 +64,7 @@ def _validate_match(match):
         )
 
 
-def _verify_contract(market, match):
+def _verify_contract(market, match, kickoff):
     if (
         market["ticker"] != match.market_ticker
         or market["event_ticker"] != match.event_ticker
@@ -72,12 +73,53 @@ def _verify_contract(market, match):
         or market["rules_primary"] != match.rules_primary
         or market["rules_secondary"] != match.rules_secondary
         or _utc_stamp(market["open_time"]) > match.cutoff_at
-        or _utc_stamp(market["occurrence_datetime"]) != match.kickoff_at
+        or kickoff != match.kickoff_at
     ):
         raise ValueError("Kalshi metadata disagrees with the reviewed fixture or rule text.")
 
 
-def _snapshot(match, market, *, study, observed, retrieved, bid, ask, raw, sizes=(None, None)):
+def verify_prospective_match(match: ContractMatch) -> dict:
+    """Use the football milestone for kickoff and the reviewed strike for settlement."""
+    _validate_match(match)
+    if match.week not in range(1, 19):
+        raise ValueError("Require the official regular-season week for a live contract.")
+    response = _get(
+        "/milestones", related_event_ticker=match.event_ticker, type="football_game", limit=5
+    )
+    stamps = [
+        row
+        for row in response["milestones"]
+        if row["type"] == "football_game"
+        and row.get("details", {}).get("main_game_event_ticker") == match.event_ticker
+        and match.event_ticker in row.get("primary_event_tickers", ())
+    ]
+    if response.get("cursor") or len(stamps) != 1:
+        raise ValueError("Require a unique primary football game milestone.")
+    milestone = stamps[0]
+    details = milestone["details"]
+    if details.get("league") != "NFL" or details.get("season") != {
+        "type": "REG",
+        "year": match.season,
+        "week": match.week,
+    }:
+        raise ValueError("Kalshi milestone disagrees with the reviewed NFL season or week.")
+    market = _get(f"/markets/{match.market_ticker}")["market"]
+    _verify_contract(market, match, _utc_stamp(milestone["start_date"]))
+    return {
+        "market": market,
+        "milestone": {
+            "id": milestone["id"],
+            "title": milestone["title"],
+            "start_date": milestone["start_date"],
+            "last_updated_ts": milestone.get("last_updated_ts"),
+            "event_ticker": match.event_ticker,
+            "season": details["season"],
+        },
+        "verified_at": datetime.now(UTC).isoformat(),
+    }
+
+
+def _snapshot(match, evidence, *, study, observed, retrieved, bid, ask, sizes=(None, None)):
     if not (0 < bid <= ask < 1 and timedelta(0) <= match.cutoff_at - observed <= MAX_QUOTE_AGE):
         raise ValueError("Require a fresh two-sided market quote at the forecast cutoff.")
     return {
@@ -90,7 +132,7 @@ def _snapshot(match, market, *, study, observed, retrieved, bid, ask, raw, sizes
         "yes_ask": str(ask),
         "yes_bid_size": str(sizes[0]) if sizes[0] is not None else None,
         "yes_ask_size": str(sizes[1]) if sizes[1] is not None else None,
-        "evidence_sha256": _digest({"market": market, "quote": raw}),
+        "evidence_sha256": _digest(evidence),
     }
 
 
@@ -101,7 +143,7 @@ def historical_snapshot(match: ContractMatch) -> tuple[dict, dict]:
     archive = match.kickoff_at < split
     prefix = "/historical" if archive else ""
     market = _get(f"{prefix}/markets/{match.market_ticker}")["market"]
-    _verify_contract(market, match)
+    _verify_contract(market, match, _utc_stamp(market["occurrence_datetime"]))
     if archive and _utc_stamp(market["settlement_ts"]) >= split:
         raise ValueError("Settlement and archive partition disagree.")
     path = (
@@ -125,26 +167,28 @@ def historical_snapshot(match: ContractMatch) -> tuple[dict, dict]:
     )
     if bid is None or ask is None:
         raise ValueError("Pre-cutoff candle has incomplete quotes.")
+    evidence = {"market": market, "quote": bar}
     return _snapshot(
         match,
-        market,
+        evidence,
         study="historical",
         observed=datetime.fromtimestamp(bar["end_period_ts"], UTC),
         retrieved=retrieved,
         bid=Decimal(bid),
         ask=Decimal(ask),
-        raw=bar,
-    ), {"market": market, "quote": bar}
+    ), evidence
 
 
 def prospective_snapshot(match: ContractMatch) -> tuple[dict, dict]:
     """Capture the contemporaneous book. This client has no order endpoints."""
-    _validate_match(match)
-    market = _get(f"/markets/{match.market_ticker}")["market"]
-    _verify_contract(market, match)
-    if market["status"] not in ("active", "open"):
+    evidence = verify_prospective_match(match)
+    if evidence["market"]["status"] not in ("active", "open"):
         raise ValueError("Market must be open for a prospective snapshot.")
     observed = datetime.now(UTC)
+    if not timedelta(0) <= match.cutoff_at - observed <= MAX_QUOTE_AGE:
+        raise ValueError(
+            "Book requests must start during the minute before the forecast cutoff."
+        )
     payload = _get(f"/markets/{match.market_ticker}/orderbook", depth=1)
     retrieved = datetime.now(UTC)
     if retrieved > match.cutoff_at:
@@ -157,14 +201,14 @@ def prospective_snapshot(match: ContractMatch) -> tuple[dict, dict]:
     )
     if not (bid_size.is_finite() and ask_size.is_finite() and min(bid_size, ask_size) > 0):
         raise ValueError("Invalid best-quote book depth.")
+    evidence["quote"] = book
     return _snapshot(
         match,
-        market,
+        evidence,
         study="prospective",
         observed=observed,
         retrieved=retrieved,
         bid=bid,
         ask=1 - no_bid,
-        raw=book,
         sizes=(bid_size, ask_size),
-    ), {"market": market, "quote": book}
+    ), evidence

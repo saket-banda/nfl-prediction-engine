@@ -908,3 +908,14 @@ and early decisions. The test transaction rolled back. Hosted forecasts,
 snapshots, paired games and paper results were empty after verification.
 The next checkpoint is a prospective slate with verified inputs and
 timely market quotes. No reserved-season data was accessed.
+
+## Phase 7 workstream · First prospective preflight
+
+The [readiness record](PROSPECTIVE_SLATE.md) documents the missed Week 16
+deadline, the Week 17 deadline and the positive match of 16 prospective
+fixture identities to 16 Kalshi kickoff milestones and winner strikes.
+An initial pass had one ticker mismatch. The exchange's Jacksonville
+alias resolved it. The 2026-only play feed receipt covered Weeks 1–15 by
+game key. No complete live history was certified. The reserved seasons
+remain sealed and Supabase had zero slate or paper records. An owner
+decision on the registered dynamic predictor's history scope is pending.

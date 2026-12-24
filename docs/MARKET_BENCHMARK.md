@@ -34,6 +34,14 @@ include overtime and may pay both sides $0.50 on a tie with no tie strike.
 Postponements or suspensions can also use a special exchange settlement.
 Track football scores and actual exchange payout separately.
 
+For prospective matches use the exchange's
+[football-game milestone](https://docs.kalshi.com/api-reference/milestone/get-milestones)
+as the kickoff cross-check. The live adapter requires one primary event
+milestone with the official kickoff, NFL regular-season year and week and
+the reviewed winner strike. The strike occurrence timestamp can describe
+the expected end of the game. See the
+[Week 17 preflight](PROSPECTIVE_SLATE.md).
+
 The comparison timestamp is the weekly UTC cutoff. A prospective quote must
 arrive by that time. Capture within the prior minute and preserve the
 request and receipt times. Historical bars must end strictly before the

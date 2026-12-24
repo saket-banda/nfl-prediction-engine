@@ -123,3 +123,66 @@ def test_paper_strategy_freezes_a_decision_only_with_timely_quote_size_and_fee()
         "fee": "0.02",
     }
     assert float(summarize_paper([settled])["return_on_cost"]) == 0.5625
+
+
+def test_live_kickoff_uses_the_nfl_milestone_not_the_strike_occurrence(monkeypatch):
+    cutoff = datetime(2026, 12, 31, 1, 15, tzinfo=UTC)
+    kickoff = cutoff + timedelta(hours=24)
+    event = "KXNFLGAME-26DEC31BALCIN"
+    contract = kalshi.ContractMatch(
+        "2026_17_BAL_CIN",
+        2026,
+        cutoff,
+        kickoff,
+        event,
+        f"{event}-CIN",
+        "Cincinnati",
+        "If Cincinnati wins",
+        "Overtime included",
+        17,
+    )
+    market = {
+        "ticker": contract.market_ticker,
+        "event_ticker": event,
+        "market_type": "binary",
+        "yes_sub_title": contract.home_label,
+        "rules_primary": contract.rules_primary,
+        "rules_secondary": contract.rules_secondary,
+        "open_time": "2026-12-22T05:05:00Z",
+        "occurrence_datetime": "2027-01-01T04:15:00Z",
+        "status": "active",
+    }
+    milestone = {
+        "id": "game",
+        "type": "football_game",
+        "title": "Ravens at Bengals",
+        "start_date": "2027-01-01T01:15:00Z",
+        "primary_event_tickers": [event],
+        "details": {
+            "main_game_event_ticker": event,
+            "league": "NFL",
+            "season": {"type": "REG", "year": 2026, "week": 17},
+        },
+    }
+    responses = {
+        "/milestones": {"milestones": [milestone]},
+        f"/markets/{contract.market_ticker}": {"market": market},
+        f"/markets/{contract.market_ticker}/orderbook": {
+            "orderbook_fp": {"yes_dollars": [["0.56", "2"]], "no_dollars": [["0.40", "3"]]},
+        },
+    }
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz):
+            return cutoff - timedelta(seconds=20)
+
+    monkeypatch.setattr(kalshi, "datetime", Clock)
+    monkeypatch.setattr(kalshi, "_get", lambda path, **kwargs: responses[path])
+    row, evidence = kalshi.prospective_snapshot(contract)
+    assert row["yes_ask"] == "0.60"
+    assert row["evidence_sha256"] == kalshi._digest(evidence)
+    assert evidence["milestone"]["start_date"] == "2027-01-01T01:15:00Z"
+    milestone["start_date"] = "2027-01-01T01:20:00Z"
+    with pytest.raises(ValueError, match="disagrees"):
+        kalshi.prospective_snapshot(contract)
