@@ -261,7 +261,9 @@ records, and optional MLflow, run the registered comparison.
 The [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) allows one complete outer
 run. The local run folder under `artifacts/opponent_adjusted/` records
 the source cutoffs and ordered opponent histories alongside the fitting
-keys, annual selections and paired results.
+keys, annual selections and paired results. The completed
+`opponent-a06-01` comparison missed both advancement criteria.
+[Benchmark results](docs/EXPERIMENT_LOG.md#opponent-adjusted-team-strength--verified-a06-result)
 
 ## Reproduce the expanded coverage check
 

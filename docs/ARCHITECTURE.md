@@ -243,3 +243,12 @@ matches each fitting fold to the frozen B keys and own-week cutoffs.
 Inner predictions, annual selections and paired outer forecasts are
 separate local records. Elo and recency use the same frozen comparator
 verification and paired score calculation.
+
+### Opponent-adjusted team form records
+
+The opponent-adjustment runner reuses B's focal histories and verifies
+each secondary history at the prior matchup's own weekly cutoff.
+Source game IDs, opponent franchise IDs, ordered history keys and
+shrunken strengths are saved separately from the outer predictions.
+The recency and opponent-adjustment runners share the chronological L2
+fold verification, annual selection and paired scoring workflow.

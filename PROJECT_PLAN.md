@@ -7,6 +7,13 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Opponent-adjusted comparison complete.** On 122 matched A06 development
+slates, opponent-adjusted B minus frozen B was +0.000393 log-loss units
+per game, with a 95% paired interval of [−0.000712, +0.001465]. Both
+advancement criteria were missed. Keep B as the engine candidate and
+close the registered comparison. Both reserved seasons remain sealed.
+See the [experiment log](docs/EXPERIMENT_LOG.md#opponent-adjusted-team-strength--verified-a06-result).
+
 **Recency-weighted comparison complete.** On the same 122 A06 development
 slates, recency minus B was +0.000728 log-loss units per game with paired
 95% interval [−0.002567, +0.004013]. The challenger missed both advancement
@@ -16,12 +23,12 @@ was approved at `9c24b18` for one A06 development comparison. The
 2024–2025 holdout remains sealed.
 See the [experiment log](docs/EXPERIMENT_LOG.md#recency-weighted-team-form--verified-a06-result).
 
-**Phase 4 handoff.** P01, Elo and recency-weighted team form are complete
-checkpoints. Opponent adjustment is the next proposed experiment.
+**Phase 4 handoff.** P01, Elo, recency-weighted team form and opponent
+adjustment are complete checkpoints.
 The local Phase 5 Model B workflow and Phase 6 development rehearsal
-are already verified. After the opponent-adjustment decision, explicitly
-review whether QB coverage, the bounded XGBoost comparison or any other
-remaining Phase 4 item should run or be deferred. Close Phase 4 after
+are already verified. Next, review whether QB coverage, the bounded
+XGBoost comparison or any other remaining Phase 4 item should run or
+be deferred. Close Phase 4 after
 recording those decisions and verifying its checks, notes and GitHub
 revision. Start a new chat for the next major phase after that handoff.
 If the next step is final evaluation preparation, use the verified

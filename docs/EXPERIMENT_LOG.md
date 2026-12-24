@@ -712,3 +712,48 @@ On 2026-12-23 UTC, the owner explicitly approved the opponent-adjustment
 methodology and reuse of the A06 pipeline at `9c24b18`. The approval
 covers the six settings, chronological comparison and advancement rule.
 The 2024–2025 holdout remains sealed.
+
+## Opponent-adjusted team strength · Verified A06 result
+
+Completed `opponent-a06-01` at
+`35cac59589c7b0e7155a3217c38593cd92526742` on 2026-12-23 UTC against
+A06 snapshot `a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Local MLflow run `82db8edb81b045acabb215c5f61fb3a5` finished. The
+deterministic L2 fits used scikit-learn 1.8.0 and one BLAS thread.
+The provenance records the code and source revisions, comparator
+fingerprints and approved settings. No execution retry was needed.
+
+| Arm, 2017–2023 | Games | Winner accuracy | Log loss | Brier |
+| --- | ---: | ---: | ---: | ---: |
+| Opponent-adjusted B | 1,839 | 62.83% (1,151 / 1,832) | 0.646957 | 0.227462 |
+| Frozen Model B | 1,839 | 62.34% (1,142 / 1,832) | 0.646564 | 0.227360 |
+
+The probability scores include seven ties. Opponent-adjusted B minus B
+was **+0.000393** log-loss units per game with a paired three-week-block
+95% interval of **[−0.000712, +0.001465]**. In the 543-game recent
+subset, the difference was +0.000168 and the adjusted model picked nine
+more winners. Season-level log-loss differences favored the adjustment
+in 2017, 2019 and 2022. Inner selection picked a correction of 1.0 in
+2018 and 2022 and 0.5 in the other five outer seasons. The settings file
+records every tested pair and chosen L2 strength.
+
+The adjusted model's five development calibration bands had mean
+probabilities of 16.33%, 32.95%, 50.85%, 68.70% and 84.86%, versus
+observed home-win rates of 26.32%, 33.89%, 48.64%, 67.05% and 76.14%.
+Counts were 19, 298, 736, 698 and 88. The local results include the same
+breakdowns for B and for each period.
+
+Independent verification reconstructed the focal histories for 224
+slates and checked 6,974 opponent histories across 3,489 source games.
+It rebuilt the shrinkage calculation, matched 173 fitting-fold hashes,
+verified all six inner settings and seven annual selections, and
+recomputed the metrics and paired interval from the 122 stored slates.
+The ignored `artifacts/opponent_adjusted/opponent-a06-01/` folder holds
+this evidence and the tracking database. `make check` passed 255 tests
+and 15 subtests. The P01 coverage, fold, timing and privacy checks passed.
+
+**Decision under the approved rule.** Opponent-adjusted B did not
+advance. Log loss increased and the paired interval crossed zero.
+Keep B as the engine candidate and close the registered comparison.
+Both reserved seasons remain sealed. These are revised retrospective
+results.
