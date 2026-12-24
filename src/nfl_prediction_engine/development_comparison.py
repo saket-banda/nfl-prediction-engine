@@ -39,9 +39,14 @@ def check_probabilities(rows: dict[str, float], targets: dict[str, str]) -> None
         )
 
 
-def frozen_controls(calendar: Calendar, *, include_reference: bool = True) -> tuple[dict, dict]:
+def frozen_controls(
+    calendar: Calendar, *, include_reference: bool = True, policy: str = POLICY
+) -> tuple[dict, dict]:
     """Use the named completed runs and verify their matched revised A06 forecasts."""
-    for folder, provenance in ((BASELINE, "results.json"), (P01, "provenance.json")):
+    sources = [(P01, "provenance.json")]
+    if policy == POLICY:
+        sources.append((BASELINE, "results.json"))
+    for folder, provenance in sources:
         if (
             _read(folder / "status.json")["status"] != "finished"
             or _read(folder / provenance)["snapshot"] != A06
@@ -49,10 +54,16 @@ def frozen_controls(calendar: Calendar, *, include_reference: bool = True) -> tu
             raise CoverageError(f"Expected a finished A06 comparator at {folder}.")
     ledger = P01 / "predictions.sqlite3"
     with closing(readonly(ledger)) as db:
-        prior = verified_predictions(db, P01_RUN, calendar)[POLICY]
+        prior = verified_predictions(db, P01_RUN, calendar)[policy]
     controls = {}
     fingerprints = {"P01_ledger": fingerprint(ledger), "B_forecasts": {}}
     for (year, week), targets in calendar.items():
+        if policy != POLICY:
+            controls[year, week] = {
+                arm: prior[year, week][arm]
+                for arm in (("B", "reference") if include_reference else ("B",))
+            }
+            continue
         name = f"{year}-W{week:02}"
         path = BASELINE / name / "predictions.json"
         forecast = _read(path)
@@ -103,6 +114,7 @@ def evaluate_comparison(
     *,
     challenger: str,
     include_reference: bool = False,
+    policy: str = POLICY,
 ) -> dict:
     """Check persisted complete forecasts before any evaluation-result lookup."""
     arms = (challenger, "B", "reference") if include_reference else (challenger, "B")
@@ -126,7 +138,7 @@ def evaluate_comparison(
             "games": sum(map(len, calendar.values())),
             "arms": list(arms),
             "snapshot": A06,
-            "policy": POLICY,
+            "policy": policy,
         },
     )
     scores = {game: score(game) for targets in calendar.values() for game in targets}
@@ -175,7 +187,7 @@ def evaluate_comparison(
     return {
         "study": f"{challenger} retrospective",
         "snapshot": A06,
-        "policy": POLICY,
+        "policy": policy,
         "evidence": "revised_only",
         "bootstrap": {"seed": BOOTSTRAP_SEED, "draws": RESAMPLES, "block_weeks": BLOCK_WEEKS},
         "minimum_gain": MIN_GAIN,

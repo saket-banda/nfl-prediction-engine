@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -67,14 +68,14 @@ class RatingStudy(P01Study):
         return super().predict_fold(targets, training, labels, RatingGroups(), penalty)
 
 
-def prepare_studies(inputs, results, folder):
+def prepare_studies(inputs, results, folder, *, policy):
     timing = paired_report(inputs, results, A06)
     candidate = CandidateInputs(inputs, results, A06)
     features = {half_life: {} for half_life in HALF_LIVES}
     calendar = {}
     for slate in timing:
         season, week = slate["season"], slate["week"]
-        if slate["policy"] != POLICY or season <= 2010:
+        if slate["policy"] != policy or season <= 2010:
             continue
         rows, failures = checked_feature_week(candidate, slate)
         if failures:
@@ -84,7 +85,7 @@ def prepare_studies(inputs, results, folder):
                FROM timing_history h JOIN games g USING (game_id)
                WHERE h.policy=? AND h.forecast_season=? AND h.forecast_week=?
                ORDER BY g.game_id""",
-            (POLICY, season, week),
+            (policy, season, week),
         ).fetchall()
         history_keys = frozenset(game for game, *_ in prior)
         cutoff = datetime.fromisoformat(slate["cutoff_utc"])
@@ -106,7 +107,7 @@ def prepare_studies(inputs, results, folder):
             for game, home, away, location in inputs.execute(
                 """SELECT game_id, home_franchise, away_franchise, location
                    FROM timing_targets WHERE policy=? AND season=? AND week=?""",
-                (POLICY, season, week),
+                (policy, season, week),
             )
         }
         target_keys = {key.game_id: key.cutoff_utc for key in rows}
@@ -130,19 +131,20 @@ def prepare_studies(inputs, results, folder):
         if season >= OUTER_START - 3:
             calendar[season, week] = target_keys
     return {
-        half_life: RatingStudy(candidate, rows, POLICY, fit_logistic)
+        half_life: RatingStudy(candidate, rows, policy, fit_logistic)
         for half_life, rows in features.items()
     }, calendar
 
 
-def run_dynamic_scoring(run_id, revision, folder):
+def run_dynamic_scoring(run_id, revision, folder, *, policy=POLICY):
     run_team_form(
         run_id,
         revision,
         folder,
         arm=ARM,
         approval="Owner renewed model optimization on pinned A06 at bf49967",
-        prepare=prepare_studies,
+        prepare=partial(prepare_studies, policy=policy),
+        policy=policy,
         setting_name="half_life_days",
         setting_params={
             "half_lives_days": ",".join(map(str, HALF_LIVES)),
@@ -152,4 +154,4 @@ def run_dynamic_scoring(run_id, revision, folder):
 
 
 if __name__ == "__main__":
-    run_cli(run_dynamic_scoring, OUTPUT, __doc__)
+    run_cli(run_dynamic_scoring, OUTPUT, __doc__, allow_policy=True)

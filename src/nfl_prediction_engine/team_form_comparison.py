@@ -41,6 +41,7 @@ from .p01_logistic import SETTINGS
 from .p01_scoring import Calendar, Week
 from .p01_selection import PENALTIES, Groups, P01Study, _log_loss
 from .retrospective import fingerprint, readonly
+from .timing import POLICIES
 
 
 def history_digest(histories: dict) -> str:
@@ -49,14 +50,14 @@ def history_digest(histories: dict) -> str:
     ).hexdigest()
 
 
-def frozen_b_folds() -> dict:
+def frozen_b_folds(policy: str = POLICY) -> dict:
     with closing(readonly(P01 / "predictions.sqlite3")) as db:
         folds = {
             (season, week): json.loads(payload)
             for season, week, payload in db.execute(
                 """SELECT season,week,payload_json FROM p01_records
                    WHERE run_id=? AND policy=? AND kind='fold' ORDER BY season,week""",
-                (P01_RUN, POLICY),
+                (P01_RUN, policy),
             )
         }
     return folds
@@ -95,7 +96,7 @@ class TeamFormRun:
     ):
         if calendar.keys() != folds.keys():
             raise CoverageError(
-                "Inner and outer fold calendar differs from the frozen primary B ledger."
+                "Inner and outer fold calendar differs from the frozen B ledger."
             )
         self.studies = studies
         self.calendar = calendar
@@ -203,6 +204,7 @@ def run_team_form(
     setting_name: str,
     setting_params: dict,
     prefer_larger: bool = False,
+    policy: str = POLICY,
 ) -> None:
     folder.mkdir(parents=True, exist_ok=False)
     started = datetime.now(UTC).isoformat()
@@ -228,7 +230,7 @@ def run_team_form(
                 run_id,
                 dataset="A06",
                 arms=(arm,),
-                policies=(POLICY,),
+                policies=(policy,),
                 study=arm,
                 model_params=params,
             ) as (client, runs),
@@ -245,11 +247,13 @@ def run_team_form(
                 sum(len(keys) for (year, _), keys in calendar.items() if year >= RECENT_START),
             ) != (122, 1839, 543):
                 raise CoverageError("Unexpected A06 team form outer calendar.")
-            controls, fingerprints = frozen_controls(calendar, include_reference=False)
+            controls, fingerprints = frozen_controls(
+                calendar, include_reference=False, policy=policy
+            )
             run = TeamFormRun(
                 studies,
                 all_slates,
-                frozen_b_folds(),
+                frozen_b_folds(policy),
                 folder,
                 setting_name=setting_name,
                 prefer_larger=prefer_larger,
@@ -261,6 +265,7 @@ def run_team_form(
                     "started_at_utc": started,
                     "git_revision": revision,
                     "owner_approval": approval,
+                    "policy": policy,
                     "snapshot": A06,
                     "source_manifest": fingerprint(snapshot / "manifest.json"),
                     "comparator": {"B": BASELINE.name, "folds": P01_RUN, **fingerprints},
@@ -299,10 +304,10 @@ def run_team_form(
                         },
                     )
             report = evaluate_comparison(
-                folder, calendar, partial(result_score, results), challenger=arm
+                folder, calendar, partial(result_score, results), challenger=arm, policy=policy
             )
             write_record(folder / "results.json", report)
-            mlflow_id = runs[POLICY][arm]
+            mlflow_id = runs[policy][arm]
             development = report["periods"]["development"]
             for metric in ("winner_accuracy", "log_loss", "brier"):
                 client.log_metric(mlflow_id, metric, development["arms"][arm][metric])
@@ -326,9 +331,11 @@ def run_team_form(
     )
 
 
-def run_cli(run, output: Path, description: str) -> None:
+def run_cli(run, output: Path, description: str, *, allow_policy: bool = False) -> None:
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("run_id")
+    if allow_policy:
+        parser.add_argument("--policy", choices=POLICIES, default=POLICY)
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.run_id):
         parser.error("Use a run ID of up to 64 letters, digits, underscores or hyphens.")
@@ -336,5 +343,6 @@ def run_cli(run, output: Path, description: str) -> None:
         parser.error("Commit the approved workflow before opening A06 outcomes.")
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     folder = output / args.run_id
-    run(args.run_id, revision, folder)
+    options = {"policy": args.policy} if allow_policy else {}
+    run(args.run_id, revision, folder, **options)
     print(folder / "results.json")
