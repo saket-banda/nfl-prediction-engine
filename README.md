@@ -18,7 +18,9 @@ on log loss. Model B remains the current engine and the challenger moves
 to prospective shadow comparison. Both reserved seasons are sealed.
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.
-Prospective matched evidence collection is pending.
+The first prospective Week 17 run is armed for December 30 at 8:15 p.m.
+Eastern, subject to verified Week 16 history and a timely market capture.
+See the [prospective run record](docs/PROSPECTIVE_SLATE.md).
 
 Before renewed optimization, the owner selected Model B and deferred
 starting-QB coverage and XGBoost. The [B-only final evaluation protocol](docs/P01_FINAL_EVALUATION.md)

@@ -63,3 +63,35 @@ The Mac runs the verification, capture and settlement jobs through launchd.
 The cutoff will be missed if the Mac is offline or asleep through the
 capture window. A retried publication may upload an already sealed batch.
 Do not backdate a new batch when evidence arrives after the cutoff.
+
+## Armed and verified · 2026-12-24 UTC
+
+The committed workflow at `720d191` froze a challenger using 3,168
+eligible A06 examples and settings `C=0.01` and 120 days. Its model version
+is `dynamic-season-reset-833b995f5366c83afbac48d9ed9713510e3e78bec04f31b3053ed483e0a75cc0`.
+The rehearsal reconciled 224 finished prior games from Weeks 1–15 across
+the 2026-only play file and independently received scoreboards. It scored
+16 targets with each frozen model locally. Its receipt manifest contains
+17 sources. Those probabilities were discarded as rehearsal output.
+
+The hosted `nfl_week17_publisher` login used full TLS certificate and
+hostname verification. PostgreSQL accepted the full synthetic write and
+identical retry and reproduced the expected paper gain after fees.
+The test rolled back and retained zero test rows. The publisher's grants
+and expiration are in the repository migration. Credential material is
+local and outside Git.
+
+| Job | UTC schedule |
+| --- | --- |
+| Verify Week 16 finals and required inputs | Dec 30 at 18:00 and 23:20 |
+| Prepare the paired forecast and capture before 01:15 | Dec 31 at 01:06 and 01:11 |
+| Check results and paper settlements | Jan 5, 6, 7 and 9 at 14:00 |
+
+All three jobs were loaded into the Mac's login launchd domain. The
+capture worker takes the order books in the final minute before the cutoff
+and only publishes after the entire batch passes. The second start can
+retry an early failure or an already sealed publication. The jobs report
+under ignored `artifacts/prospective/week-17/launchd-*.log`.
+Week 16 showed 16 scheduled games and zero finals on December 24.
+No real Week 16 validation, Week 17 probabilities, cutoff quotes or paper
+results existed when this setup was verified.

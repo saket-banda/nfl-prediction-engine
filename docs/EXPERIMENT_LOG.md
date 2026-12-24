@@ -919,3 +919,22 @@ alias resolved it. The 2026-only play feed receipt covered Weeks 1–15 by
 game key. No complete live history was certified. The reserved seasons
 remain sealed and Supabase had zero slate or paper records. An owner
 decision on the registered dynamic predictor's history scope is pending.
+
+## Phase 7 workstream · Week 17 run armed
+
+At execution revision `720d191`, froze the separately versioned same-season
+challenger on 3,168 A06 games with a 120-day half-life and fixed
+`C=0.01`. The A06 contracts, replay cache and holdout stayed separate.
+An initial test found that the live adapter edit had touched the frozen
+play review file. Reverted that file byte-for-byte and reused its play
+expressions from the live adapter. The pinned A06 baseline and its saved
+fit seal passed the rehearsal checks.
+
+The local source rehearsal reconciled 224 completed 2026 games in Weeks
+1–15 and scored both models on all 16 Week 17 targets. An initial
+Rams-key conversion appended a literal dollar sign and was corrected
+before the verified run. The SQL publisher passed an insert, identical
+retry, paired score and paper P&L test using the scoped TLS login.
+The transaction rolled back. Approved launch agents were loaded for
+Dec 30 source verification, Dec 31 capture, and Jan 5–9 settlement
+checks. See the [run record](PROSPECTIVE_SLATE.md).

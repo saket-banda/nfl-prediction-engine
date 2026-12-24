@@ -17,15 +17,15 @@ A06 tuning around this result. Both reserved seasons remain sealed and the
 earlier B-only reserved intake is paused. See the
 [run and decision record](docs/EXPERIMENT_LOG.md#phase-4--dynamic-scoring-screen).
 
-**Phase 7 workstream · First prospective preflight, 2026-12-24 UTC.**
-Week 16's UTC deadline passed before the request. Week 17 opens
-2027-01-01 01:15 UTC, making its 24-hour cutoff 2026-12-31 01:15 UTC.
-Verified all 16 Week 17 winner-contract identities and kickoff milestones.
-A timestamped 2026-only nflverse receipt covers Weeks 1–15 by game key.
-The live ledger has no verified batch and the registered dynamic ratings
-need a decision on their history while 2024–2025 remains sealed.
-No quote, forecast or paper selection was published. See the
-[prospective preflight](docs/PROSPECTIVE_SLATE.md).
+**Phase 7 workstream · Week 17 armed, 2026-12-24 UTC.**
+The Mac's launch agents are loaded for verification, capture, and paper
+settlement. The shared cutoff is 2026-12-31 01:15 UTC. The local rehearsal
+reconciled 224 games from 2026 Weeks 1–15 and scored 16 Week 17 targets
+with sealed Model B and the separately versioned same-season challenger.
+Supabase passed an insert, retry and fee-adjusted settlement test in a
+rolled-back transaction. Week 16 verification follows its actual final
+games. The host needs to be awake and online at capture. Both reserved
+seasons remain sealed. See the [run record](docs/PROSPECTIVE_SLATE.md).
 
 **Phase 7 workstream · Hosted market schema verified, 2026-12-24 UTC.**
 Migration `20261224052952` is deployed to the existing NFL Supabase project.

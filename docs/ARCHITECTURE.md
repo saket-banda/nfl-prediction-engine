@@ -281,5 +281,7 @@ identity, with minute bars for historical analysis and order books for
 prospective use. Supabase stores immutable forecasts, game and contract
 keys, snapshots, paper decisions and revisioned settlements in the
 private `nfl_market` schema. The paired and paper-result views supply
-the dashboard's future read path. The schema is deployed and verified, and
-prospective capture is pending. See the [market protocol](MARKET_BENCHMARK.md).
+the dashboard's read path. A local Week 17 launch agent reconciles
+season-scoped score and play receipts, runs the two frozen models, captures
+books and uploads the complete paper batch with an expiring scoped role.
+See the [prospective run record](PROSPECTIVE_SLATE.md).
