@@ -998,3 +998,15 @@ capture and exchange settlement remain the Phase 7 exit gates.
 A separate synthetic SQL check passed a complete all-skip model and a
 complete selected-trade model, with the expected fees, payout and net
 P&L. The hosted check used read-only query fixtures and wrote no rows.
+
+### Phase 8 dashboard preparation · Cumulative performance trends
+
+Extended the existing market-performance chart with a cumulative view of
+log loss, Brier score and accuracy. Each game receives equal weight even
+when weeks have different matched game counts. The chart uses the existing
+prospective evaluator and the same model versions and decided games in
+each series. A synthetic unit test verified unequal week sizes and an
+unmatched game. A Streamlit app test switched to the cumulative view on two
+synthetic weeks and verified three traces and their game counts. No live
+results or reserved data were used. This dashboard checkpoint does not
+close Phase 7.

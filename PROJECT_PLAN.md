@@ -44,6 +44,9 @@ dedicated TLS reader and a rollback test for populated views. Before capture
 it displays the verified fixtures and awaits odds. The local login service
 serves it at [localhost](http://127.0.0.1:8501). See the
 [dashboard guide](dashboard/README.md).
+The Market performance tab also supports cumulative log loss, Brier score
+and accuracy on the common decided-game cohort. Synthetic multiweek tests
+passed while the dashboard awaits settled games.
 
 **Phase 7 workstream · Hosted market schema verified, 2026-12-24 UTC.**
 Migration `20261224052952` is deployed to the existing NFL Supabase project.

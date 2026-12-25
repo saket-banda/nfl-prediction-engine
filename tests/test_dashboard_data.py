@@ -1,5 +1,6 @@
 import pytest
 from dashboard.data import CUTOFF, slate_games
+from dashboard.market_performance import performance_points
 
 from nfl_prediction_engine.market_evaluation import evaluate_market
 
@@ -47,3 +48,31 @@ def test_separately_versioned_shadow_uses_same_cutoff_and_quote():
     assert report["matched_decided_games"] == 1
     assert set(report["metrics"]) == {"independent", "shadow", "kalshi"}
     assert report["paired"]["shadow_minus_independent"]["log_loss"]["mean_difference"] < 0
+
+
+def test_performance_trend_weights_games_and_excludes_unmatched_games():
+    first = live_quote()
+    second = first | {"game_id": "2026_18_A_B", "week": 18, "home_score": 0}
+    third = second | {"game_id": "2026_18_C_D"}
+    unmatched = third | {"game_id": "2026_18_E_F", "model_probability": 0}
+    shadow_version = "dynamic-season-reset-test"
+    rows = [first, second, third, unmatched] + [
+        game | {"model_version": shadow_version, "model_probability": 0.65}
+        for game in (first, second, third)
+    ]
+    report = evaluate_market(
+        rows,
+        study="prospective",
+        versions={"independent": first["model_version"], "shadow": shadow_version},
+    )
+    for arm, metrics in report["metrics"].items():
+        weekly = [row for row in report["history"] if row["arm"] == arm]
+        for metric in ("log_loss", "brier", "winner_accuracy"):
+            points = list(performance_points(weekly, metric, cumulative=False))
+            assert points == [
+                ("2026 W17", weekly[0][metric], 1),
+                ("2026 W18", weekly[1][metric], 2),
+            ]
+            points = list(performance_points(weekly, metric, cumulative=True))
+            assert points[0] == ("2026 W17", weekly[0][metric], 1)
+            assert points[1] == ("2026 W18", pytest.approx(metrics[metric]), 3)

@@ -6,6 +6,22 @@ ARM_LABELS = {"independent": "Independent model", "kalshi": "Kalshi", "combined"
 METRIC_LABELS = {"log_loss": "Log loss", "brier": "Brier score", "winner_accuracy": "Accuracy"}
 
 
+def performance_points(weekly, metric, *, cumulative):
+    """Build chart points from weekly scores on the common decided cohort."""
+    total_games = 0
+    total_score = 0.0
+    for row in weekly:
+        games = row["games"]
+        score = row[metric]
+        total_games += games
+        total_score += games * score
+        yield (
+            f"{row['season']} W{row['week']:02}",
+            total_score / total_games if cumulative else score,
+            total_games if cumulative else games,
+        )
+
+
 def render_market_performance(st, go, evaluation, paper=None, *, labels=None):
     """Render one selected historical or prospective cohort from the read views."""
     labels = ARM_LABELS | (labels or {})
@@ -30,10 +46,12 @@ def render_market_performance(st, go, evaluation, paper=None, *, labels=None):
             hide_index=True,
         )
         metric = st.selectbox(
-            "Weekly performance metric",
+            "Performance metric",
             list(METRIC_LABELS),
             format_func=METRIC_LABELS.__getitem__,
         )
+        view = st.radio("Trend", ["By week", "Cumulative"], horizontal=True)
+        cumulative = view == "Cumulative"
         performance = go.Figure()
         calibration = go.Figure()
         calibration.add_scatter(
@@ -45,9 +63,14 @@ def render_market_performance(st, go, evaluation, paper=None, *, labels=None):
         )
         for arm, scores in evaluation["metrics"].items():
             weekly = [row for row in evaluation["history"] if row["arm"] == arm]
+            weeks, values, counts = zip(
+                *performance_points(weekly, metric, cumulative=cumulative), strict=True
+            )
             performance.add_scatter(
-                x=[f"{row['season']} W{row['week']:02}" for row in weekly],
-                y=[row[metric] for row in weekly],
+                x=weeks,
+                y=values,
+                customdata=counts,
+                hovertemplate="%{x}<br>%{y:.4f}<br>%{customdata} matched games",
                 mode="lines+markers",
                 name=labels[arm],
             )
@@ -59,7 +82,11 @@ def render_market_performance(st, go, evaluation, paper=None, *, labels=None):
                 mode="lines+markers",
                 name=labels[arm],
             )
-        performance.update_layout(xaxis_title="NFL week", yaxis_title=METRIC_LABELS[metric])
+        metric_label = METRIC_LABELS[metric]
+        performance.update_layout(
+            xaxis_title="NFL week",
+            yaxis_title=f"Cumulative {metric_label.lower()}" if cumulative else metric_label,
+        )
         calibration.update_layout(
             xaxis_title="Mean predicted home-win probability",
             yaxis_title="Observed home-win rate",

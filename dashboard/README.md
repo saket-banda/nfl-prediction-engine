@@ -13,8 +13,11 @@ with a manual refresh available.
   exchange payout and net profit or loss for each model separately.
   Pending settlements are excluded from settled P&L.
 - **Market performance** compares both models and Kalshi on the same
-  decided games. It includes log loss, Brier score, accuracy, calibration
-  and paired comparisons.
+  decided games using the selected model versions. Choose **By week** or
+  **Cumulative** for log loss, Brier score or accuracy. Cumulative scores
+  give each game equal weight, and the chart shows the number of matched
+  games behind each point. Calibration and paired comparisons appear
+  below the trend.
 
 Before the first capture, the app can show the Week 17 schedule from the
 locally pinned preflight. The odds fields populate after the verified
