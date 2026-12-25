@@ -985,3 +985,16 @@ are active and the duplicate Mac capture, verify, settlement and
 monitoring jobs are paused. Actual capture and settlement remain pending.
 The capture evidence and costs are tracked in the
 [prospective run record](PROSPECTIVE_SLATE.md#cloud-capture-armed--2026-12-25-utc).
+
+### Week 17 closeout audit preparation · 2026-12-25 UTC
+
+Checked the hosted dashboard before the cutoff with a read-only query
+for the 16 pinned games and two frozen model versions. Both had zero
+published rows and no paper totals. GitHub still showed only the
+successful rehearsal. The audit reports missing or inconsistent rows by
+game and suppresses each model's totals until all 16 checks pass. This
+checkpoint did not produce prospective performance evidence. The live
+capture and exchange settlement remain the Phase 7 exit gates.
+A separate synthetic SQL check passed a complete all-skip model and a
+complete selected-trade model, with the expected fees, payout and net
+P&L. The hosted check used read-only query fixtures and wrote no rows.

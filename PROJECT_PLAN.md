@@ -27,6 +27,9 @@ The cloud watch is active. The duplicate Mac jobs and device watch are
 paused. The cutoff remains 2026-12-31 01:15 UTC. Week 16 input verification,
 cutoff forecasts and settlements are pending. Both reserved seasons
 remain sealed. See the [run record](docs/PROSPECTIVE_SLATE.md).
+The read-only [settlement audit](supabase/queries/week17_closeout.sql)
+checks the exact 16 targets for each frozen model and withholds totals
+until all 16 games pass for that model.
 
 **Phase transition.** Move to Phase 8 after an actual verified Week 17
 capture and completed paper settlement, with a verified GitHub closeout.

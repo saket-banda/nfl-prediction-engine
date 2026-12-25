@@ -166,6 +166,24 @@ instead of Mac logs. The three duplicate Mac launch agents are disabled
 and the original device watch is paused. The local dashboard service
 is still running.
 
+## Week 17 closeout checks
+
+Run the [read-only SQL audit](../supabase/queries/week17_closeout.sql) in
+the existing Supabase project using operator access. It checks each model
+against the frozen game list, cutoff, dashboard publication, final scores,
+exchange settlements and recorded paper cash flows. The paired source
+uses the same market snapshot for both models. On December 25 UTC the
+hosted audit found zero published games for either model, as expected
+before the cutoff, and returned no paper totals.
+
+Once both models show 16 verified games, record the successful live
+capture and settlement run links, input and settlement evidence, and
+each model's trades, fees, payout, net P&L and return on cost. Verify the
+record against the actual exchange settlement rules and note any
+exceptions. Use this single slate as an operational check and report
+any performance figures as descriptive. Complete the repository checks
+and verify the pushed closeout before starting Phase 8.
+
 ## Restart prompt after Phase 7
 
 Start a new chat after the matched Week 17 capture and paper settlement
