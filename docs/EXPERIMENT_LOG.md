@@ -1010,3 +1010,14 @@ unmatched game. A Streamlit app test switched to the cumulative view on two
 synthetic weeks and verified three traces and their game counts. No live
 results or reserved data were used. This dashboard checkpoint does not
 close Phase 7.
+
+### Phase 9 report preparation · 2026-12-25 UTC
+
+Drafted the [reproducibility report](REPRODUCIBILITY_REPORT.md). Reverified
+the pinned A06 cache, snapshot and chronological splits. Recomputed
+log loss, Brier score and accuracy from saved forecasts for B and both
+dynamic-scoring policies using the read-only A06 result database. All
+1,839 game-and-cutoff keys matched and the recomputed scores agreed
+with the original reports. The original fit seal digest matched.
+This checkpoint used saved forecasts and ran no new fits. Week 17
+and both reserved seasons contributed no results to the draft.

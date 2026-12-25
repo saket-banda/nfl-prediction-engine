@@ -1,5 +1,8 @@
 # System architecture
 
+The [Phase 9 reproducibility draft](REPRODUCIBILITY_REPORT.md) connects
+the source locks, run ledgers and publication checks to the recorded results.
+
 **Phase 2 runs locally.** The package verifies a pinned schedule and 14
 development play files, then writes aggregate quality and weekly timing
 reports with Polars. An optional Python script calls base R to read dated

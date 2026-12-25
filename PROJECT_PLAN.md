@@ -7,6 +7,12 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 9 workstream · Reproducibility report drafted, 2026-12-25 UTC.**
+The [draft report](docs/REPRODUCIBILITY_REPORT.md) lists the pinned inputs,
+execution revisions and commands for the verified development runs.
+The A06 checks were repeated and the saved B and dynamic forecasts were
+rescored. Live Week 17 evidence remains pending and 2024–2025 remains sealed.
+
 **Phase 4 follow-up · Dynamic scoring challenger verified, 2026-12-24 UTC.**
 Dynamic scoring beat B on both fixed A06 timing policies. Primary log loss fell
 from 0.646564 to 0.640074 on 1,839 games, a paired reduction of 0.006491

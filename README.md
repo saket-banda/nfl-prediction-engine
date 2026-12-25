@@ -300,6 +300,10 @@ matched 24 of 29 new games. Keep the diagnostic CSV local.
 
 ## Review the study
 
+The [Phase 9 reproducibility draft](docs/REPRODUCIBILITY_REPORT.md) traces
+verified results to their pinned data, execution revisions and local
+records. It includes rerun commands and the pending Week 17 evidence.
+
 1. [Project plan](PROJECT_PLAN.md) opens with the current handoff and [phase deliverables](PROJECT_PLAN.md#roadmap).
 2. [Research design](docs/RESEARCH_DESIGN.md) proposes a weekly home-win
    forecast, four feature sets and an out-of-sample comparison.
