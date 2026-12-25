@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
@@ -79,7 +80,7 @@ def matches():
 
 def prepare_slate(last_week):
     revision, contracts = matches()
-    baseline = load_baseline()
+    baseline = load_baseline(cloud=os.environ.get("NFL_WEEK17_CLOUD") == "1")
     shadow = json.loads((ROOT / "shadow.json").read_text())
     prior, plays, receipts = history(ROOT / "sources", CUTOFF, last_week)
     targets, receipt = scoreboard(ROOT / "sources", WEEK)
@@ -156,9 +157,9 @@ def _fetch_quote(contract, series, changes):
     return snapshot, evidence
 
 
-def capture():
+def capture(*, publish=True):
     if (ROOT / "batch.json").exists():
-        return upload_existing("batch")
+        return upload_existing("batch") if publish else "batch"
     if not CUTOFF - timedelta(minutes=25) <= now() < CUTOFF:
         raise CoverageError("Run the Week 17 capture job in the 25 minutes before the cutoff.")
     revision, contracts, targets, receipts, predictions, generated = prepare_slate(16)
@@ -224,7 +225,7 @@ def capture():
             tables["forecasts"].append(forecast)
             tables["paper_decisions"].append(paper_decision(forecast, quote, decision_time))
     write_record(ROOT / "batch.json", {"tables": tables, "receipts": receipts})
-    return upload_existing("batch")
+    return upload_existing("batch") if publish else "batch"
 
 
 def _sql(tables):
@@ -268,7 +269,7 @@ def upload_existing(name):
     print(f"Published {name}: { {k: len(v) for k, v in artifact['tables'].items()} }")
 
 
-def settle():
+def settle(*, publish=True):
     latest = ROOT / "settled.json"
     if latest.exists():
         print("The complete Week 17 settlement has already been published.")
@@ -317,8 +318,10 @@ def settle():
     file = ROOT / f"{name}.json"
     if not file.exists():
         write_record(file, {"tables": tables, "receipts": [receipt]})
-    upload_existing(name)
-    write_record(latest, {"file": file.name, "count": len(contracts)})
+    if publish:
+        upload_existing(name)
+        write_record(latest, {"file": file.name, "count": len(contracts)})
+    return name
 
 
 def main():

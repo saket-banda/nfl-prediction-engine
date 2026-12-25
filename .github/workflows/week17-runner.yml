@@ -1,0 +1,45 @@
+name: Week 17 private-input runner
+
+on:
+  workflow_call:
+    inputs:
+      revision:
+        required: true
+        type: string
+      action:
+        required: true
+        type: string
+    secrets:
+      WEEK17_INPUTS:
+        required: true
+      WEEK17_DB_PASSWORD:
+        required: true
+      WEEK17_DB_CA:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  week17:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    concurrency:
+      group: nfl-week17-cloud
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - run: python -m pip --disable-pip-version-check install -e '.[audit,model]'
+      - name: Run the pinned paper-only pilot
+        env:
+          WEEK17_ACTION: ${{ inputs.action }}
+          WEEK17_INPUTS: ${{ secrets.WEEK17_INPUTS }}
+          WEEK17_DB_PASSWORD: ${{ secrets.WEEK17_DB_PASSWORD }}
+          WEEK17_DB_CA: ${{ secrets.WEEK17_DB_CA }}
+        run: python -m nfl_prediction_engine.cloud_week17 "$WEEK17_ACTION"

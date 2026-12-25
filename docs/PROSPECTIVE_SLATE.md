@@ -110,3 +110,36 @@ selection count, recorded fees, net paper P&L and return on cost. The
 watch stops after the settlement recap or reports any unresolved status
 after the final scheduled check. The dashboard was healthy at setup and
 had no published Week 17 odds or paper rows.
+
+## Cloud preparation · 2026-12-25 UTC
+
+The cloud adapter restores byte-for-byte locked Model B, shadow and
+preflight files. The code lives on the project branch. It takes quotes
+during the existing final minute, archives the exact source bytes and
+receipts privately on the existing Supabase project, and publishes
+the archived batch through the ordinary paper workflow. A rehearsal on
+this Mac verified 16 targets using 2026 Weeks 1–15. The private database
+archive and short-lived cloud role were tested over verified TLS with a
+rolled-back transaction that retained no rows.
+
+Standard GitHub-hosted Linux runners are free for this public repository.
+The Supabase organization is on Free. Automatic approval review blocked
+uploading frozen inputs and the scoped database password to repository
+Actions secrets. No GitHub secrets were transferred, and no cloud
+schedule was enabled. The Mac capture jobs and local Week 17 watch
+are still armed. See [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+
+## Restart prompt after Phase 7
+
+Start a new chat after the matched Week 17 capture and paper settlement
+have been verified and the Phase 7 closeout is on GitHub.
+
+> Read AGENTS.md, PROJECT_PLAN.md and the Week 17 run record in
+> docs/PROSPECTIVE_SLATE.md. Confirm the Phase 7 closeout and continue
+> Phase 8 from the current GitHub branch. Verify the read-only dashboard
+> shows Model B, the separately versioned 2026-only challenger and Kalshi
+> for the same 16 Week 17 game keys and cutoff. Verify paper fees and
+> exchange settlements, then document coverage and limitations. Keep
+> 2024–2025 sealed, preserve the 24-hour cutoff, use paper-only tracking,
+> and check with me before adding costs. Keep the current engine
+> operational and preserve the published evidence.

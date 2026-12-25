@@ -6,6 +6,7 @@ from collections import defaultdict
 from contextlib import closing
 from dataclasses import replace
 from datetime import datetime
+from hashlib import sha256
 from pathlib import Path
 
 from threadpoolctl import threadpool_limits
@@ -24,14 +25,20 @@ B_FOLDER = Path("artifacts/p01-final/b-a06-final-freeze-01")
 SHADOW_NAME = "dynamic-season-reset"
 HALF_LIFE = 120
 PENALTY = 0.01
+B_CLOUD_SHA256 = "8d89d92820005379f4fc6876573299ea330f9653c9ec0ebd68adc29ef260ee25"
 
 
-def load_baseline():
-    seal = json.loads((B_FOLDER / "fit_seal.json").read_text())
-    if seal["status"] != "verified" or seal["snapshot"] != A06:
-        raise CoverageError("Require the independently verified A06 Model B fit.")
-    verify_files(B_FOLDER, seal["files"], VERIFIED_FILES)
-    model = json.loads((B_FOLDER / "primary-model.json").read_text())
+def load_baseline(*, cloud=False):
+    payload = (B_FOLDER / "primary-model.json").read_bytes()
+    if cloud:
+        if sha256(payload).hexdigest() != B_CLOUD_SHA256:
+            raise CoverageError("Cloud Model B bytes differ from the verified freeze.")
+    else:
+        seal = json.loads((B_FOLDER / "fit_seal.json").read_text())
+        if seal["status"] != "verified" or seal["snapshot"] != A06:
+            raise CoverageError("Require the independently verified A06 Model B fit.")
+        verify_files(B_FOLDER, seal["files"], VERIFIED_FILES)
+    model = json.loads(payload)
     if model["model_version"] != _model_version(
         {k: v for k, v in model.items() if k != "model_version"}
     ):

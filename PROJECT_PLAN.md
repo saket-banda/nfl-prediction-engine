@@ -29,6 +29,21 @@ Week 17 run watch reports verification or capture failures, dashboard
 publication and settlement in the project chat. Both reserved seasons
 remain sealed. See the [run record](docs/PROSPECTIVE_SLATE.md).
 
+**Phase 7 workstream · Cloud runner staged, 2026-12-25 UTC.**
+The repository is public and GitHub's standard hosted Linux runner is
+free. The existing Supabase organization is on Free. The three pinned
+runner inputs passed a local bootstrap and 16-game rehearsal. The private
+archive passed a rollback-only test. Automatic approval review blocked
+transferring the input bundle and the scoped publisher password into
+encrypted GitHub Actions secrets. Cloud deployment is pending explicit
+authorization. The local Week 17 jobs and chat watch stay armed.
+
+**Phase transition.** Move to Phase 8 after an actual verified Week 17
+capture and completed paper settlement, with a verified GitHub closeout.
+A failed capture or incomplete settlement needs a Phase 7 status update.
+Use the [restart prompt](docs/PROSPECTIVE_SLATE.md#restart-prompt-after-phase-7)
+when the checkpoint is complete.
+
 **Phase 8 workstream · Local read-only dashboard running, 2026-12-24 UTC.**
 The dashboard shows the 16 Week 17 matchups and is connected to private
 Supabase views for both models, Kalshi, and paper results. Verified the

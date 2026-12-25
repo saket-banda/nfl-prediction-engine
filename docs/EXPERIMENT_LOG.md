@@ -956,3 +956,14 @@ and both models' paper-result paths. The actual browser showed the 16
 upcoming matchups and pending capture status with no persisted odds or
 paper results. The local login service is bound to loopback and the
 Week 17 capture jobs remain armed. No reserved seasons were accessed.
+
+## Phase 7 workstream · Cloud preparation checkpoint
+
+Tested the locked cloud bootstrap on this Mac with an isolated temporary
+workspace. It loaded the two pinned model artifacts and the Week 17
+preflight, reconciled 2026 Weeks 1–15, and scored 16 targets. The separate
+scoped cloud role connected to the existing Free Supabase project over
+verified TLS. Its private archive copy test rolled back with no retained
+rows. No cloud workflow ran. Automatic approval review blocked transferring
+the input bundle and password to encrypted Actions secrets. The local
+jobs are active while authorization is pending.
