@@ -967,3 +967,21 @@ verified TLS. Its private archive copy test rolled back with no retained
 rows. No cloud workflow ran. Automatic approval review blocked transferring
 the input bundle and password to encrypted Actions secrets. The local
 jobs are active while authorization is pending.
+
+## Phase 7 workstream · Cloud cutover verified
+
+On 2026-12-25 the owner authorized the encrypted Actions inputs. An
+initial bundle exceeded GitHub's secret size limit. Compressing the
+three byte-pinned JSON files together fit within the limit. Only the
+encrypted bundle, expiring writer authentication and public TLS CA were
+stored as Actions secrets. No files or credentials entered Git.
+
+GitHub-hosted rehearsal `51737132829` passed using runner `f9967c8`
+and default-branch scheduler `a3677b0`. It reconciled verified 2026
+Weeks 1–15, scored all 16 Week 17 targets and exercised the private
+receipt archive in a rollback-only check. Supabase showed zero archived
+files, odds and paper results afterward. The scheduler and cloud watch
+are active and the duplicate Mac capture, verify, settlement and
+monitoring jobs are paused. Actual capture and settlement remain pending.
+The capture evidence and costs are tracked in the
+[prospective run record](PROSPECTIVE_SLATE.md#cloud-capture-armed--2026-12-25-utc).

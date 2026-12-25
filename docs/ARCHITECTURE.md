@@ -281,9 +281,9 @@ identity, with minute bars for historical analysis and order books for
 prospective use. Supabase stores immutable forecasts, game and contract
 keys, snapshots, paper decisions and revisioned settlements in the
 private `nfl_market` schema. The paired and paper-result views supply
-the dashboard's read path. A local Week 17 launch agent reconciles
-season-scoped score and play receipts, runs the two frozen models, captures
-books and uploads the complete paper batch with an expiring scoped role.
+the dashboard's read path. The Week 17 GitHub-hosted runner reconciles season-scoped score and
+play receipts, runs the two frozen models, captures books and archives
+the exact private payload before publishing with an expiring scoped role.
 The local Streamlit dashboard uses a different TLS login and can read
 only the two prospective dashboard views in the market schema. The
 views restrict the season range and model families. The dashboard

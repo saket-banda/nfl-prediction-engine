@@ -129,6 +129,43 @@ Actions secrets. No GitHub secrets were transferred, and no cloud
 schedule was enabled. The Mac capture jobs and local Week 17 watch
 are still armed. See [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
+## Cloud capture armed · 2026-12-25 UTC
+
+The owner explicitly authorized the encrypted GitHub Actions inputs.
+GitHub confirmed all three secrets by name. The input bundle restores and
+checks the exact two frozen model artifacts and the Week 17 preflight.
+The scoped cloud publisher expires January 11 UTC. Its credentials
+and model files remain outside Git and public workflow output.
+
+GitHub default branch `main` at `a3677b0` schedules a reusable runner
+pinned to `f9967c8`. [Hosted rehearsal
+51737132829](https://github.com/saket-banda/nfl-prediction-engine/actions/runs/51737132829)
+passed the same-season reconciliation and scored all 16 targets. The
+private archive check rolled back. Hosted odds, paper results and cloud
+archive counts remained zero. The dashboard reader has no archive access.
+
+| Cloud job | UTC schedule |
+| --- | --- |
+| Verify Week 16 inputs | Dec 30 at 18:08 and 23:08 |
+| Start the capture runner | Dec 31 at 00:33 and 00:48 |
+| Collect contemporaneous quotes | Final minute before Dec 31 at 01:15 |
+| Check results and exchange settlements | Jan 5, 6, 7 and 9 at 14:07 |
+
+The second early capture start provides a backup for GitHub scheduling
+delays. A late arrival cannot generate a new capture after cutoff.
+Verified source files, quote evidence and the sealed batch are archived
+privately on the existing Free Supabase project before publication. A
+published batch remains accessible to the read-only dashboard when the
+Mac is awake. No paid products, resources, larger runners, or GitHub
+artifact uploads were enabled.
+
+The cloud **Watch NFL Week 17** task is active. Its first check is
+December 30 at 1:35 p.m. ET and its first post-cutoff check is at 8:35 p.m.
+It uses GitHub run status and prospective Supabase dashboard data
+instead of Mac logs. The three duplicate Mac launch agents are disabled
+and the original device watch is paused. The local dashboard service
+is still running.
+
 ## Restart prompt after Phase 7
 
 Start a new chat after the matched Week 17 capture and paper settlement

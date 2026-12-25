@@ -17,26 +17,16 @@ A06 tuning around this result. Both reserved seasons remain sealed and the
 earlier B-only reserved intake is paused. See the
 [run and decision record](docs/EXPERIMENT_LOG.md#phase-4--dynamic-scoring-screen).
 
-**Phase 7 workstream · Week 17 armed, 2026-12-24 UTC.**
-The Mac's launch agents are loaded for verification, capture, and paper
-settlement. The shared cutoff is 2026-12-31 01:15 UTC. The local rehearsal
-reconciled 224 games from 2026 Weeks 1–15 and scored 16 Week 17 targets
-with sealed Model B and the separately versioned same-season challenger.
-Supabase passed an insert, retry and fee-adjusted settlement test in a
-rolled-back transaction. Week 16 verification follows its actual final
-games. The host needs to be awake and online at capture. The device-local
-Week 17 run watch reports verification or capture failures, dashboard
-publication and settlement in the project chat. Both reserved seasons
+**Phase 7 workstream · Week 17 cloud capture armed, 2026-12-25 UTC.**
+The default-branch scheduler at `a3677b0` runs the pinned paper-only runner
+at `f9967c8` on free standard GitHub Linux runners. The owner authorized
+encrypted transfer of only the frozen models, Week 17 match evidence
+and the expiring publisher credential. The hosted rehearsal scored all
+16 targets and passed the private archive check with zero retained rows.
+The cloud watch is active. The duplicate Mac jobs and device watch are
+paused. The cutoff remains 2026-12-31 01:15 UTC. Week 16 input verification,
+cutoff forecasts and settlements are pending. Both reserved seasons
 remain sealed. See the [run record](docs/PROSPECTIVE_SLATE.md).
-
-**Phase 7 workstream · Cloud runner staged, 2026-12-25 UTC.**
-The repository is public and GitHub's standard hosted Linux runner is
-free. The existing Supabase organization is on Free. The three pinned
-runner inputs passed a local bootstrap and 16-game rehearsal. The private
-archive passed a rollback-only test. Automatic approval review blocked
-transferring the input bundle and the scoped publisher password into
-encrypted GitHub Actions secrets. Cloud deployment is pending explicit
-authorization. The local Week 17 jobs and chat watch stay armed.
 
 **Phase transition.** Move to Phase 8 after an actual verified Week 17
 capture and completed paper settlement, with a verified GitHub closeout.

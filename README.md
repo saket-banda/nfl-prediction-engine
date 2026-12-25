@@ -18,8 +18,10 @@ on log loss. Model B remains the current engine and the challenger moves
 to prospective shadow comparison. Both reserved seasons are sealed.
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.
-The first prospective Week 17 run is armed for December 30 at 8:15 p.m.
-Eastern, subject to verified Week 16 history and a timely market capture.
+The first prospective Week 17 run is armed on free GitHub-hosted runners
+for December 30 at 8:15 p.m. Eastern, subject to verified Week 16 history
+and a timely market capture. The existing Supabase project receives the
+batch even when the Mac is asleep.
 The [local read-only dashboard](dashboard/README.md) shows the Week 17
 fixtures and will display published odds and hypothetical paper results.
 See the [prospective run record](docs/PROSPECTIVE_SLATE.md).
