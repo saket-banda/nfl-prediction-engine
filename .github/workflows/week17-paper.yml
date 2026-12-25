@@ -1,0 +1,30 @@
+name: NFL Week 17 paper pilot
+run-name: Week 17 · ${{ inputs.action || (contains(github.event.schedule, '30 12') && 'verify') || (contains(github.event.schedule, '31 12') && 'capture') || 'settle' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Week 17 job
+        required: true
+        type: choice
+        default: rehearse
+        options: [rehearse, verify, capture, settle]
+  schedule:
+    - cron: '8 18,23 30 12 *'
+    - cron: '33,48 0 31 12 *'
+    - cron: '7 14 5,6,7,9 1 *'
+
+permissions:
+  contents: read
+
+jobs:
+  paper:
+    uses: saket-banda/nfl-prediction-engine/.github/workflows/week17-runner.yml@f9967c8515ead71dacfc3848ed75c7aafcbddcca
+    with:
+      revision: f9967c8515ead71dacfc3848ed75c7aafcbddcca
+      action: ${{ inputs.action || (contains(github.event.schedule, '30 12') && 'verify') || (contains(github.event.schedule, '31 12') && 'capture') || 'settle' }}
+    secrets:
+      WEEK17_INPUTS: ${{ secrets.WEEK17_INPUTS }}
+      WEEK17_DB_PASSWORD: ${{ secrets.WEEK17_DB_PASSWORD }}
+      WEEK17_DB_CA: ${{ secrets.WEEK17_DB_CA }}
