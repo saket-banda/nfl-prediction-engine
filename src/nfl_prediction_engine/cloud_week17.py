@@ -24,7 +24,9 @@ PSQL = ["psql", "-X", "-w", "-qAt", "-v", "ON_ERROR_STOP=1", "service=nfl-week17
 
 def initialize():
     """Restore only three locked inputs and a scoped database service."""
-    bundle = json.loads(gzip.decompress(base64.b64decode(os.environ.pop("WEEK17_INPUTS"))))
+    bundle = gzip.decompress(
+        base64.b64decode(os.environ.pop("WEEK17_INPUTS"), validate=True)
+    ).split(b"\0")
     files = {
         "baseline": (B_FOLDER / "primary-model.json", B_CLOUD_SHA256),
         "shadow": (ROOT / "shadow.json", SHADOW_DIGEST),
@@ -33,10 +35,9 @@ def initialize():
             live_slate.PREFLIGHT.stem.removeprefix("preflight-"),
         ),
     }
-    if bundle.keys() != files.keys():
+    if len(bundle) != len(files):
         raise CoverageError("Unexpected cloud input manifest.")
-    for key, (target, digest) in files.items():
-        data = base64.b64decode(bundle[key], validate=True)
+    for (key, (target, digest)), data in zip(files.items(), bundle, strict=True):
         if sha256(data).hexdigest() != digest:
             raise CoverageError(f"Cloud {key} input differs from the pinned bytes.")
         target.parent.mkdir(parents=True, exist_ok=True)
