@@ -6,7 +6,7 @@ import subprocess
 from hashlib import sha256
 from pathlib import Path
 
-from .p01 import CoverageError
+from .forecast_contract import CoverageError
 
 ARCHIVE = "nfl_market.weekly_archive"
 

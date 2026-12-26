@@ -11,13 +11,13 @@ from math import isfinite
 from pathlib import Path
 
 from .fold_audit import WARMUP, key_hash
+from .forecast_contract import LOOKBACK, CoverageError
 from .retrospective import build, readonly
 from .timing import POLICIES, paired_report
 
 A06 = "a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a"
 OUTER_START = 2017
 RECENT_START = 2022
-LOOKBACK = 8
 SUBGROUP_MIN = 30
 FAMILIES = ("pass", "run")
 ROLES = ("offense", "defense")
@@ -36,10 +36,6 @@ class FeatureRow:
     key: FeatureKey
     values: Mapping[str, float]
     fallbacks: tuple[str, ...]
-
-
-class CoverageError(ValueError):
-    """Required feature or join data are missing or invalid."""
 
 
 def result_score(results: sqlite3.Connection, game_id: str) -> tuple[int, int]:

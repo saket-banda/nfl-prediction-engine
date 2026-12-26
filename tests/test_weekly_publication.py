@@ -1,7 +1,11 @@
 import base64
 import json
+import os
+import subprocess
+import sys
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
+from pathlib import Path
 
 import pytest
 
@@ -53,6 +57,15 @@ def test_weekly_schedule_preserves_cutoff_and_rejects_old_or_changed_plans(plan)
         changed = json.dumps(json.loads(payload) | adjustments).encode()
         with pytest.raises(CoverageError):
             load_plan(changed, sha256(changed).hexdigest())
+
+
+def test_calendar_precheck_runs_before_dependencies_are_installed():
+    src = Path(__file__).resolve().parents[1] / "src"
+    subprocess.run(
+        [sys.executable, "-S", "-c", "import nfl_prediction_engine.weekly_plan"],
+        env=os.environ | {"PYTHONPATH": str(src)},
+        check=True,
+    )
 
 
 def test_manual_publish_recovers_only_after_cutoff(plan):

@@ -8,7 +8,7 @@ WORKDIR /app
 COPY README.md pyproject.toml ./
 COPY src/nfl_prediction_engine/ ./src/nfl_prediction_engine/
 COPY dashboard/*.py ./dashboard/
-RUN python -m pip install --no-cache-dir '.[dashboard]'
+RUN python -m pip install --no-cache-dir '.[audit,dashboard]'
 
 RUN useradd --create-home --uid 10001 dashboard
 USER dashboard

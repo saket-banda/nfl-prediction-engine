@@ -3,7 +3,7 @@
 from collections import defaultdict
 from datetime import datetime
 
-from nfl_prediction_engine.p01 import LOOKBACK
+from nfl_prediction_engine.forecast_contract import LOOKBACK
 
 
 def team_context(odds, season, week, cutoff):

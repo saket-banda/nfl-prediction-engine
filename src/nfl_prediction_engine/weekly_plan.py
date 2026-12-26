@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 
+from .forecast_contract import LOOKBACK, CoverageError
 from .kalshi import ContractMatch, _utc_stamp, _validate_match
-from .p01 import LOOKBACK, CoverageError
 
 MIN_CAPTURE_LEAD = timedelta(minutes=5)
 CAPTURE_WINDOW = timedelta(minutes=45)

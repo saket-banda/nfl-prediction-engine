@@ -37,7 +37,7 @@ From the repo root, install Python 3.14.6 and a PostgreSQL client (`psql`).
 
 ```sh
 python3.14 -m venv dashboard/.venv
-dashboard/.venv/bin/python -m pip install -e '.[dev,dashboard]'
+dashboard/.venv/bin/python -m pip install -e '.[dev,audit,dashboard]'
 make dashboard-check
 dashboard/.venv/bin/python -m streamlit run dashboard/app.py \
   --server.address=127.0.0.1 --server.port=8501 --browser.gatherUsageStats=false
