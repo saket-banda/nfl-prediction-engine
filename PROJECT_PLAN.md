@@ -7,6 +7,25 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 8 workstream · Dashboard release candidate, 2026-12-26 UTC.**
+The candidate adds model-to-market gaps, return on settled cost, a separate
+A06 results tab and matchup form and team rankings from earlier published
+finals. The [dashboard guide](dashboard/README.md) documents synthetic
+acceptance, local deployment and low-cost hosted choices. Verified the
+existing hosted read-only role and a synthetic PostgreSQL-to-Streamlit
+capture and settlement. Real-slate acceptance remains part of the Week 17
+closeout. Hosting requires a deployment target and a viewer access decision.
+
+**Phase 7 follow-up · Recurring forecasts required.** The
+[recurring workflow](ops/README.md) is staged for activation after the
+verified Week 17 closeout. It uses the frozen models, a reviewed plan for
+each slate, timed paper-only capture and a separate scoped receipts archive.
+The candidate and archive SQL were exercised locally. The hosted role,
+next approved slate, schedule installation and cloud rehearsal are pending.
+Full-season coverage still requires a decision on early weeks when the
+same-season models lack eight eligible games per team. Keep the reserve
+sealed and preserve the historical and prospective study separation.
+
 **Phase 9 workstream · Reproducibility report drafted, 2026-12-25 UTC.**
 The [draft report](docs/REPRODUCIBILITY_REPORT.md) lists the pinned inputs,
 execution revisions and commands for the verified development runs.

@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 .DEFAULT_GOAL := check
 
-.PHONY: install doctor check test privacy
+.PHONY: install doctor check test privacy dashboard-check
 install:
 	$(PYTHON) -m pip install -c requirements/dev-constraints.txt -e '.[dev,audit,model]'
 
@@ -17,6 +17,9 @@ check: privacy
 
 test:
 	$(PYTHON) -m pytest -q
+
+dashboard-check:
+	dashboard/.venv/bin/python -m pytest -q tests/test_dashboard_app.py tests/test_dashboard_data.py tests/test_market_benchmark.py
 
 privacy:
 	$(PYTHON) scripts/check_privacy.py

@@ -3,7 +3,7 @@
 import json
 import os
 import subprocess
-from datetime import datetime
+from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
 
@@ -16,7 +16,7 @@ PREVIEW = (
 )
 WEEK17 = (2026, 17)
 CUTOFF = "2026-12-31T01:15:00+00:00"
-LABELS = {"independent": "Model B", "shadow": "2026-only challenger", "kalshi": "Kalshi"}
+LABELS = {"independent": "Model B", "shadow": "Season-reset challenger", "kalshi": "Kalshi"}
 PREFIX = {"independent": "B-", "shadow": "dynamic-season-reset-"}
 QUERY = """
 begin read only;
@@ -30,6 +30,10 @@ select json_build_object(
 );
 commit;
 """
+
+
+def now_utc():
+    return datetime.now(UTC)
 
 
 def read_dashboard():
@@ -58,10 +62,11 @@ def read_dashboard():
 
 def preview_fixtures():
     """Read only schedule metadata from the pre-capture Week 17 proof."""
-    if not PREVIEW.is_file():
+    path = Path(os.environ.get("NFL_DASHBOARD_PREVIEW_FILE", PREVIEW))
+    if not path.is_file():
         return []
-    data = PREVIEW.read_bytes()
-    if sha256(data).hexdigest() != PREVIEW.stem.removeprefix("preflight-"):
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != path.stem.removeprefix("preflight-"):
         raise ValueError("Week 17 schedule preview failed its fingerprint check.")
     payload = json.loads(data)
     if payload["cutoff_at"] != CUTOFF or payload["blocked"] or len(payload["matches"]) != 16:

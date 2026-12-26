@@ -294,3 +294,22 @@ combines results at identical game and cutoff keys and keeps paper
 decisions grouped by strategy and model version.
 See the [prospective run record](PROSPECTIVE_SLATE.md) and
 [dashboard guide](../dashboard/README.md).
+
+
+### Dashboard release and recurring publication
+
+Streamlit reads the two prospective views through the dedicated TLS
+reader. Its A06 summary comes from the verified development report.
+Team context groups earlier published finals by game and filters visible
+result receipts strictly before the selected cutoff. It shows point margin
+with sample sizes from the visible cohort. The model reads a larger
+completion-verified history and its prognoses retain their own evidence.
+
+The recurring candidate keeps the same paper-only model identities and
+market tables. A reviewed plan digest binds one regular-season slate,
+its fixture revision, cutoff and winner-strike identities. A separate
+publisher archives the sealed batch, exact source receipts and quote or
+settlement evidence before publishing the tables. Exact retries restore
+the archive and conflicting retries stop. The [activation procedure](../ops/README.md)
+keeps the default-branch schedule disabled through verified Week 17
+closeout and documents early-season coverage and credential isolation.

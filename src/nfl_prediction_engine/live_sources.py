@@ -1,4 +1,4 @@
-"""Receive and reconcile only the approved 2026 regular-season sources."""
+"""Receive and reconcile season-scoped prospective regular-season sources."""
 
 import json
 from collections import defaultdict
@@ -61,32 +61,34 @@ def receive(url, directory, name, suffix):
     return path, receipt
 
 
-def scoreboard(directory, week):
+def scoreboard(directory, week, *, season=SEASON):
+    if season < SEASON:
+        raise ValueError("Require an eligible prospective season.")
     if not 1 <= week <= 18:
-        raise ValueError("Require one 2026 regular-season week.")
+        raise ValueError(f"Require one {season} regular-season week.")
     path, receipt = receive(
-        f"{SCORES}?dates=2026&seasontype=2&week={week}&limit=100",
+        f"{SCORES}?dates={season}&seasontype=2&week={week}&limit=100",
         directory,
         f"scores-w{week:02}",
         "json",
     )
     raw = json.loads(path.read_bytes())
-    if raw["season"] != {"year": SEASON, "type": 2} or raw["week"]["number"] != week:
+    if raw["season"] != {"year": season, "type": 2} or raw["week"]["number"] != week:
         raise CoverageError("Scoreboard returned a different season or week.")
     games = {}
     for event in raw["events"]:
-        if event["season"]["year"] != SEASON or event["season"]["type"] != 2:
+        if event["season"]["year"] != season or event["season"]["type"] != 2:
             raise CoverageError("Unexpected event season.")
         (competition,) = event["competitions"]
         sides = {side["homeAway"]: side for side in competition["competitors"]}
         home = canonical(sides["home"]["team"]["abbreviation"])
         away = canonical(sides["away"]["team"]["abbreviation"])
-        game_id = f"{SEASON}_{week:02}_{away}_{home}"
+        game_id = f"{season}_{week:02}_{away}_{home}"
         status = competition["status"]["type"]
         if game_id in games or home == away:
             raise CoverageError("Duplicate or invalid scoreboard fixture.")
         game = dict(
-            season=SEASON,
+            season=season,
             week=week,
             game_id=game_id,
             home=home,
@@ -105,12 +107,14 @@ def scoreboard(directory, week):
     return games, receipt
 
 
-def reconcile(path, fixtures, last_week):
+def reconcile(path, fixtures, last_week, *, season=SEASON):
     """Match the final score and one terminal play for each scheduled prior game."""
+    if season < SEASON:
+        raise ValueError("Require an eligible prospective season.")
     fields = REVIEW_FIELDS + ["desc", "total_home_score", "total_away_score"]
     plays = pl.read_parquet(path, columns=fields)
-    if set(plays["season"]) != {SEASON} or plays["season_type"].null_count():
-        raise CoverageError("Play source is outside the 2026-only scope.")
+    if set(plays["season"]) != {season} or plays["season_type"].null_count():
+        raise CoverageError("Play source is outside the requested season scope.")
     plays = plays.filter((pl.col("season_type") == "REG") & (pl.col("week") <= last_week))
     # Preserve source keys in the receipt. Canonicalize the Rams' code in the projection.
     plays = plays.with_columns(
@@ -185,10 +189,15 @@ def reconcile(path, fixtures, last_week):
     return groups
 
 
-def history(directory: Path, cutoff, last_week):
+def history(directory: Path, cutoff, last_week, *, season=SEASON):
+    if season < SEASON or not 1 <= last_week < 18:
+        raise ValueError("Require regular-season history within the prospective scope.")
+    url = PLAYS.replace("play_by_play_2026", f"play_by_play_{season}")
     with ThreadPoolExecutor(max_workers=5) as pool:
-        board = pool.map(lambda week: scoreboard(directory, week), range(1, last_week + 1))
-        pending = pool.submit(receive, PLAYS, directory, "plays-2026", "parquet")
+        board = pool.map(
+            lambda week: scoreboard(directory, week, season=season), range(1, last_week + 1)
+        )
+        pending = pool.submit(receive, url, directory, f"plays-{season}", "parquet")
         fixtures = {}
         receipts = []
         for games, receipt in board:
@@ -202,4 +211,8 @@ def history(directory: Path, cutoff, last_week):
         raise CoverageError("A source arrived after the forecast cutoff.")
     if any(g["kickoff"] >= cutoff or not g["final"] for g in fixtures.values()):
         raise CoverageError("A required prior game has not reached a verified final state.")
-    return list(fixtures.values()), reconcile(path, fixtures, last_week), receipts
+    return (
+        list(fixtures.values()),
+        reconcile(path, fixtures, last_week, season=season),
+        receipts,
+    )

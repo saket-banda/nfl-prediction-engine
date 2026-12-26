@@ -1,7 +1,7 @@
 """Local Streamlit application for published prospective NFL odds and paper results."""
 
 import subprocess
-from datetime import UTC, datetime
+from datetime import datetime
 from itertools import accumulate
 from zoneinfo import ZoneInfo
 
@@ -12,12 +12,14 @@ from dashboard.data import (
     LABELS,
     PREFIX,
     WEEK17,
+    now_utc,
     preview_fixtures,
     read_dashboard,
     slate_games,
     versions_for,
 )
 from dashboard.market_performance import render_market_performance
+from dashboard.team_context import team_context
 
 from nfl_prediction_engine.market_evaluation import evaluate_market, summarize_paper
 
@@ -50,6 +52,12 @@ def choose_models(odds):
     return versions
 
 
+def probability_gap(game, arm):
+    model = game["probabilities"].get(arm)
+    market = game.get("market_probability")
+    return None if model is None or market is None else round(100 * (model - market), 1)
+
+
 def show_odds(games):
     st.dataframe(
         [
@@ -57,8 +65,10 @@ def show_odds(games):
                 "Matchup": f"{game['away_team']} at {game['home_team']}",
                 "Kickoff": eastern(game["kickoff_at"]),
                 "Model B": game["probabilities"].get("independent"),
-                "2026-only challenger": game["probabilities"].get("shadow"),
+                "Season-reset challenger": game["probabilities"].get("shadow"),
                 "Kalshi midpoint": game.get("market_probability"),
+                "Model B − Kalshi (pp)": probability_gap(game, "independent"),
+                "Challenger − Kalshi (pp)": probability_gap(game, "shadow"),
                 "YES bid": cents(game.get("yes_bid")),
                 "YES ask": cents(game.get("yes_ask")),
                 "Final (away–home)": (
@@ -72,7 +82,7 @@ def show_odds(games):
         hide_index=True,
         column_config={
             "Model B": PERCENT,
-            "2026-only challenger": PERCENT,
+            "Season-reset challenger": PERCENT,
             "Kalshi midpoint": PERCENT,
             "YES bid": CENTS,
             "YES ask": CENTS,
@@ -116,11 +126,13 @@ def show_paper(paper, all_paper, versions):
                 name=LABELS[arm],
             )
         st.subheader(LABELS[arm])
-        columns = st.columns(3)
+        columns = st.columns(4)
         columns[0].metric("Selections", stats["selections"])
         columns[1].metric("Settled", stats["settled"])
         value = f"${stats['net_pnl']:,.2f}" if stats["settled"] else "—"
         columns[2].metric("Net P&L after fees", value)
+        roc = stats["return_on_cost"]
+        columns[3].metric("Return on settled cost", f"{roc:.1%}" if roc is not None else "—")
         st.dataframe(
             [
                 {
@@ -158,7 +170,6 @@ def render_dashboard():
     st.button("Refresh")
     try:
         payload = read_dashboard()
-        preview = preview_fixtures()
     except (OSError, ValueError, subprocess.SubprocessError):
         st.error("The read-only dashboard could not load its data. Try Refresh.")
         return
@@ -169,6 +180,12 @@ def render_dashboard():
     odds = [row for row in payload["odds"] if (row["season"], row["week"]) == week]
     paper = [row for row in payload["paper"] if (row["season"], row["week"]) == week]
     versions = choose_models(odds)
+    preview = []
+    if week == WEEK17:
+        try:
+            preview = preview_fixtures()
+        except (OSError, ValueError, KeyError):
+            st.warning("The Week 17 fixture preview could not be verified.")
     try:
         games = slate_games(preview if week == WEEK17 else [], odds, versions)
         cutoffs = {datetime.fromisoformat(game["cutoff_at"]) for game in games}
@@ -187,7 +204,7 @@ def render_dashboard():
     if not odds:
         st.info(
             "Awaiting the Week 17 cutoff capture."
-            if datetime.now(UTC) < cutoff
+            if now_utc() < cutoff
             else "A verified cutoff capture has not been published."
         )
     else:
@@ -195,8 +212,8 @@ def render_dashboard():
         st.caption(
             f"{paired} of {len(games)} games with both model forecasts and a Kalshi quote"
         )
-    odds_tab, paper_tab, performance_tab = st.tabs(
-        ["Odds", "Paper results", "Market performance"]
+    odds_tab, paper_tab, performance_tab, teams_tab, research_tab = st.tabs(
+        ["Odds", "Paper results", "Market performance", "Team context", "Research"]
     )
     with odds_tab:
         if games:
@@ -226,6 +243,66 @@ def render_dashboard():
             st.info("Both models and the matching Kalshi quotes are required for comparison.")
         else:
             render_market_performance(st, go, evaluation, labels=LABELS)
+
+    with teams_tab:
+        show_team_context(team_context(payload["odds"], *week, cutoff.isoformat()), games)
+    with research_tab:
+        show_research()
+
+
+def show_team_context(rows, games):
+    st.caption(
+        "Published finals from earlier weeks of this season, recorded before the selected "
+        "cutoff. Recent point margin uses up to eight visible games. Coverage can be partial."
+    )
+    if not rows:
+        st.info("No earlier published finals were available at this cutoff.")
+        return
+    by_team = {row["Team"]: row for row in rows}
+    st.subheader("Matchup form")
+    st.dataframe(
+        [
+            {"Matchup": f"{game['away_team']} at {game['home_team']}"}
+            | {
+                f"{name} recent point margin": by_team.get(game[f"{side}_team"], {}).get(
+                    "Recent point margin per game"
+                )
+                for side, name in (("away", "Away"), ("home", "Home"))
+            }
+            for game in games
+        ],
+        hide_index=True,
+    )
+    st.subheader("Team ranking by recent point margin")
+    st.dataframe(rows, hide_index=True)
+
+
+def show_research():
+    st.subheader("A06 development results")
+    st.caption(
+        "Revised-data comparison on 1,839 forecasts from 2017–2023. Accuracy uses 1,832 "
+        "decided games. Prospective market performance appears on its own tab."
+    )
+    st.dataframe(
+        [
+            {"Forecast": name, "Log loss": loss, "Brier score": brier, "Accuracy": accuracy}
+            for name, loss, brier, accuracy in (
+                ("Training home-win rate", 0.690190, 0.248518, 0.5453),
+                ("Model B", 0.646564, 0.227360, 0.6234),
+                ("Dynamic scoring screen", 0.640074, 0.224175, 0.6408),
+            )
+        ],
+        column_config={"Accuracy": PERCENT},
+        hide_index=True,
+    )
+    st.caption(
+        "The 2022–2023 subset favored Model B. The live challenger is a separately "
+        "versioned season-reset fit."
+    )
+    st.markdown(
+        "[Reproducibility report](https://github.com/saket-banda/nfl-prediction-engine/"
+        "blob/codex/phase-2h-pipeline-review/docs/REPRODUCIBILITY_REPORT.md)"
+    )
 
 
 st.set_page_config(page_title="NFL odds dashboard", layout="wide")

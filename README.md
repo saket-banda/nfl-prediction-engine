@@ -24,7 +24,11 @@ and a timely market capture. The existing Supabase project receives the
 batch even when the Mac is asleep.
 The [local read-only dashboard](dashboard/README.md) shows the Week 17
 fixtures and will display published odds, hypothetical paper results,
-and weekly and cumulative performance for matched decided games.
+and weekly and cumulative performance for matched decided games. The
+release candidate includes earlier published team form and a separate
+A06 research summary. See the [dashboard deployment and test guide](dashboard/README.md).
+The [recurring workflow candidate](ops/README.md) is staged for use after a
+verified Week 17 closeout, with separate credentials and a reviewed slate plan.
 See the [prospective run record](docs/PROSPECTIVE_SLATE.md).
 
 Before renewed optimization, the owner selected Model B and deferred
@@ -321,16 +325,18 @@ records. It includes rerun commands and the pending Week 17 evidence.
 | [src/nfl_prediction_engine](src/nfl_prediction_engine/) | Python configuration, audits, reconciliation and local snapshots |
 | [config](config/) and [pyproject.toml](pyproject.toml) | Draft study choices, Python packaging and development tool pins |
 | [tests](tests/) | Offline tests of source boundaries, schemas, joins, time windows, configuration and Git safeguards |
-| [databricks](databricks/) and [sql](sql/) | Local SQLite schemas and planned Databricks jobs and Supabase migrations |
-| [dashboard](dashboard/) | Planned read-only Streamlit application |
+| [sql](sql/) and [supabase](supabase/) | Local SQLite schemas and hosted market database SQL |
+| [databricks](databricks/) | Reserved for future job integration |
+| [dashboard](dashboard/) | Read-only Streamlit application and release instructions |
+| [ops](ops/) | Post-pilot recurring publication workflow and activation procedure |
 | [scripts](scripts/) and [.githooks](.githooks/) | Environment diagnostics and local Git safeguards |
 | [docs](docs/) | Study proposals, sources, architecture and experiment history |
 | [AGENTS.md](AGENTS.md) | Working agreements and milestone checklist |
 
 Keep credentials out of code and logs. [.env.example](.env.example) reserves
-names for later integrations. Tests require blank placeholders. The application
-does not load secrets or call a cloud service. Store future development values
-in an ignored `.env` or a managed secret store. Keep server keys out of the UI.
+names for later integrations. Tests require blank placeholders. The dashboard connects through a scoped server-side PostgreSQL service.
+Keep database credentials in ignored local files or a managed secret store.
+Scheduled publisher credentials stay separate from the dashboard reader.
 Keep datasets in ignored `data/` and generated output in `artifacts/` locally.
 
 ## Private study material

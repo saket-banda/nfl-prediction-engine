@@ -289,3 +289,10 @@ settings and three logistic penalties are selected on preceding inner
 seasons. The 2024–2025 holdout stays sealed. The
 [market protocol](MARKET_BENCHMARK.md) defines a separate matched cohort
 with prospective time-aligned quotes and paper-only tracking.
+
+
+The recurring publication workstream preserves the frozen prospective arms
+and the same game, cutoff and market-quote requirements. Weeks without
+verified same-season lookback or a timely full-slate capture remain gaps.
+The dashboard's team context summarizes previously published finals and
+has no role in inference, strategy selection or model promotion.

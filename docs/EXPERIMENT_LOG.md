@@ -1021,3 +1021,22 @@ dynamic-scoring policies using the read-only A06 result database. All
 with the original reports. The original fit seal digest matched.
 This checkpoint used saved forecasts and ran no new fits. Week 17
 and both reserved seasons contributed no results to the draft.
+
+
+### Dashboard release candidate and recurring publication preparation
+
+Ran the dashboard through pending and missed capture, complete and incomplete
+paired odds, quote disagreement, pending and completed paper settlement,
+multiweek performance and read failure. A disposable PostgreSQL rehearsal
+applied the migrations and used the actual read views in Streamlit. The
+fixture showed a 0.55 midpoint and $0.42 after the recorded 0.56 entry and
+0.02 fee. The hosted reader connected over verified TLS, could query both
+views and had zero pre-cutoff rows. The dashboard login had no raw forecast
+or archive access, and the anonymous role lacked schema access.
+
+The separate recurring candidate reuses the frozen models and paper strategy.
+Tests exercised plan digest and cutoff enforcement, archive retries and
+conflicts, and the block on generating a late capture. The dummy settlement
+fixtures checked that a missing exchange payout leaves a slate pending.
+The candidate workflow and archive are staged. The Week 17 scheduler and
+frozen artifacts remain pinned. Neither reserved season was accessed.

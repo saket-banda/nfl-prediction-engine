@@ -200,6 +200,22 @@ read-only [dashboard](../dashboard/README.md) has synthetic evidence for
 matched display and performance trends. There were no retained
 rehearsal predictions, quotes or paper results.
 
+The dashboard release candidate was exercised using synthetic fixtures for
+pre-cutoff and missed capture states, paired publication, incomplete pairs,
+pending and completed paper settlement, mismatched quotes and read failures.
+A disposable PostgreSQL instance applied the checked-in market migrations.
+Streamlit read the real SQL projections and showed a synthetic midpoint
+of 0.55 and a settled hypothetical net result of 0.42 after a 0.56 entry
+and 0.02 fee. The existing hosted reader also passed its scoped read
+against the empty pre-cutoff views. These are engineering checks with
+synthetic outcomes where applicable. See the [dashboard guide](../dashboard/README.md).
+
+The [recurring schedule candidate](../ops/README.md) preserves the existing
+24-hour cutoff and both frozen model files. It remains staged pending Week
+17 closeout, the next verified slate and a hosted rehearsal with its own
+publisher. Early-season coverage requires an agreed policy when the
+verified same-season lookback is insufficient.
+
 **Week 17 remains pending.** The deadline is 2026-12-31 01:15 UTC
 (December 30, 8:15 p.m. ET). The separate challenger fit uses season-reset
 features, with live ratings derived from 2026 games only. The historic

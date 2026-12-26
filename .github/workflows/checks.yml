@@ -18,3 +18,9 @@ jobs:
       - run: python -m venv .venv
       - run: make install
       - run: make check
+
+      - run: python -m venv dashboard/.venv
+      - run: dashboard/.venv/bin/python -m pip install -e '.[dev,dashboard]'
+      - run: .venv/bin/python -m ruff check dashboard
+      - run: .venv/bin/python -m ruff format --check dashboard
+      - run: make dashboard-check

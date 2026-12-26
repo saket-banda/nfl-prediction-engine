@@ -198,3 +198,11 @@ have been verified and the Phase 7 closeout is on GitHub.
 > 2024–2025 sealed, preserve the 24-hour cutoff, use paper-only tracking,
 > and check with me before adding costs. Keep the current engine
 > operational and preserve the published evidence.
+
+
+## Recurring operation after closeout
+
+Ongoing automated weekly forecasts are a product requirement. The
+[recurring workflow candidate](../ops/README.md) is staged outside the
+active workflow directory. Its role and archive are separate from Week 17.
+Use the verified pilot closeout before enabling the default-branch schedule.
