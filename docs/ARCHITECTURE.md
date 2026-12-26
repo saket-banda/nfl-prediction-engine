@@ -1,5 +1,8 @@
 # System architecture
 
+The [Phase 9 reproducibility draft](REPRODUCIBILITY_REPORT.md) connects
+the source locks, run ledgers and publication checks to the recorded results.
+
 **Phase 2 runs locally.** The package verifies a pinned schedule and 14
 development play files, then writes aggregate quality and weekly timing
 reports with Polars. An optional Python script calls base R to read dated
@@ -8,7 +11,7 @@ reads Git trees without retrieving raw game files. The [Phase 2C pilot](SOURCE_V
 separately verified six public pushes and examined three raw games.
 Neither check establishes complete season coverage. GitHub Actions runs
 offline checks using synthetic fixtures. Raw data stays in the ignored local
-cache. No Databricks or Supabase resources have been provisioned by this work.
+cache. The existing Supabase project hosts the private market schema.
 The [local SQLite pipeline](PIPELINE.md) stores the revised development
 snapshot in an input file and a separate result file. Both share the same
 snapshot ID. Forecast validation has a separate storage boundary.
@@ -29,6 +32,64 @@ The views leave the original A06 snapshot and replay ledger unchanged.
 The [expanded audit](PIPELINE_REVIEW.md) verifies each selected Git object
 and writes diagnostic CSVs locally. Only aggregate blocked assessments
 enter the evidence ledger. No comparison data enters a forecast batch.
+
+The [Phase 2H review](PIPELINE_REVIEW.md#phase-2h-pipeline-review)
+checks the selected outer calendar and its recent-period breakdown
+against the Option C timing views.
+The fold and timing exports use the same revised snapshot ID and
+compare game IDs via hashes. Result keys establish join coverage.
+Replay qualification requires separate publication evidence.
+
+Phase 3A builds [P01 candidate inputs](P01_CANDIDATES.md) locally over the
+verified A06 snapshot. It groups eligible plays by game, role, family and
+down, selects the eight most recent eligible games per franchise, and uses
+the separate result file for prior margins. Fitting joins use the later
+week for result eligibility and the source game's own deadline for the
+keyed feature row. Only coverage counts and errors leave the audit.
+
+The Phase 3 redundancy check reuses the chronological P01 feature builder.
+It compares unscaled inputs in the paired development windows and writes
+only aggregate correlations and distinct-value counts to the local
+artifact directory. The diagnostic has no target-label join or role in
+feature selection.
+
+Phase 4A reuses the Option C views and own-week feature keys. The
+selection code freezes one set of choices per outer season and policy.
+Each weekly fit builds its scaling and interaction products from the
+eligible training rows, then produces predictions on the common slate.
+Phase 4B verifies that flow using the actual L2 logistic learner and
+local SQLite run records on synthetic fixtures.
+
+### P01 run records
+
+`P01Run` takes a dedicated SQLite connection, a run ID and full Git
+revision, and a candidate snapshot with own-week features. Keep the
+database under ignored `artifacts/`. It stores the snapshot identity,
+runtime, dependency versions, grid and solver settings. The A06 snapshot
+identity resolves to the pinned source manifest.
+
+| Record | Scope and contents |
+| --- | --- |
+| Fold | Policy, season and week. Contains the common cutoff and targets, eligible fitting game IDs with their own feature cutoffs, and target subgroup fallbacks. |
+| Inner predictions | Policy, outer selection season, candidate and C. Stores all three inner seasons' predictions before joining evaluation scores for that trial. |
+| Annual selection | Policy and outer season. Stores the opener cutoff, chosen arm settings and every tested trial's pooled and seasonal losses. |
+| Outer predictions | Policy, outer season and week. Stores all four arms and the training-rate reference in one transaction. Arm predictions carry game ID and cutoff. |
+| Failures | Timestamped attempts with the failing operation, scope and error. |
+
+After reopening the database, weekly forecasting reads the recorded
+annual selection. An identical retry keeps the first timestamp. A
+different payload for an existing key fails, and the two policies must
+agree on the targets and cutoff for any week recorded by both. Inner
+evaluation labels stay in the source result store. See the
+[local schema](../sql/local/p01_runs.sql).
+
+The development runner loads verified A06 and reads outer predictions
+back from the ledger. It checks each arm and policy against the audited
+target keys and cutoffs, stores the verification manifest, then reads
+evaluation labels. The local MLflow database records one run per policy
+and arm, with the paired result summaries, annual choices and provenance
+as artifacts. The fold and prediction ledger stays next to the tracking
+database under the same ignored run directory.
 
 ## How data would move through the system
 
@@ -147,3 +208,108 @@ application roles. Give the Streamlit and Plotly dashboard read-only views
 that separate live forecasts from replays and expose pending results explicitly.
 Keep credentials in local or managed secret storage, outside Git, browser
 code and experiment logs.
+
+### Model B local slate workflow
+
+The baseline uses the same chronological A06 feature and result joins and
+annual B penalty selection as P01. Each week exports a JSON model with
+feature order, training-only scaler, coefficients, intercept, code and
+snapshot identifiers, selection evidence, and eligible training-key hash.
+The scorer reloads the artifact and requires an exact match to its pinned
+weekly slate and cutoff. JSON avoids loading executable model state.
+
+The forecast record contains game IDs, teams, scheduled kickoffs,
+home-win probabilities and picks, with one model version, historical
+cutoff and actual UTC generation time for the batch. Each complete record
+is published atomically, and an exact retry preserves the original record.
+Artifacts sit under ignored local storage. The entry point covers revised
+A06 development slates. A separate verified input adapter and prospective
+capture workflow are required before recording a live forecast.
+
+### Restricted final evaluation
+
+The final workflow uses separate A06 fit, restricted intake, forecast and
+scoring stages. The fixed fit is sealed before restricted intake. The
+forecast adapter reads one policy and slate's eligible history and verifies
+the pinned target calendar independently of the fit. Scoring can read
+evaluation labels after both seasons and policies have a complete sealed
+forecast ledger. The [restricted pipeline plan](P01_RESTRICTED_PIPELINE.md)
+defines the local stores, provenance, gates and retry rules.
+The A06 freeze runner and synthetic control checks are local. Restricted
+source intake, forecast orchestration and outcome scoring are later stages.
+
+### Elo benchmark records
+
+The retrospective runner rebuilds weekly Elo ratings using the approved
+A06 timing history and the separate result store. It saves eligible
+game IDs, season-opening tie-rate inputs, inner forecasts and annual
+selections under ignored local storage. It persists matched outer
+forecasts before the evaluation join. Frozen Model B and P01 reference
+records are read-only comparators. MLflow links the paired summary to
+the snapshot and execution revision.
+
+### Recency-weighted team form records
+
+The recency runner uses the B history builder and grouped A06 plays.
+It changes only the weight assigned to each of the eight eligible games
+when aggregating point margin, yards and play counts. It saves ordered
+history hashes for both half-lives alongside the unweighted hash and
+matches each fitting fold to the frozen B keys and own-week cutoffs.
+Inner predictions, annual selections and paired outer forecasts are
+separate local records. Elo and recency use the same frozen comparator
+verification and paired score calculation.
+
+### Opponent-adjusted team form records
+
+The opponent-adjustment runner reuses B's focal histories and verifies
+each secondary history at the prior matchup's own weekly cutoff.
+Source game IDs, opponent franchise IDs, ordered history keys and
+shrunken strengths are saved separately from the outer predictions.
+The recency and opponent-adjustment runners share the chronological L2
+fold verification, annual selection and paired scoring workflow.
+
+### Dynamic scoring
+
+The challenger derives expected team scores at each feature row's own
+cutoff from time-weighted league scoring history. Weekly logistic fitting
+uses the same audited join as B and selects rating decay and logistic
+regularization using prior seasons only. The primary and lagged paired
+runs store separate provenance and forecast evidence. The existing Model B
+artifact and slate scorer remain the operational baseline.
+
+### Market benchmark
+
+A read-only Kalshi adapter records exact receipts and reviewed contract
+identity, with minute bars for historical analysis and order books for
+prospective use. Supabase stores immutable forecasts, game and contract
+keys, snapshots, paper decisions and revisioned settlements in the
+private `nfl_market` schema. The paired and paper-result views supply
+the dashboard's read path. The Week 17 GitHub-hosted runner reconciles season-scoped score and
+play receipts, runs the two frozen models, captures books and archives
+the exact private payload before publishing with an expiring scoped role.
+The local Streamlit dashboard uses a different TLS login and can read
+only the two prospective dashboard views in the market schema. The
+views restrict the season range and model families. The dashboard
+combines results at identical game and cutoff keys and keeps paper
+decisions grouped by strategy and model version.
+See the [prospective run record](PROSPECTIVE_SLATE.md) and
+[dashboard guide](../dashboard/README.md).
+
+
+### Dashboard release and recurring publication
+
+Streamlit reads the two prospective views through the dedicated TLS
+reader. Its A06 summary comes from the verified development report.
+Team context groups earlier published finals by game and filters visible
+result receipts strictly before the selected cutoff. It shows point margin
+with sample sizes from the visible cohort. The model reads a larger
+completion-verified history and its prognoses retain their own evidence.
+
+The recurring candidate keeps the same paper-only model identities and
+market tables. A reviewed plan digest binds one regular-season slate,
+its fixture revision, cutoff and winner-strike identities. A separate
+publisher archives the sealed batch, exact source receipts and quote or
+settlement evidence before publishing the tables. Exact retries restore
+the archive and conflicting retries stop. The [activation procedure](../ops/README.md)
+keeps the default-branch schedule disabled through verified Week 17
+closeout and documents early-season coverage and credential isolation.

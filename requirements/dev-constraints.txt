@@ -1,6 +1,11 @@
-# Indirect dependencies of pytest on the reference macOS and Linux environment.
+# Indirect dependencies of pytest and the P01 learner in the reference environment.
 # Direct tool versions live in pyproject.toml.
 iniconfig==2.3.1
 packaging==26.4
 pluggy==1.7.0
 Pygments==2.21.0
+cloudpickle==3.1.3
+joblib==1.6.0
+numpy==2.5.5
+scipy==1.18.1
+threadpoolctl==3.8.0

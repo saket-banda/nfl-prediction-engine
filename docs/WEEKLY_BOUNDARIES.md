@@ -52,6 +52,33 @@ independent evaluations. The earlier window covers more seasons and rule
 environments. The shorter one emphasizes recent games and offers fewer
 weekly comparisons. Neither implies a choice of final holdout.
 
+### Phase 2H calendar cross-check
+
+Run `make fold-audit` and `make timing-audit` on the pinned A06 snapshot.
+Match `weekly_boundaries.csv` and each policy in `retrospective_timing.csv`
+by season and week. Check the study, snapshot, deadline, target count and
+target-key hash. Compare the timing fitting-candidate count and hash with
+the post-warm-up fields for the primary policy and the one-week gap fields
+for sensitivity. Confirm that both policies keep identical history and
+candidate memberships at Week 1.
+
+In A14, all 241 weeks matched under both policies, including identical
+memberships at all 14 season openers. The three preceding inner blocks
+fell before their respective outer selection deadline for both candidates.
+
+| Outer development years | Weeks | Targets | Weeks with a change in history | Withheld history links | Withheld fitting links |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2017–2023 | 122 | 1,839 | 115 | 1,727 | 1,727 |
+| 2022–2023 | 36 | 543 | 34 | 511 | 511 |
+
+A withheld link counts one earlier game paired with one target week.
+These counts describe the candidate join boundaries. Actual feature and
+fitting eligibility still depend on the approved protocol.
+The owner selected 2017–2023 for primary development evaluation and
+2022–2023 as a breakdown of the same models' predictions for each policy.
+Both calendar examples remain in the audit output to preserve the
+rehearsal.
+
 Inspect `artifacts/weekly_boundaries.csv` for UTC deadlines, counts and
 SHA-256 hashes of sorted game IDs by role. `artifacts/draft_folds.csv`
 lists the proposed inner and outer boundaries. The hashes permit comparison

@@ -1,9 +1,9 @@
 PYTHON ?= .venv/bin/python
 .DEFAULT_GOAL := check
 
-.PHONY: install doctor check test privacy
+.PHONY: install doctor check test privacy dashboard-check
 install:
-	$(PYTHON) -m pip install -c requirements/dev-constraints.txt -e '.[dev,audit]'
+	$(PYTHON) -m pip install -c requirements/dev-constraints.txt -e '.[dev,audit,model]'
 
 doctor:
 	$(PYTHON) scripts/check_environment.py
@@ -17,6 +17,9 @@ check: privacy
 
 test:
 	$(PYTHON) -m pytest -q
+
+dashboard-check:
+	dashboard/.venv/bin/python -m pytest -q tests/test_dashboard_app.py tests/test_dashboard_data.py tests/test_market_benchmark.py
 
 privacy:
 	$(PYTHON) scripts/check_privacy.py
@@ -87,3 +90,11 @@ parser-fetch:
 
 parser-review:
 	$(PYTHON) -m nfl_prediction_engine.parser_review
+
+.PHONY: p01-audit
+p01-audit:
+	$(PYTHON) -m nfl_prediction_engine.p01
+
+.PHONY: p01-redundancy
+p01-redundancy:
+	$(PYTHON) -m nfl_prediction_engine.p01_redundancy

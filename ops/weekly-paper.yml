@@ -1,0 +1,79 @@
+# Installation candidate. Copy to .github/workflows/ after the Week 17 closeout.
+name: NFL recurring paper forecasts
+
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      slate:
+        description: 'Reviewed slate for recovery, YYYY-WW'
+        required: true
+        type: string
+      action:
+        description: 'Rehearse or run one eligible step for the reviewed slate'
+        required: true
+        type: choice
+        options: [rehearse, capture, publish, settle]
+
+permissions:
+  contents: read
+
+jobs:
+  weekly:
+    if: vars.NFL_WEEKLY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    concurrency:
+      group: nfl-recurring-paper
+      cancel-in-progress: false
+    env:
+      NFL_WEEKLY_SLATE: ${{ inputs.slate }}
+      NFL_WEEKLY_ACTION: ${{ inputs.action }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - id: plan
+        name: Check reviewed slate windows
+        env:
+          NFL_WEEKLY_PLANS: ${{ secrets.NFL_WEEKLY_PLANS }}
+        run: PYTHONPATH=src python -m nfl_prediction_engine.weekly_plan >> "$GITHUB_OUTPUT"
+      - if: steps.plan.outputs.due == 'true'
+        name: Install runner and provision the scoped connection
+        env:
+          NFL_WEEKLY_DB_HOST: ${{ vars.NFL_WEEKLY_DB_HOST }}
+          NFL_WEEKLY_DB_USER: ${{ vars.NFL_WEEKLY_DB_USER }}
+          NFL_WEEKLY_DB_PASSWORD: ${{ secrets.NFL_WEEKLY_DB_PASSWORD }}
+          NFL_WEEKLY_CA: ${{ secrets.NFL_WEEKLY_CA }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v psql >/dev/null
+          python -m pip --disable-pip-version-check install -c requirements/dev-constraints.txt -e '.[audit,model]'
+          umask 077
+          mkdir -p "$RUNNER_TEMP/nfl-weekly-db"
+          config="$RUNNER_TEMP/nfl-weekly-db"
+          [[ "$NFL_WEEKLY_DB_HOST" =~ ^[A-Za-z0-9.-]+$ ]]
+          [[ "$NFL_WEEKLY_DB_USER" =~ ^nfl_weekly_publisher(\.[a-z0-9]+)?$ ]]
+          [[ "$NFL_WEEKLY_DB_PASSWORD" =~ ^[A-Za-z0-9_-]{32,80}$ ]]
+          printf '[nfl-weekly]\nhost=%s\nport=5432\ndbname=postgres\nuser=%s\nsslmode=verify-full\nconnect_timeout=10\n' \
+            "$NFL_WEEKLY_DB_HOST" "$NFL_WEEKLY_DB_USER" > "$config/service.conf"
+          printf '%s:5432:postgres:%s:%s\n' "$NFL_WEEKLY_DB_HOST" \
+            "$NFL_WEEKLY_DB_USER" "$NFL_WEEKLY_DB_PASSWORD" > "$config/pgpass"
+          printf '%s\n' "$NFL_WEEKLY_CA" > "$config/root.crt"
+          {
+            printf 'PGSERVICEFILE=%s\n' "$config/service.conf"
+            printf 'PGPASSFILE=%s\n' "$config/pgpass"
+            printf 'PGSSLROOTCERT=%s\n' "$config/root.crt"
+            printf 'PGSSLMODE=verify-full\n'
+          } >> "$GITHUB_ENV"
+      - if: steps.plan.outputs.due == 'true'
+        name: Capture, publish or settle paper forecasts
+        env:
+          NFL_WEEKLY_PLANS: ${{ secrets.NFL_WEEKLY_PLANS }}
+          NFL_WEEKLY_MODELS: ${{ secrets.NFL_WEEKLY_MODELS }}
+        run: python -m nfl_prediction_engine.weekly_publication

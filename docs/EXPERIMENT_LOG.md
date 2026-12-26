@@ -253,3 +253,790 @@ with five unsupported games. The [per-week review](PIPELINE_REVIEW.md#phase-2g-p
 records remaining coverage gaps. Two offline runs produced identical CSV
 hashes. No parser changes followed inspection. No fitting, prediction,
 model comparison, MLflow run or change to replay eligibility.
+
+## A14 · Phase 2H calendar and pipeline review · 2026-12-23 UTC
+
+Starting at `0103799`, ran `make audit`, `make ingest`,
+`make verify-ingest`, `make fold-audit` and `make timing-audit` on the
+verified cache. On the existing A06 snapshot, matched study, snapshot,
+UTC deadlines, target membership and candidate fitting membership across
+all 241 weeks for both timing policies. The prior-season history stayed
+identical at all 14 Week 1 deadlines. Both outer calendar examples
+reconciled to their weekly keys and preceding inner blocks. See the
+[key cross-check](WEEKLY_BOUNDARIES.md#phase-2h-calendar-cross-check).
+
+Re-ran `make validation-audit`, `make coverage-audit` and
+`make parser-review`. The baseline replay checks stayed blocked in all
+three weeks. A11 reproduced 19/45 exact matches and A13 reproduced 24/29
+exact matches on its preselected new games. The
+[closing review](PIPELINE_REVIEW.md#phase-2h-pipeline-review) records
+unconfirmed histories and scope by source. These are coverage findings.
+`make check` passed 217 tests and 15 subtests.
+
+The owner confirmed Option C, selected 2017–2023 for the primary
+retrospective development evaluation and 2022–2023 as a breakdown of
+the same predictions, and deferred broader raw collection. Both approvals
+remain pending. There was no holdout access, model fit, performance
+measurement or MLflow run.
+
+## P01 · 2026-12-23 · Revised development protocol for approval
+
+The owner approved the retrospective pipeline at `0e7c20b` for local
+revised-data development and selected P01 as the first experiment. The
+[revised protocol](RESEARCH_DESIGN.md) is proposed for separate
+methodology approval.
+
+| Item | Proposed rule |
+| --- | --- |
+| Hypothesis and controls | The combination of situational features and matchup products lowers paired game log loss relative to broad team form. Use B, H, M and HM under L2 logistic regression. Include a training home-win-rate reference. |
+| Target and data | Designated home win, with ties coded zero, on the pinned A06 regular-season snapshot. Include neutral site. Use eight eligible games per team for point margin and pass/run efficiency. Omit rest. |
+| Calendar and timing | 2010 warm-up, fitting labels from 2011, outer evaluation in 2017–2023, and 2022–2023 as a breakdown of those predictions. One UTC deadline 24 hours before the weekly opener. Apply both Option C policies as specified. |
+| Selection and fitting | Three preceding inner seasons, three L2 settings, at most three hierarchical group comparisons and four fixed matchup products. Freeze features and penalties annually and fit coefficients and scaling weekly on eligible earlier rows. |
+| Coverage and scoring | Match evaluation game keys across arms and policies. Pause on missing core inputs or forecasts. Paired game-weighted log loss is primary, with game pairs kept together in a season-stratified week-block bootstrap. Report Brier score and calibration as diagnostics. |
+| Adoption and holdout | Compare development results with a threshold of 0.005 log-loss units per game. The proposed adoption rule uses the upper interval endpoint on a separately approved locked final evaluation. Keep 2024–2025 sealed. |
+
+During the pre-approval review, a read-only fixture key check counted
+3,375 target games from 2011–2023. Both teams had at least eight eligible
+prior games at every target under either Option C policy. This check
+used neither scores nor play-level values. Feature-value coverage and
+training-join cardinality still need checks when those steps are built.
+No execution, model runs or performance evidence accompany this plan.
+
+## P01 · 2026-12-23 · Owner methodology approval
+
+The owner explicitly approved the P01 retrospective development
+methodology at `f3da676`. The local revised-data pipeline approval
+references `0e7c20b`. Phase 3 can begin with the candidate register,
+feature coverage and chronological join checks under the approved
+protocol. Final evaluation and deployment scope still require separate
+review. The 2024–2025 seasons remain sealed. No model run occurred.
+
+## P01 · 2026-12-23 · Phase 3A coverage and chronological joins
+
+Verified the Phase 3 GitHub handoff at `93c6ea0`, the revised pipeline
+approval at `0e7c20b` and methodology approval at `f3da676`. Recorded
+the [candidate register](P01_CANDIDATES.md) and ran `make p01-audit` on
+the verified A06 snapshot. Each Option C policy returned 3,375 complete
+feature rows across 2011–2023, including all 1,839 outer targets and 543
+keys in the recent-period subset. There were zero subgroup fallbacks.
+The audit checked 376,020 primary and 372,853 sensitivity fitting links
+using each game's own feature deadline. Counts describe links across
+weekly windows and can include the same game many times.
+
+The first run of the synthetic duplicate-key case recreated a temporary
+view as a persistent view and failed before exercising the duplicate
+check. Recreating it in the temporary schema let the test exercise the
+intended guard. The synthetic join tests also cover the postponed kickoff
+at the deadline, missing labels and history, franchise-relative margins,
+pooled rates, subgroup fallback and a feature supplied under the wrong
+deadline.
+
+The audit CSVs matched byte for byte on retry. `make verify-ingest`,
+`make fold-audit` and `make timing-audit` passed on the pinned cache.
+`make check` passed 223 tests and 15 subtests.
+
+The audit used revised prior scores for margins and read fitting labels
+for join checks. It did not fit scaling, select candidates, create
+forecasts, analyze outcomes, measure performance or start an MLflow run.
+Both reserved seasons stayed sealed. Phase 3 exploration continues with
+candidate redundancy and baseline rationale.
+
+## P01 · 2026-12-23 · Phase 3B redundancy and baseline rationale
+
+Starting at `79a7a4c`, ran `make p01-redundancy` on verified A06. Used
+the same 1,839 outer feature keys for each Option C policy and took the
+543 recent keys from those rows. Counted distinct values and computed
+351 signed Pearson correlations among the 27 unscaled inputs for each
+pooled window and each individual season, separately by policy.
+The 0.90 absolute-correlation flag is descriptive. No column was
+constant and no pair reached the flag in any of the checked windows.
+The strongest pooled correlations were between passing offense and
+point margin. The strongest absolute correlation involving an H
+contrast was about 0.114 in either policy across 2017–2023 and about
+0.298 primary and 0.306 sensitivity in the recent subset.
+
+The [candidate register](P01_CANDIDATES.md#redundancy-and-baseline-rationale)
+documents what the B learner and the training-rate reference control
+for. The diagnostic used eligible prior scores for margin and did
+not join target labels. No features were pruned. No fold scaling,
+interaction products, fitting, prediction, scoring, MLflow run or
+holdout access occurred. The audit is descriptive and does not measure
+the gain from adding a feature. Phase 3 exploration is complete.
+
+`make check` passed 225 tests and 15 subtests. `make audit` passed on the
+pinned source cache. `make p01-audit` and `make p01-redundancy` reproduced
+both coverage CSVs and both redundancy CSVs byte for byte.
+
+## P01 · 2026-12-23 · Phase 4A synthetic selection and fitting
+
+Verified GitHub branch tip `03c92b9` and checked the recorded pipeline and
+methodology approval revisions. Built on the existing local selection
+draft. Exercised the three-season inner selection and weekly refits with
+an injected deterministic learner and in-memory synthetic fixtures and
+scores. Each trial fixes its inner predictions before scoring them for
+selection. An earlier validation game's label can enter a later weekly
+fit only through the existing Option C views.
+
+Nine synthetic cases cover the pooled per-game loss calculation, the
+regularization tie-break, a hierarchy tie, a pooled improvement in only
+one season, parent and child decisions, fold-local population scaling,
+constant columns, the neutral-site flag and the four fixed products.
+The weekly checks cover shared targets and deadlines, frozen settings,
+Week 1 carryover, the sensitivity gap, a kickoff exactly at a cutoff,
+missing target features and reserved-season rejection. The first test
+run exposed incorrect test expectations for trial counts, sorted labels
+and the neutral-site position in the design vector. Those expectations
+were corrected and the cases rerun.
+
+`make check` passed 234 tests and 15 subtests. `make fold-audit` and
+`make timing-audit` passed on the pinned cache. They confirmed 122 outer
+weeks with 1,839 targets, including 36 recent weeks with 543 targets,
+and matched the Option C boundary counts without reading scores.
+
+No A06 model was fit, no MLflow run started and no holdout data was
+accessed. The real L2 logistic learner, durable fold and prediction
+records, and the development comparison are pending.
+
+## P01 · 2026-12-23 · Phase 4B learner and durable run records
+
+Verified the Phase 4A base at GitHub revision `57c11b9`. Implemented
+scikit-learn 1.8.0 binary L2 logistic regression with an intercept and
+the approved inverse-strength grid `C = 0.01, 0.1, 1`. The L-BFGS solver
+uses a fixed tolerance and iteration limit. A convergence warning
+fails the fit. No random seed is needed by this solver. Synthetic cases
+checked the penalized first-order condition at all three strengths and
+recovered the class prevalence in an intercept-only fit.
+
+Verified that a separate SQLite connection could read complete inner
+trial predictions before the last evaluation label was opened. A reopened
+run used the stored annual selection to forecast the weekly slate.
+Synthetic checks covered both Option C windows, durable own-week keys,
+identical retry timestamps, failed selection recovery, conflicting
+forecasts, changed run metadata, paired target mismatches and reserved
+season rejection. During verification, the append-only test left a
+failed write transaction open. Wrapping that test write in a transaction
+context allowed the following metadata test to reach its intended check.
+
+`make install`, `make doctor` and `make check` passed. The full suite
+passed 241 tests and 15 subtests. `make ingest` and `make verify-ingest`
+confirmed the existing A06 snapshot. `make fold-audit` and
+`make timing-audit` reconfirmed the pinned calendar, including 1,839
+outer targets and the 543-game recent subset. All fitted probabilities
+in this checkpoint used synthetic data. No A06 fit, MLflow run, outer
+scoring or holdout access occurred.
+
+## P01 · 2026-12-23 · Planned A06 development execution
+
+Use the P01 approvals at `0e7c20b` and `f3da676` and the verified
+Phase 4B base `fd3c4ed`. Test whether HM lowers paired per-game log
+loss against B in Option C primary. The comparison uses the earlier-week
+lag as a sensitivity test, the same targets for every arm, annual
+L2 selection on three preceding seasons, and weekly expanding refits.
+Use the pinned A06 schedule, with one UTC cutoff 24 hours before the
+weekly opener. The 2022–2023 results are a subset of the 2017–2023
+predictions. Keep 2024–2025 sealed.
+
+Check all persisted prediction keys and cutoffs against the audited
+outer calendar before evaluating. Use the registered grid and group
+budget. Report paired log-loss differences, Brier scores, five calibration
+bands and the circular season-stratified week bootstrap with 10,000
+draws and seed 42. Use the 0.005 natural-log-unit threshold for context.
+Report the other arm contrasts as exploratory. Keep the adoption rule
+for a separate final evaluation. Track each policy and arm in local
+MLflow and preserve the run ledger and aggregate evidence in ignored
+local storage. Execution status and run IDs will be appended after the run.
+
+## P01 · 2026-12-23 · A06 development results
+
+Ran `p01-a06-development-01` at Git revision
+`e5e99136b27f467a6a83fea20b7cc29683e44441` from 06:11:35 to 06:15:02 UTC.
+The snapshot was
+`a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Used the pinned L2 learner with one BLAS thread and local MLflow 3.19.0.
+The local directory `artifacts/p01/p01-a06-development-01/` holds the
+source manifest, dependency versions, SQLite prediction ledger, annual
+selections, aggregate results and MLflow tracking database.
+
+Before outer scoring, the runner verified that all five arms in both
+policies had the same game IDs and cutoffs as the 122 audited weeks.
+The recent slice reused 543 of the 1,839 predictions per arm and policy.
+Independent checks matched all 346 recorded folds to the timing audit's
+target and fitting key hashes and recalculated the primary contrast for
+both periods and policies. There were no recorded fitting failures or
+target subgroup fallbacks. `make fold-audit` and `make timing-audit` passed.
+
+| Policy and period | Games | B log loss | HM log loss | HM minus B | 95% interval, three-week blocks |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Primary, 2017–2023 | 1,839 | 0.646564 | 0.649480 | +0.002916 | [+0.000684, +0.005161] |
+| Sensitivity, 2017–2023 | 1,839 | 0.649001 | 0.651882 | +0.002881 | [+0.000348, +0.005470] |
+| Primary, 2022–2023 | 543 | 0.649004 | 0.653025 | +0.004021 | [+0.001518, +0.006564] |
+| Sensitivity, 2022–2023 | 543 | 0.648604 | 0.654357 | +0.005752 | [+0.002751, +0.009090] |
+
+Positive differences favor B. Both two- and four-week block intervals
+also favored B in each window. B had the lowest pooled log loss and
+Brier score among the five arms under either policy. On the primary
+policy, the pooled exploratory H-minus-B and M-minus-B contrasts were
++0.001601 and +0.001297. The hierarchy kept early-down passing for 2018
+and 2019 under both policies, and early-down rushing for primary 2021
+and sensitivity 2017. No first-down child passed. In 2022–2023, H
+equaled B and HM equaled M under both policies.
+
+The run gives no development evidence of the prespecified 0.005 log-loss
+improvement for HM. The block intervals condition on the forecasts and
+the revised development calendar. Keep the 2024–2025 holdout sealed
+and leave final evaluation and adoption for separate review.
+
+| Policy | B | H | M | HM | Reference |
+| --- | --- | --- | --- | --- | --- |
+| Primary | `c0f2b73dddc3400fa5354067860ab27a` | `e8a7d631bd8f481d800a0690eb1fbb15` | `1a157d684bc9489da08235c331e8cf87` | `695c2a8c13604f80a6fbe64cfa0e23a0` | `ba010ac275044c40af003f5287383efe` |
+| Sensitivity | `a14abdc02976401da8349ebe5d966d4c` | `e9faddd271ca4da583cfa2296990559e` | `ab4a03edf1d84c6d862e2d5dbfc34c35` | `d878dd6ef2f24fc3aae2b0c9bc2a2757` | `3978381517a7471cb08027070be00a7e` |
+
+All 10 MLflow runs finished. The tracking API confirmed their revision
+and snapshot tags, metrics and four registered artifacts per run. No
+holdout, replay or live evaluation ran.
+
+## P01 · 2026-12-23 · Owner decision and draft final evaluation
+
+After reviewing `167673d` and the season-level results, the owner asked
+to carry B forward, defer the follow-up comparison and draft the locked
+final evaluation for review. B led on pooled log loss and Brier score
+under both timing policies. The [draft protocol](P01_FINAL_EVALUATION.md)
+proposes a fixed A06 fit, an A06 home-win-rate reference, and weekly
+updates to team form. Proposed approvals include cutoff-scoped use of
+earlier holdout scores for point-margin inputs and the B-minus-reference
+decision rule. No new fits, reserved-season access or final-methodology
+approval occurred.
+
+## Model B · Planned development engine rehearsal
+
+The owner redirected work toward an operational B baseline and focused
+challengers. Reuse the approved A06 retrospective pipeline and the approved
+P01 B inner selection and weekly fitting rules under Option C primary.
+The rehearsal checks packaging and forecast equivalence on the same 122
+outer weeks and 1,839 target games. It keeps 2024–2025 sealed.
+
+Require complete pinned slates, preserved fit identities and probabilities
+matching the existing primary B ledger within absolute tolerance 1e-12.
+Run the full calendar once after synthetic checks, with retries only to
+diagnose execution failures. Report pooled and recent-subset log loss,
+Brier score, five calibration bands, and winner accuracy among decided
+games. Assign exact 0.5 forecasts to the designated home team for the pick.
+Count ties separately and keep ties as non-home-wins in probability scores.
+The rehearsal tests the interface and measures existing development
+predictions. It introduces no challenger or new feature search.
+
+## Model B · Verified development engine rehearsal
+
+Ran `b-a06-rehearsal-01` at
+`625258075335dee39d1f2ec34d463d20f8dd3456` against the existing A06 snapshot
+`a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Used the approved primary Option C weekly fits, the P01 L2 grid,
+scikit-learn 1.8.0 and one BLAS thread. The learner and selection were
+deterministic. Local MLflow 3.19.0 recorded finished run
+`2bfa03263de64934984a98b34c52ba89`. The ignored run folder contains
+the models, forecasts, summary, tracking database and an independent
+`rehearsal_verification.json` report.
+
+| Period | Targets | Correct / decided | Ties | Winner accuracy | Log loss | Brier |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2017–2023 | 1,839 | 1,142 / 1,832 | 7 | 62.34% | 0.646564 | 0.227360 |
+| 2022–2023 subset | 543 | 329 / 541 | 2 | 60.81% | 0.649004 | 0.228684 |
+
+The full development calibration bands, from lowest to highest, had mean
+probabilities of 16.25%, 33.13%, 50.89%, 68.64% and 84.52%, versus observed
+home-win rates of 22.22%, 32.24%, 49.32%, 66.86% and 79.35%. The band counts
+were 18, 304, 734, 691 and 92. The recent period is a subset of the same
+forecasts. These are retrospective results on revised data.
+
+Independent checks matched 122 model identities, fitting key hashes,
+target slates and cutoffs against the original primary P01 ledger. The
+maximum per-game probability difference was 2.22e-16. Standalone run
+`b-a06-slate-01` fit 2023 Week 18, scored all 16 games in another process,
+and retried the same score successfully. Its fit and predictions matched
+the rehearsal after excluding generation time. No rehearsal execution
+failures were recorded.
+
+`make doctor`, `make check` (248 tests, 15 subtests), `make fold-audit`,
+`make timing-audit` and `make validation-audit` passed. Validation still
+reported three blocked replay windows and zero frozen replay batches.
+The rehearsal read no reserved seasons and produced no verified
+prospective forecast. The next proposed experiment is a small chronological
+Elo benchmark against B on matched A06 slates under a reviewed protocol.
+
+## Elo benchmark · Draft for approval
+
+The [draft protocol](ELO_BENCHMARK.md) proposes a results-only comparison
+against the frozen B and home-win-rate forecasts. It uses the same primary
+A06 targets and closes the search after three prespecified K settings
+and one complete outer comparison. It records the paired log-loss
+advancement rule and secondary winner accuracy, Brier and calibration
+metrics. Methodology and pipeline scope are pending review. No Elo fit,
+run ID, performance result or reserved-season access occurred.
+
+## Elo benchmark · Owner approval
+
+On 2026-12-23 UTC, the owner explicitly approved the methodology and
+reuse of the A06 pipeline at `5f064be`. The approval covers the
+registered development benchmark and its advancement rule. The
+2024–2025 holdout remains sealed.
+
+## Elo benchmark · First attempt stopped at cutoff verification
+
+Run `elo-a06-01` at `d058f38` recorded failed MLflow run
+`8fe31a18ffa647df945e392966bfe8e2`. The first outer opener check
+compared the timing audit's `+00:00` string with the pinned calendar's
+equivalent `Z` string. It stopped before any Elo forecast, annual
+selection or outcome scoring. The failed attempt is retained locally.
+The retry compares parsed UTC instants while preserving the pinned
+timestamp in the artifacts. The approved data, rules and targets stay
+the same.
+
+## Elo benchmark · Verified A06 result
+
+Completed `elo-a06-02` at
+`9fe8f388dddea035ff2d5ccdc12a8f8eccf6b02a` on 2026-12-23 UTC after the
+cutoff-format correction. Snapshot
+`a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+The provenance file records the runtime and fingerprints the frozen
+comparators. Local MLflow run `e608fec777334b7da9e2a541ec5f0c23`
+finished. This was the only completed outer comparison.
+
+| Arm, 2017–2023 | Games | Winner accuracy | Log loss | Brier |
+| --- | ---: | ---: | ---: | ---: |
+| Elo | 1,839 | 62.72% (1,149 / 1,832) | 0.645874 | 0.227037 |
+| Model B | 1,839 | 62.34% (1,142 / 1,832) | 0.646564 | 0.227360 |
+| Training home-win rate | 1,839 | 54.53% (999 / 1,832) | 0.690190 | 0.248518 |
+
+All probability scores include the seven ties. Elo minus B was
+**−0.000690** log-loss units per game, with a three-week-block 95%
+interval of **[−0.012114, +0.010450]**. Elo beat the home-win-rate
+reference by 0.044316 log-loss units per game. The 2022–2023 subset
+had Elo minus B **+0.007680**, favoring B on those 543 games.
+The outer-season contrasts vary in sign. In every outer season,
+inner selection picked K=40, the upper edge of the registered grid.
+
+Elo's five calibration bands had mean probabilities of 17.21%, 32.56%,
+50.66%, 68.76% and 84.18%, versus observed home-win rates of 28.57%,
+33.69%, 47.52%, 66.85% and 79.35%. Counts were 14, 279, 745, 709 and 92.
+The full local report provides all arm calibration bands and season
+and recent-period breakdowns.
+
+Independent verification matched 173 rating-history slates to the pinned
+eligibility rule, all seven annual selections to their eligible inner
+predictions, and 1,839 outer keys to 122 audited slates. It recomputed
+probability scores, winner accuracy and the 10,000-draw paired interval
+with seed 42. The ignored `artifacts/elo/elo-a06-02/` folder retains
+the report, verification, forecasts, histories, annual choices and MLflow
+database. The failed attempt remains separate. `make check` passed 251
+tests and 15 subtests. The fold, timing and privacy checks passed.
+
+**Decision under the approved rule.** Elo did not advance. The point
+improvement was below 0.005 and the interval included zero. Keep B as the
+engine candidate and Elo as a benchmark. The registered comparison is
+closed, including the K grid. These are revised retrospective results.
+Neither reserved season was accessed, and no prospective forecast ran.
+
+## Recency-weighted team form · Draft for approval
+
+The [draft protocol](RECENCY_WEIGHTED_FORM.md) tests recency weighting on
+the same eight prior team games as B. It proposes two half-lives crossed
+with the three existing L2 strengths, one chronological outer run on
+matched A06 slates, and the paired log-loss advancement rule. Methodology
+and pipeline scope are pending review. No recency fits, metrics or
+reserved-season access occurred.
+
+## Recency-weighted team form · Owner approval
+
+On 2026-12-23 UTC, the owner approved the recency-weighted protocol and
+reuse of the A06 pipeline at `2910c74`. The approval covers the six
+settings, chronological development comparison and advancement rule.
+The 2024–2025 holdout remains sealed.
+
+## Recency-weighted team form · Verified A06 result
+
+Completed `recency-a06-01` at
+`010d5768d08ee21beaa80830c40b6cdf48fe74cf` on 2026-12-23 UTC against
+A06 snapshot `a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Local MLflow run `4bbba15fe86e46c8840ba0966ee0a965` finished. The
+deterministic L2 fits used scikit-learn 1.8.0 and one BLAS thread.
+The provenance file records dependencies, source and comparator
+fingerprints, and the approved budget. No execution retry was needed.
+
+| Arm, 2017–2023 | Games | Winner accuracy | Log loss | Brier |
+| --- | ---: | ---: | ---: | ---: |
+| Recency-weighted B | 1,839 | 61.74% (1,131 / 1,832) | 0.647292 | 0.227882 |
+| Frozen Model B | 1,839 | 62.34% (1,142 / 1,832) | 0.646564 | 0.227360 |
+
+There were seven ties. Recency minus B was **+0.000728** log-loss
+units per game, with a paired three-week-block 95% interval of
+**[−0.002567, +0.004013]**. The 543-game recent subset favored B on
+log loss by 0.003876. The season-level log-loss differences favored
+recency in 2017–2019 and B in 2020–2023. Inner selection chose a
+four-game half-life in every outer season. The selected C was 0.1 in
+2017, 1.0 in 2021, and 0.01 in the other five seasons.
+
+Recency's five development calibration bands had mean probabilities
+of 15.79%, 32.89%, 50.66%, 68.27% and 84.67%, versus observed home-win
+rates of 22.22%, 33.69%, 47.99%, 66.33% and 83.70%. Counts were
+18, 282, 746, 701 and 92. The local results include both models'
+bands and the seasonal breakdowns.
+
+Independent verification reconstructed 224 ordered weekly feature
+histories from pinned fixtures, matched 173 fitting-fold hashes to
+the timing audit, and recomputed selection from all six inner
+settings for each outer year. It checked 122 outer slates with
+1,839 matched keys and reproduced the metrics and paired interval
+from saved predictions. The ignored `artifacts/recency/recency-a06-01/`
+folder contains the evidence and tracking database. `make check`
+passed 253 tests and 15 subtests. The source, P01 coverage, fold, timing
+and privacy checks passed.
+
+**Decision under the approved rule.** Recency-weighted B did not advance.
+It missed the 0.005 improvement criterion and its confidence interval
+crossed zero. Keep B as the engine candidate and close the registered
+comparison. These are revised retrospective results. Neither reserved
+season was accessed and no prospective forecast ran.
+
+## Opponent-adjusted team strength · Draft for approval
+
+The [draft protocol](OPPONENT_ADJUSTED_STRENGTH.md) proposes adjusting B's
+point margins by a shrunken measure of each prior opponent's pregame
+strength. It uses the same primary A06 slates, two correction strengths
+and the existing three L2 settings. It carries forward the paired
+log-loss advancement rule. Methodology and pipeline scope are pending
+review. No fit, outcome evaluation or reserved-season access occurred.
+
+## Opponent-adjusted team strength · Owner approval
+
+On 2026-12-23 UTC, the owner explicitly approved the opponent-adjustment
+methodology and reuse of the A06 pipeline at `9c24b18`. The approval
+covers the six settings, chronological comparison and advancement rule.
+The 2024–2025 holdout remains sealed.
+
+## Opponent-adjusted team strength · Verified A06 result
+
+Completed `opponent-a06-01` at
+`35cac59589c7b0e7155a3217c38593cd92526742` on 2026-12-23 UTC against
+A06 snapshot `a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Local MLflow run `82db8edb81b045acabb215c5f61fb3a5` finished. The
+deterministic L2 fits used scikit-learn 1.8.0 and one BLAS thread.
+The provenance records the code and source revisions, comparator
+fingerprints and approved settings. No execution retry was needed.
+
+| Arm, 2017–2023 | Games | Winner accuracy | Log loss | Brier |
+| --- | ---: | ---: | ---: | ---: |
+| Opponent-adjusted B | 1,839 | 62.83% (1,151 / 1,832) | 0.646957 | 0.227462 |
+| Frozen Model B | 1,839 | 62.34% (1,142 / 1,832) | 0.646564 | 0.227360 |
+
+The probability scores include seven ties. Opponent-adjusted B minus B
+was **+0.000393** log-loss units per game with a paired three-week-block
+95% interval of **[−0.000712, +0.001465]**. In the 543-game recent
+subset, the difference was +0.000168 and the adjusted model picked nine
+more winners. Season-level log-loss differences favored the adjustment
+in 2017, 2019 and 2022. Inner selection picked a correction of 1.0 in
+2018 and 2022 and 0.5 in the other five outer seasons. The settings file
+records every tested pair and chosen L2 strength.
+
+The adjusted model's five development calibration bands had mean
+probabilities of 16.33%, 32.95%, 50.85%, 68.70% and 84.86%, versus
+observed home-win rates of 26.32%, 33.89%, 48.64%, 67.05% and 76.14%.
+Counts were 19, 298, 736, 698 and 88. The local results include the same
+breakdowns for B and for each period.
+
+Independent verification reconstructed the focal histories for 224
+slates and checked 6,974 opponent histories across 3,489 source games.
+It rebuilt the shrinkage calculation, matched 173 fitting-fold hashes,
+verified all six inner settings and seven annual selections, and
+recomputed the metrics and paired interval from the 122 stored slates.
+The ignored `artifacts/opponent_adjusted/opponent-a06-01/` folder holds
+this evidence and the tracking database. `make check` passed 255 tests
+and 15 subtests. The P01 coverage, fold, timing and privacy checks passed.
+
+**Decision under the approved rule.** Opponent-adjusted B did not
+advance. Log loss increased and the paired interval crossed zero.
+Keep B as the engine candidate and close the registered comparison.
+Both reserved seasons remain sealed. These are revised retrospective
+results.
+
+## Phase 4 · Owner decision and closeout
+
+On 2026-12-24 UTC, after reviewing `4f5afe4`, the owner closed Phase 4
+with Model B as the candidate and deferred both starting-QB coverage
+and the bounded XGBoost comparison. No new experiment was run for the
+closeout. P01's combined challenger, Elo, recency weighting and opponent
+adjustment each missed their registered criteria for advancing over B.
+The Model B development rehearsal remains the verified local baseline.
+
+QB coverage can be reconsidered when a timestamped source supports
+cutoff-scoped player identity. XGBoost remains a separate future
+model-family comparison. The next phase prepares the B-only final
+evaluation and restricted pipeline for approval. Final methodology,
+pipeline and holdout access remain pending. The 2024–2025 seasons
+remain sealed.
+
+## Phase 6 · B-only final evaluation draft for owner review
+
+The [protocol](P01_FINAL_EVALUATION.md) proposes one fixed A06 fit per
+Option C policy and B minus a fixed training home-win rate as the paired
+contrast. The primary evidence rule uses the latest eligible week and
+the upper endpoint of its three-week-block 95% interval. Weekly feature
+histories can use eligible prior holdout scores. Both seasons stay
+excluded from the fits, reference rates and penalty selection.
+
+The [restricted pipeline plan](P01_RESTRICTED_PIPELINE.md) specifies a
+separate source lock, forecast history access by policy and slate, a
+coverage gate, and a complete forecast seal before evaluation scoring.
+The existing A06 scorer remains bound to development slates. This
+checkpoint produced review documents. No final fit, reserved-source
+discovery, data access, coverage results, scores or run IDs were produced.
+The three owner approvals remain pending.
+
+## Phase 6 · Owner approval for final evaluation
+
+On 2026-12-24 UTC the owner explicitly approved the final methodology,
+the restricted pipeline and 2024–2025 holdout access at `a5befb8`.
+The approved sequence rehearses the controls and freezes and independently
+verifies both A06 fits before intake. The decisions are recorded in the
+[project plan](../PROJECT_PLAN.md#approval-record).
+
+The synthetic rehearsal passed 16 tests of the local controls. It covered
+approval and fit seals, missing and duplicated input rows, result
+orientation, strict kickoff eligibility, Week 1 and the prior-week lag,
+future-row isolation, interrupted and conflicting writes, and the
+complete-ledger requirement before opening evaluation results.
+`make check` passed 271 tests and 15 subtests. The pinned A06 fold and
+timing audits passed. The fixture rehearsal establishes control behavior
+on synthetic inputs.
+
+## Phase 6 · Verified A06 final fit freeze
+
+Completed `b-a06-final-freeze-01` on 2026-12-24 UTC using
+execution revision `ea030d36f098623330b2fcfe6a67643a75c0e1d9` and
+pinned A06 `a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+The execution used Python 3.14.6, scikit-learn 1.8.0 and one BLAS thread.
+The local provenance records the approved scope, package versions,
+solver settings and fixed grid. The L2 solver used no random seed.
+
+| Policy | Inner games per setting | Fixed fit games | Selected C | Reference home-win rate | Local MLflow run |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Primary | 815 | 3,375 | 0.01 | 55.4963% | `37bea43789b348319cfe96f869646cae` |
+| Sensitivity | 815 | 3,375 | 0.01 | 55.4963% | `31f168e0b53347908fcafaffe04151eb` |
+
+The verifier derived all 54 inner weeks and fit keys per policy from the
+pinned A06 fixtures, reproduced the selection from persisted probabilities,
+and checked the frozen training membership, own-week cutoffs, scalers,
+references and L2 objective gradients. Maximum absolute gradients were
+5.59e-9 and 8.10e-9 for primary and sensitivity. Both MLflow runs finished.
+The verified seal and its inputs are local under
+`artifacts/p01-final/b-a06-final-freeze-01/`. The seal SHA-256 is
+`23a7e9373510e94294299e4902573a8cb61fc165234211a08076cc1863a7dbd0`.
+The intake approval and fit-seal checks passed without accessing either
+reserved season. Exact restricted asset identities, coverage and the
+comparison of A06 fit membership against the actual first 2024 cutoff
+remain pending. No holdout forecasts or outcome scores were produced.
+
+## Phase 4 · Dynamic scoring screen
+
+The [registered screen](DYNAMIC_SCORING.md) used pinned A06
+`a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+The primary execution `dynamic-a06-01` ran at
+`d9b2e33f352eddb21dbd69db8734313ef399926a` and finished local MLflow run
+`338e5824f59e4606a125007731869e51`. The one-week-lag confirmation
+`dynamic-a06-lag-01` ran the same grid at
+`58cc42e6a1341d53a34f8554a25658c840445721` and finished local MLflow run
+`066159c114554062911958534a9e4e8b`. The lag run's comparator provenance
+retained the baseline rehearsal label in its display field. Its persisted
+fingerprint and forecasts identify the P01 sensitivity ledger, which was
+independently verified. The runner now names that comparator explicitly.
+
+| Policy and arm | Log loss | Brier | Winner accuracy |
+| --- | ---: | ---: | ---: |
+| Primary · B | 0.646564 | 0.227360 | 62.34% |
+| Primary · dynamic scoring | 0.640074 | 0.224175 | 64.08% |
+| Sensitivity · B | 0.649001 | 0.228465 | 62.34% |
+| Sensitivity · dynamic scoring | 0.643471 | 0.225866 | 63.43% |
+
+Both policies matched the same 122 slates and 1,839 games. Probability
+scores include seven ties and accuracy uses 1,832 decided games. Dynamic
+minus B was −0.006491 with a paired 95% interval [−0.011653, −0.001257]
+on primary and −0.005530 [−0.010406, −0.000666] under sensitivity. Both
+pass the registered advancement rule. The 2022–2023 subset favored B by
+0.001546 and 0.002615 log-loss units respectively, driven by 2023. Primary
+dynamic forecasts in the 0.4–0.6 band averaged 50.65% versus 50.56%
+observed. Its lowest band averaged 16.25% versus 26.19% observed (42
+games, versus 18 in B's lowest band). This suggests checking probability
+extremes and recent-season stability prospectively before promotion.
+
+Each run retained six tested settings, seven annual selections, 224
+rating history hashes, 173 fit memberships and 122 complete outer slates.
+Verification matched histories and folds to regenerated key-only timing
+audits, recalculated annual log-loss choices and outer metrics from
+saved forecasts, and checked both B comparators against the P01 ledger.
+Python 3.14.6, NumPy 2.5.5 and scikit-learn 1.8.0 ran with one BLAS thread.
+The deterministic model fits used no random seed. Paired intervals used
+10,000 three-week circular-block draws with seed 42.
+The records are under ignored `artifacts/dynamic_scoring/`.
+
+Carry the challenger forward with its fixed procedure and keep B as the
+operational benchmark. The weaker recent slice and repeated use of the
+same development years favor prospective confirmation over further A06
+tuning. There were no holdout accesses or prospective predictions.
+
+## Phase 7 workstream · Kalshi benchmark foundation
+
+The [market protocol](MARKET_BENCHMARK.md) records the official API sample,
+coverage limits, contract matching and fee requirements. Verified local
+PostgreSQL storage and synthetic paired scoring support model and market
+probabilities, an optional combined arm and hypothetical paper decisions.
+No matched NFL performance, returns or advantage can be established
+from the endpoint probe.
+
+## Phase 7 workstream · Hosted market schema verification
+
+On 2026-12-24 UTC, applied the checked-in market migration from `e9863bf`
+to the existing NFL Supabase project. Supabase recorded it as
+`20261224052952_market_benchmark`. The checked-in migration version now
+matches the hosted migration history. PostgreSQL 17.12 reported seven
+market tables, three read views and seven enabled append-only triggers.
+The writer had insert and view-read privileges and lacked forecast update
+privileges. Both client roles lacked schema access. Supabase security
+advisors reported no findings.
+
+The hosted smoke test checked forecast and quote pairing, appended outcome
+revisions, fee-adjusted paper settlement, and rejection of late forecasts
+and early decisions. The test transaction rolled back. Hosted forecasts,
+snapshots, paired games and paper results were empty after verification.
+The next checkpoint is a prospective slate with verified inputs and
+timely market quotes. No reserved-season data was accessed.
+
+## Phase 7 workstream · First prospective preflight
+
+The [readiness record](PROSPECTIVE_SLATE.md) documents the missed Week 16
+deadline, the Week 17 deadline and the positive match of 16 prospective
+fixture identities to 16 Kalshi kickoff milestones and winner strikes.
+An initial pass had one ticker mismatch. The exchange's Jacksonville
+alias resolved it. The 2026-only play feed receipt covered Weeks 1–15 by
+game key. No complete live history was certified. The reserved seasons
+remain sealed and Supabase had zero slate or paper records. An owner
+decision on the registered dynamic predictor's history scope is pending.
+
+## Phase 7 workstream · Week 17 run armed
+
+At execution revision `720d191`, froze the separately versioned same-season
+challenger on 3,168 A06 games with a 120-day half-life and fixed
+`C=0.01`. The A06 contracts, replay cache and holdout stayed separate.
+An initial test found that the live adapter edit had touched the frozen
+play review file. Reverted that file byte-for-byte and reused its play
+expressions from the live adapter. The pinned A06 baseline and its saved
+fit seal passed the rehearsal checks.
+
+The local source rehearsal reconciled 224 completed 2026 games in Weeks
+1–15 and scored both models on all 16 Week 17 targets. An initial
+Rams-key conversion appended a literal dollar sign and was corrected
+before the verified run. The SQL publisher passed an insert, identical
+retry, paired score and paper P&L test using the scoped TLS login.
+The transaction rolled back. Approved launch agents were loaded for
+Dec 30 source verification, Dec 31 capture, and Jan 5–9 settlement
+checks. See the [run record](PROSPECTIVE_SLATE.md).
+
+## Phase 8 workstream · Local read-only dashboard
+
+Deployed hosted migration `20261224061847` with a dedicated read-only
+login and two prospective views filtered to 2026 or later and the two
+independent model families. Verified TLS, the login's read-only default,
+and its lack of raw forecast reads or inserts. Anonymous and
+authenticated roles lacked market schema access. A rolled-back hosted
+fixture verified both prospective model rows, exclusion of a synthetic
+historical row, and a paper result net of fees. It retained zero fixture
+rows.
+
+Streamlit 1.69.0 and Plotly 7.3.0 run in a separate local environment.
+An app rehearsal displayed the populated odds, matched-cohort metrics
+and both models' paper-result paths. The actual browser showed the 16
+upcoming matchups and pending capture status with no persisted odds or
+paper results. The local login service is bound to loopback and the
+Week 17 capture jobs remain armed. No reserved seasons were accessed.
+
+## Phase 7 workstream · Cloud preparation checkpoint
+
+Tested the locked cloud bootstrap on this Mac with an isolated temporary
+workspace. It loaded the two pinned model artifacts and the Week 17
+preflight, reconciled 2026 Weeks 1–15, and scored 16 targets. The separate
+scoped cloud role connected to the existing Free Supabase project over
+verified TLS. Its private archive copy test rolled back with no retained
+rows. No cloud workflow ran. Automatic approval review blocked transferring
+the input bundle and password to encrypted Actions secrets. The local
+jobs are active while authorization is pending.
+
+## Phase 7 workstream · Cloud cutover verified
+
+On 2026-12-25 the owner authorized the encrypted Actions inputs. An
+initial bundle exceeded GitHub's secret size limit. Compressing the
+three byte-pinned JSON files together fit within the limit. Only the
+encrypted bundle, expiring writer authentication and public TLS CA were
+stored as Actions secrets. No files or credentials entered Git.
+
+GitHub-hosted rehearsal `51737132829` passed using runner `f9967c8`
+and default-branch scheduler `a3677b0`. It reconciled verified 2026
+Weeks 1–15, scored all 16 Week 17 targets and exercised the private
+receipt archive in a rollback-only check. Supabase showed zero archived
+files, odds and paper results afterward. The scheduler and cloud watch
+are active and the duplicate Mac capture, verify, settlement and
+monitoring jobs are paused. Actual capture and settlement remain pending.
+The capture evidence and costs are tracked in the
+[prospective run record](PROSPECTIVE_SLATE.md#cloud-capture-armed--2026-12-25-utc).
+
+### Week 17 closeout audit preparation · 2026-12-25 UTC
+
+Checked the hosted dashboard before the cutoff with a read-only query
+for the 16 pinned games and two frozen model versions. Both had zero
+published rows and no paper totals. GitHub still showed only the
+successful rehearsal. The audit reports missing or inconsistent rows by
+game and suppresses each model's totals until all 16 checks pass. This
+checkpoint did not produce prospective performance evidence. The live
+capture and exchange settlement remain the Phase 7 exit gates.
+A separate synthetic SQL check passed a complete all-skip model and a
+complete selected-trade model, with the expected fees, payout and net
+P&L. The hosted check used read-only query fixtures and wrote no rows.
+
+### Phase 8 dashboard preparation · Cumulative performance trends
+
+Extended the existing market-performance chart with a cumulative view of
+log loss, Brier score and accuracy. Each game receives equal weight even
+when weeks have different matched game counts. The chart uses the existing
+prospective evaluator and the same model versions and decided games in
+each series. A synthetic unit test verified unequal week sizes and an
+unmatched game. A Streamlit app test switched to the cumulative view on two
+synthetic weeks and verified three traces and their game counts. No live
+results or reserved data were used. This dashboard checkpoint does not
+close Phase 7.
+
+### Phase 9 report preparation · 2026-12-25 UTC
+
+Drafted the [reproducibility report](REPRODUCIBILITY_REPORT.md). Reverified
+the pinned A06 cache, snapshot and chronological splits. Recomputed
+log loss, Brier score and accuracy from saved forecasts for B and both
+dynamic-scoring policies using the read-only A06 result database. All
+1,839 game-and-cutoff keys matched and the recomputed scores agreed
+with the original reports. The original fit seal digest matched.
+This checkpoint used saved forecasts and ran no new fits. Week 17
+and both reserved seasons contributed no results to the draft.
+
+
+### Dashboard release candidate and recurring publication preparation
+
+Ran the dashboard through pending and missed capture, complete and incomplete
+paired odds, quote disagreement, pending and completed paper settlement,
+multiweek performance and read failure. A disposable PostgreSQL rehearsal
+applied the migrations and used the actual read views in Streamlit. The
+fixture showed a 0.55 midpoint and $0.42 after the recorded 0.56 entry and
+0.02 fee. The hosted reader connected over verified TLS, could query both
+views and had zero pre-cutoff rows. The dashboard login had no raw forecast
+or archive access, and the anonymous role lacked schema access.
+
+The separate recurring candidate reuses the frozen models and paper strategy.
+Tests exercised plan digest and cutoff enforcement, archive retries and
+conflicts, and the block on generating a late capture. The dummy settlement
+fixtures checked that a missing exchange payout leaves a slate pending.
+The candidate workflow and archive are staged. The Week 17 scheduler and
+frozen artifacts remain pinned. Neither reserved season was accessed.
