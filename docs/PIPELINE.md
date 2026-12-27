@@ -10,8 +10,9 @@ on 2026-12-22 UTC. It separates two research questions.
 
 Keep the **24 hours before the first kickoff** rule for every game in a
 week. Keep NFL seasons **2024–2025 reserved**. Season keys govern inclusion.
-Some 2023 regular-season games occurred in January 2024. The final split
-and both training approvals remain open in the [plan](../PROJECT_PLAN.md).
+Some 2023 regular-season games occurred in January 2024. The
+[plan](../PROJECT_PLAN.md) records both retrospective development approvals.
+Final evaluation remains open.
 
 ## Reproduce the development snapshot
 
@@ -44,7 +45,7 @@ These checks detect accidental changes and assume a trusted local manifest.
 | File | Relations and intended use |
 | --- | --- |
 | `inputs.sqlite3` | `games`, `events` and `snapshot` retain revised inputs. `targets` supplies one fixture per game. `weeks`, `prior_games` and `prior_plays` define the calendar and eligible history. |
-| `results.sqlite3` | `results` holds final scores. `snapshot` records the same ID and `revised_only` tag. No label join has been authorized. |
+| `results.sqlite3` | `results` holds final scores. `snapshot` records the same ID and `revised_only` tag. P01 fitting joins are scoped to the approved retrospective study. |
 
 For example, restrict a history query to a single forecast week.
 

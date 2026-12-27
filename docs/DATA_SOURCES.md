@@ -9,7 +9,9 @@ checks processed RDS contents, raw JSON filenames and older file revisions.
 Keep those evidence levels distinct. A filename alone cannot qualify a
 historical snapshot for model inputs.
 The original source review below describes the evidence still needed for
-the [study design](RESEARCH_DESIGN.md). The pipeline is unapproved.
+the [study design](RESEARCH_DESIGN.md). See the
+[approval record](../PROJECT_PLAN.md#approval-record) for the scope of
+the local revised-data pipeline approval.
 
 ## Start with two feeds
 

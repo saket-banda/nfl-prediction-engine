@@ -1,0 +1,9 @@
+**
+!README.md
+!pyproject.toml
+!src/
+!src/nfl_prediction_engine/
+!src/nfl_prediction_engine/*.py
+!dashboard/
+!dashboard/*.py
+!dashboard/Dockerfile
