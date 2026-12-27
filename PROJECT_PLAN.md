@@ -7,6 +7,17 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 4 reopened · XGBoost protocol ready for owner review, 2026-12-27 UTC.**
+The owner authorized a new predictive development workstream. The
+[proposed protocol](docs/XGBOOST_PROTOCOL.md) compares XGBoost separately
+with Model B and dynamic scoring on each incumbent's exact inputs and
+the verified A06 chronological folds. It sets an eight-configuration
+search, matched probability and winner metrics, and a paired uncertainty
+and advancement rule. Methodology and A06 reuse under this protocol await
+explicit approval against the reviewed revision. The 2024–2025 holdout
+stays sealed. The frozen operational models, preliminary forecasts and
+official Week 17 capture and settlement continue independently.
+
 **Repository integration · 2026-12-27 UTC.** The owner directed that
 completed, tested milestones be merged into `main` through pull
 requests with regular merge commits. GitHub attributes all 44
@@ -119,7 +130,7 @@ the exact source lock and full coverage, and reconcile the frozen A06
 membership to the first 2024 cutoff. The real source and forecast
 adapters, final evaluation and prospective validation remain open.
 
-**Phase 4 closed · 2026-12-24 UTC.** The owner selected Model B for
+**Original Phase 4 closeout · 2026-12-24 UTC.** The owner selected Model B for
 final-evaluation preparation after reviewing `4f5afe4` and deferred both
 starting-QB coverage and the bounded XGBoost comparison. The verified
 local Model B workflow and Phase 6 development rehearsal are ready for
@@ -225,6 +236,8 @@ cannot establish causation.
 | Data pipeline | **Approved · 2026-12-23 UTC** | Owner explicitly approved `0e7c20b` for local revised-data development, using the pinned 2010–2023 A06 snapshot and the [Phase 2H scope](docs/PIPELINE_REVIEW.md#phase-2h-pipeline-review). |
 | Week 17 prospective shadow methodology and source scope | **Approved · 2026-12-24 UTC** | At preflight revision `30c01f9`, the owner directed a separately versioned challenger with ratings initialized from 2026 only and a paper-only Week 17 run. Use fixed A06 fits and the 2026-only live receipt pipeline described in [the prospective plan](docs/PROSPECTIVE_SLATE.md). The holdout remains sealed. |
 | Renewed development methodology and pipeline scope | **Owner direction · 2026-12-24 UTC** | Owner authorized independent predictive optimization with B as benchmark at `bf49967`, using chronological development and a sealed holdout. The first protocol reuses the A06 pipeline approved at `0e7c20b`. New source intake follows its own availability and verification gates. |
+| Phase 4 reopening | **Owner direction · 2026-12-27 UTC** | Owner directed XGBoost protocol preparation from the integrated baseline `a7dcd49`, with a sealed holdout and separate live evaluation. |
+| XGBoost methodology and A06 pipeline reuse | **Pending owner approval** | Review the [bounded protocol](docs/XGBOOST_PROTOCOL.md), including matched inputs, search budget and evidence rule. Record the approved revision and confirmed A06 scope before fitting or evaluation. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
@@ -250,7 +263,7 @@ Focused research in Phase 4 resumes after the baseline works.
 | 1 · Setup | Inspect existing work, configure local Python, tests, GitHub Actions, privacy and cloud templates | Verified install, automated checks, architecture and review documents |
 | 2 · Historical data | Check terms and versions first. Collect approved sources, profile, clean and store reproducible snapshots | Source inventory, missingness and reconciliation reports, replay and leakage tests, pipeline review |
 | 3 · Exploration | Examine eligible development data and compare broad predictors after approvals | Candidate register, availability evidence, redundancy analysis and baseline rationale |
-| 4 · Focused improvement | Completed P01, Elo, recency weighting and opponent adjustment. The owner deferred starting-QB coverage and bounded XGBoost | Verified chronological comparisons and Model B selected for final-evaluation preparation |
+| 4 · Focused improvement | Completed P01, Elo, recency weighting, opponent adjustment and dynamic scoring. Reopened predictive development starts with a bounded XGBoost comparison and continues in the order below | Registered chronological comparisons with matching features and folds, decision criteria, results and limitations |
 | 5 · Predictive modeling | Package B first as a reusable fit and complete weekly slate scorer | Versioned model, timestamped game forecasts, run provenance and safe retries |
 | 6 · Evaluation | Rehearse on A06 and compare challengers on matched development slates. Approve and freeze the final candidate, methodology and pipeline before reserved access | Accuracy, log loss, Brier score, calibration, uncertainty and an untouched final test |
 | 7 · Publication | Add Supabase migrations, scheduled forecasts and separate hypothetical selection tracking | Access tests, timestamped immutable records, safe retries, reconciled settlements and prospective history |
@@ -272,9 +285,23 @@ negative results forward before considering further variants.
 | Elo | Can a simple sequential rating provide a stronger benchmark? Compare a small prespecified rating grid with B and the home-win-rate reference. |
 | Recency and opponent adjustment | Does weighting recent games or accounting for opponent quality improve B? Test each change in isolation with a fixed small budget. |
 | Dynamic scoring | Passed both A06 screens. Carry the fixed challenger into prospective shadow comparison and inspect recent-period stability. |
-| Starting QB availability · Deferred | Revisit when cutoff-scoped source coverage and player identity can be verified. |
-| XGBoost · Deferred | A later protocol can compare a small regularized tree grid with logistic regression using the same broad predictors and chronological folds. |
-| Matchups and hierarchy | Test a specified football mechanism where existing evidence or available data justifies it. Keep a bounded group comparison and preserve the option to stop at B. |
+
+### Reopened Phase 4 sequence
+
+The XGBoost proposal uses only the approved A06 scope. Each later feature
+study needs its own hypothesis, fixed comparison and review. Verify exact
+cutoff availability, source coverage and joins before introducing any
+additional inputs. Compare each feature change on common folds within the
+same model family. The workstream runs independently of live evaluation.
+
+| Order | Proposed work and boundary |
+| --- | --- |
+| 1 | **XGBoost.** Compare a small regularized tree grid against Model B and dynamic scoring, with identical features within each comparison. The [protocol](docs/XGBOOST_PROTOCOL.md) is ready for owner review. |
+| 2 | **Strength-of-schedule adjustments.** Prespecify a schedule-difficulty hypothesis and design it in light of the prior opponent-adjustment result. Use eligible earlier opponents and results. |
+| 3 | **Advanced team metrics.** Audit play definitions and coverage, then test one prespecified group of derived team metrics. |
+| 4 | **Coaching tendencies.** Define a stable team or coach attribution and record the minimum history and cutoff requirements before a comparison. |
+| 5 | **Player availability.** Start with quarterbacks when dated status revisions, player identity and matchup coverage can be verified at the cutoff. Record unresolved coverage before widening scope. |
+| 6 | **Matchup-specific features.** Register a specific offense–defense mechanism and test its features with a fixed budget on common games. |
 
 Pause broad historical parser reconstruction, searches around unsuccessful
 P01 feature combinations and standalone methodological comparisons.
@@ -415,6 +442,7 @@ selections each week with no real wagering.
 | 2026-12-23 | Owner deferred broader raw collection during Phase 2H | Close the revised-data milestone with the replay gaps documented. A new parser audit needs another freeze and unseen sample, and alone would leave other required games unchecked. |
 | 2026-12-23 | Owner selected P01 first and requested its revised methodology for review | Hold the learner fixed for the feature comparison. Keep the equal-budget search comparison and final evaluation outside this protocol. |
 | 2026-12-23 | Owner carried B forward and deferred the follow-up comparison after reviewing `167673d` | B led on pooled log loss and Brier score under both policies. Draft a separate locked final evaluation for review and keep 2024–2025 sealed. |
+| 2026-12-27 | Owner reopened Phase 4, starting with a bounded XGBoost proposal | Matching each incumbent's feature set isolates the learner change. The proposed experiment reuses A06 development seasons and leaves final and live evidence separate. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and

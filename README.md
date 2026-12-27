@@ -16,6 +16,15 @@ opponent-adjusted offense and defense scoring ratings lowered log loss from
 also passed the lag sensitivity screen. The 2022–2023 subset favored B
 on log loss. Model B remains the current engine and the challenger moves
 to prospective shadow comparison. Both reserved seasons are sealed.
+
+**Phase 4 reopened.** The [XGBoost proposal](docs/XGBOOST_PROTOCOL.md)
+compares boosted trees with Model B and dynamic scoring on matching inputs
+and A06 folds. Execution awaits owner approval. The
+[research sequence](PROJECT_PLAN.md#reopened-phase-4-sequence) continues
+with strength-of-schedule adjustments, advanced team metrics, coaching
+tendencies, player availability and matchup-specific features. This work
+runs separately from live prediction evaluation.
+
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.
 The first prospective Week 17 run is armed on free GitHub-hosted runners
@@ -33,13 +42,13 @@ The [recurring workflow candidate](ops/README.md) is staged for use after a
 verified Week 17 closeout, with separate credentials and a reviewed slate plan.
 See the [prospective run record](docs/PROSPECTIVE_SLATE.md).
 
-Before renewed optimization, the owner selected Model B and deferred
-starting-QB coverage and XGBoost. The [B-only final evaluation protocol](docs/P01_FINAL_EVALUATION.md)
+At the original Phase 4 closeout, the owner selected Model B for final
+evaluation preparation. The [B-only final evaluation protocol](docs/P01_FINAL_EVALUATION.md)
 and [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) were approved
 at `a5befb8`, along with 2024–2025 access for this evaluation. The approved
 sequence uses fixed A06 fits, updated eligible team form and a fixed
 home-win-rate reference. Both A06 fits are frozen and independently
-verified. The 2024–2025 seasons remain unopened. See the
+verified. Intake is paused and the 2024–2025 seasons remain unopened. See the
 [pre-intake record](docs/EXPERIMENT_LOG.md#phase-6--verified-a06-final-fit-freeze).
 
 The [first audit](docs/NFLVERSE_AUDIT.md)
