@@ -86,3 +86,54 @@ it after inactivity.
 
 [GitHub scheduling behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) ·
 [Supabase connection options](https://supabase.com/docs/guides/database/connecting-to-postgres)
+
+## Preliminary refresh on the Mac
+
+The standalone job uses the existing Mac and Supabase project. It runs
+every 30 minutes while the Mac and login session are available. It
+keeps its own plan, raw receipt and capture files under the ignored
+`artifacts/prospective/preliminary/YYYY-wWW/` directory. Each enabled slate
+directory contains one `plan-<sha256>.json` whose filename binds its exact
+bytes. The plan specifies `season`, `week`, the reviewed official
+`schedule_sha256`, and every `matches` row with `game_id`, `away_team`,
+`home_team`, `kickoff_at` and an optional reviewed `market` object.
+The market object uses the existing event and market tickers, home
+label, and exact primary and secondary Kalshi rules. Keep the schedule
+revision evidence and market reviews with the plan. The Week 17
+preliminary plan was derived from the verified pilot proof.
+
+In the ten days before the opener, a run checks the complete scoped
+scoreboard and scores only scheduled games with at least eight
+completed, reconciled same-season games per team. Once the preceding
+week has finished, the corresponding play revision must reconcile
+before it can be used. Pregame captures stop per game at kickoff.
+The runner continues to poll for preliminary final score revisions
+through seven days after the last kickoff. A missing book leaves the
+model forecast available with blank market fields. Any unverified
+history or changed schedule holds back the refresh. The last published
+revision remains available and keeps its original timestamps.
+
+Configure the dedicated TLS service `nfl-preliminary` in ignored
+`.supabase/preliminary/pg_service.conf` with the
+`nfl_preliminary_publisher` login and a mode-`0600` passfile. The current
+login expires January 20, 2027 at 00:00 UTC. Run a source-only rehearsal,
+then publish or install the agent from the project root.
+
+```sh
+.venv/bin/python -m nfl_prediction_engine.preliminary
+.venv/bin/python -m nfl_prediction_engine.preliminary --publish
+.venv/bin/python ops/preliminary_agent.py > /tmp/com.nfl-prediction.preliminary.plist
+plutil -lint /tmp/com.nfl-prediction.preliminary.plist
+install -m 644 /tmp/com.nfl-prediction.preliminary.plist \
+  "$HOME/Library/LaunchAgents/com.nfl-prediction.preliminary.plist"
+launchctl bootstrap "gui/$(id -u)" \
+  "$HOME/Library/LaunchAgents/com.nfl-prediction.preliminary.plist"
+```
+
+The Mac agent logs aggregate counts and blocked reasons to
+`artifacts/prospective/preliminary/refresh.log`. Review that log and the
+dashboard receipt times when diagnosing a gap. To stop future polling,
+run `launchctl bootout "gui/$(id -u)/com.nfl-prediction.preliminary"`.
+New weekly slates require a reviewed plan and verified source coverage.
+The official Week 17 cloud job uses its existing pinned revision,
+credentials, and 24-hour cutoff.

@@ -2,11 +2,19 @@
 
 Open [the local dashboard](http://127.0.0.1:8501) on the workspace Mac.
 The launch agent serves the app on loopback. While open, the app refreshes
-the two prospective Supabase views every minute.
+the prospective Supabase views every minute.
 
-- **Odds** shows both model probabilities, the Kalshi midpoint and YES
-  bid and ask, and model-minus-market gaps in percentage points. The
-  timestamp panel shows the exact forecast versions and quote times.
+- **Matchups** shows team logos, team-colored probability bars and
+  kickoff times in Eastern Time. Pick Model B or the season-reset
+  challenger. Click a card to see both estimates, the Kalshi midpoint
+  and YES bid and ask, model-minus-market gaps, final score, available
+  team statistics and timestamps. The confidence line is the selected
+  probability's distance from 50%, in percentage points.
+- **Preliminary** cards archive pregame updates separately. They show
+  changes since the previous forecast, latest verified history, play
+  and quote receipts, and a stale-quote label after 45 minutes. An
+  unavailable quote leaves market fields blank. **Official** cards show
+  the immutable weekly cutoff predictions and quotes used for evaluation.
 - **Paper results** shows selections and skips, entry prices, fees,
   exchange payouts, net P&L, and return on settled cost for each model.
   Pending positions are excluded from settled P&L and return.
@@ -29,7 +37,10 @@ The Week 17 preview comes from the digest-pinned local schedule proof.
 Off-device deployments can omit the optional file and display the pending
 status until the first publication. If the deployment has authorized access
 to that proof, set `NFL_DASHBOARD_PREVIEW_FILE` to its original digest-named
-file. Production publication populates the two existing read views.
+file. The pinned Week 17 official workflow populates the existing
+official read views. The separate
+[preliminary job](../ops/README.md#preliminary-refresh-on-the-mac)
+populates its own view.
 
 ## Run and test locally
 
@@ -61,10 +72,15 @@ connect_timeout=10
 ```
 
 Keep the passfile mode at `0600` and mount it readable by the dashboard
-process. The reader can select `nfl_market.dashboard_odds` and
-`nfl_market.dashboard_paper`. The application uses read-only transactions
+process. The reader can select `nfl_market.dashboard_odds`,
+`nfl_market.dashboard_paper` and `nfl_market.dashboard_preliminary`.
+The application uses read-only transactions
 and checks the actual database role. Browser clients receive the displayed
 rows, never the PostgreSQL credentials.
+
+The two-way bar uses the displayed home probability and its complement.
+Team names, colors and logo URLs come from the
+[ESPN team directory](https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams).
 
 `make dashboard-check` exercises the Streamlit operational states, the
 reader projection, and the Kalshi math. With a local PostgreSQL server

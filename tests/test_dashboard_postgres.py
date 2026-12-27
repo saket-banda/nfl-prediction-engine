@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,6 +12,7 @@ import pytest
 from dashboard.data import read_dashboard
 
 from nfl_prediction_engine.p01 import CoverageError
+from nfl_prediction_engine.preliminary import database, publication_sql
 from nfl_prediction_engine.weekly_archive import archive_sql, db, read_batch
 from nfl_prediction_engine.weekly_plan import load_plan
 
@@ -52,9 +54,11 @@ def postgres(monkeypatch):
             service.write_text(
                 f"[nfl-dashboard]\nhost={folder}\nuser=nfl_dashboard_reader\ndbname=postgres\n"
                 f"[nfl-weekly]\nhost={folder}\nuser=nfl_weekly_publisher\ndbname=postgres\n"
+                f"[nfl-preliminary]\nhost={folder}\nuser=nfl_preliminary_publisher\ndbname=postgres\n"
             )
             monkeypatch.setenv("PGSERVICEFILE", str(service))
             monkeypatch.setenv("NFL_DASHBOARD_SERVICE_FILE", str(service))
+            monkeypatch.setenv("NFL_PRELIMINARY_SERVICE_FILE", str(service))
 
             def admin(sql):
                 return invoke(
@@ -91,6 +95,7 @@ def postgres(monkeypatch):
             admin((ROOT / "supabase/drafts/weekly_publication.sql").read_text())
             admin(
                 "alter role nfl_dashboard_reader login; alter role nfl_weekly_publisher login;"
+                "alter role nfl_preliminary_publisher login;"
             )
             yield admin
         finally:
@@ -99,7 +104,12 @@ def postgres(monkeypatch):
 
 def test_paired_capture_and_settlement_round_trip_to_streamlit(postgres):
     streamlit = pytest.importorskip("streamlit.testing.v1")
-    assert read_dashboard() == {"role": "nfl_dashboard_reader", "odds": [], "paper": []}
+    assert read_dashboard() == {
+        "role": "nfl_dashboard_reader",
+        "odds": [],
+        "paper": [],
+        "preliminary": [],
+    }
     postgres("""
         insert into nfl_market.games values ('fixture', 2026, 18, 'CIN', 'BAL',
             '2027-01-09T21:00Z','2027-01-08T21:00Z','synthetic-schedule');
@@ -123,8 +133,8 @@ def test_paired_capture_and_settlement_round_trip_to_streamlit(postgres):
     """)
     app = streamlit.AppTest.from_file(str(ROOT / "dashboard/app.py")).run()
     assert not app.exception and not app.error
-    assert app.dataframe[0].value.iloc[0]["Kalshi midpoint"] == 0.55
-    assert app.dataframe[2].value.iloc[0]["Status"] == "Pending"
+    assert "<dt>Kalshi midpoint</dt><dd>55.0%" in app.get("html")[0].proto.body
+    assert app.dataframe[0].value.iloc[0]["Status"] == "Pending"
     postgres("""
         insert into nfl_market.results values
             ('fixture','2027-01-10T01:00Z',21,14,'synthetic-result');
@@ -133,7 +143,7 @@ def test_paired_capture_and_settlement_round_trip_to_streamlit(postgres):
     """)
     app.run()
     assert not app.exception and not app.error
-    assert app.dataframe[2].value.iloc[0]["Net P&L"] == pytest.approx(0.42)
+    assert app.dataframe[0].value.iloc[0]["Net P&L"] == pytest.approx(0.42)
     assert any("1 matched decided games" in caption.value for caption in app.caption)
     assert (
         postgres("""
@@ -184,3 +194,77 @@ def test_weekly_archive_retries_are_private_and_immutable(postgres, tmp_path):
     assert read_batch(plan, "capture") == record
     with pytest.raises(CoverageError):
         db("update nfl_market.weekly_archive set digest = repeat('0',64);")
+
+
+def test_preliminary_revisions_are_pregame_and_isolated(postgres):
+    now = datetime.now(UTC)
+    kickoff = now + timedelta(hours=2)
+    game_id = "2026_16_CLE_BAL"
+    first = dict(
+        game_id=game_id,
+        season=2026,
+        week=16,
+        home_team="BAL",
+        away_team="CLE",
+        kickoff_at=kickoff.isoformat(),
+        generated_at=(now - timedelta(minutes=20)).isoformat(),
+        inputs_received_at=(now - timedelta(minutes=22)).isoformat(),
+        plays_received_at=(now - timedelta(minutes=23)).isoformat(),
+        fixture_received_at=(now - timedelta(minutes=18)).isoformat(),
+        history_week=15,
+        plan_sha256="1" * 64,
+        plays_sha256="2" * 64,
+        fixture_sha256="3" * 64,
+        model_b_version="B-test",
+        challenger_version="dynamic-season-reset-test",
+        model_b_probability=0.7,
+        challenger_probability=0.55,
+        factors={"away_point_margin": -4, "home_point_margin": 3},
+        market_ticker="KXNFLGAME-TEST-BAL",
+        market_observed_at=(now - timedelta(minutes=19)).isoformat(),
+        market_retrieved_at=(now - timedelta(minutes=19) + timedelta(seconds=1)).isoformat(),
+        yes_bid="0.51",
+        yes_ask="0.55",
+        market_evidence_sha256="4" * 64,
+    )
+    batch = {"forecasts": [first], "finals": []}
+    assert database(publication_sql(batch, "5" * 64)).split() == ["1", "0"]
+    assert database(publication_sql(batch, "5" * 64)).split() == ["0", "0"]
+    with pytest.raises(subprocess.CalledProcessError, match="returned non-zero"):
+        database(publication_sql(batch, "b" * 64))
+    revised = first | {
+        "generated_at": (now - timedelta(minutes=19, seconds=30)).isoformat(),
+        "model_b_probability": 0.72,
+        "challenger_probability": 0.54,
+    }
+    late = first | {
+        "game_id": "2026_16_BUF_MIA",
+        "home_team": "MIA",
+        "away_team": "BUF",
+        "kickoff_at": (now - timedelta(minutes=17)).isoformat(),
+    }
+    early_result = dict(
+        game_id=game_id,
+        received_at=now.isoformat(),
+        home_score=7,
+        away_score=0,
+        fixture_sha256="6" * 64,
+    )
+    batch = {"forecasts": [revised, late], "finals": [early_result]}
+    assert database(publication_sql(batch, "7" * 64)).split() == ["1", "0"]
+    payload = read_dashboard()
+    assert payload["odds"] == payload["paper"] == []
+    [row] = payload["preliminary"]
+    assert row["game_id"] == game_id
+    assert row["model_b_change"] == pytest.approx(0.02)
+    assert row["challenger_change"] == pytest.approx(-0.01)
+    assert row["market_probability"] == 0.53
+    assert row["home_score"] is None
+    assert (
+        postgres(
+            "select not has_table_privilege('nfl_preliminary_publisher','nfl_market.forecasts','insert') "
+            "and not has_table_privilege('nfl_preliminary_publisher','nfl_market.preliminary_forecasts','update') "
+            "and not has_table_privilege('nfl_dashboard_reader','nfl_market.preliminary_forecasts','select');"
+        )
+        == "t"
+    )

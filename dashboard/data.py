@@ -15,6 +15,7 @@ PREVIEW = (
     / ("preflight-d729266b479da7066a5d9e8bb044d1cd90a82e951392ad3c589aa26d4d3799da.json")
 )
 WEEK17 = (2026, 17)
+WEEK16 = (2026, 16)
 CUTOFF = "2026-12-31T01:15:00+00:00"
 LABELS = {"independent": "Model B", "shadow": "Season-reset challenger", "kalshi": "Kalshi"}
 PREFIX = {"independent": "B-", "shadow": "dynamic-season-reset-"}
@@ -26,7 +27,9 @@ select json_build_object(
   'odds', coalesce((select json_agg(v order by season, week, kickoff_at, game_id, model_version)
                    from nfl_market.dashboard_odds v), '[]'::json),
   'paper', coalesce((select json_agg(v order by season, week, game_id, model_version)
-                    from nfl_market.dashboard_paper v), '[]'::json)
+                    from nfl_market.dashboard_paper v), '[]'::json),
+  'preliminary', coalesce((select json_agg(v order by season, week, kickoff_at, game_id)
+                          from nfl_market.dashboard_preliminary v), '[]'::json)
 );
 commit;
 """
@@ -57,6 +60,8 @@ def read_dashboard():
         for row in payload[table]
     ):
         raise ValueError("The dashboard received a row outside its prospective scope.")
+    if any(row["season"] < 2026 for row in payload["preliminary"]):
+        raise ValueError("The dashboard received an ineligible preliminary row.")
     return payload
 
 
@@ -98,7 +103,7 @@ def slate_games(fixtures, odds, versions):
         key = row["game_id"], datetime.fromisoformat(row["cutoff_at"])
         if key in games:
             raise ValueError("The dashboard schedule has a duplicate game and cutoff.")
-        games[key] = row | {"probabilities": {}}
+        games[key] = row | {"probabilities": {}, "forecast_type": "pending"}
     shared = (
         "home_team",
         "away_team",
@@ -131,8 +136,36 @@ def slate_games(fixtures, odds, versions):
             raise ValueError("The two forecasts disagree on the game, quote, or outcome.")
         game.update({name: row[name] for name in shared})
         game["cutoff_at"] = row["cutoff_at"]
+        game["forecast_type"] = "official"
         game["probabilities"][arm] = row["model_probability"]
+        game.setdefault("timestamps", {})[arm] = row["generated_at"]
+        game.setdefault("model_versions", {})[arm] = row["model_version"]
     return sorted(
         games.values(),
         key=lambda game: (datetime.fromisoformat(game["kickoff_at"]), game["game_id"]),
     )
+
+
+def preliminary_games(rows):
+    """Map the current preliminary projection to cards without joining any official rows."""
+    return [
+        row
+        | {
+            "forecast_type": "preliminary",
+            "probabilities": {
+                "independent": row["model_b_probability"],
+                "shadow": row["challenger_probability"],
+            },
+            "changes": {
+                "independent": row["model_b_change"],
+                "shadow": row["challenger_change"],
+            },
+            "timestamps": dict.fromkeys(PREFIX, row["generated_at"]),
+            "model_versions": {
+                "independent": row["model_b_version"],
+                "shadow": row["challenger_version"],
+            },
+            "observed_at": row["market_observed_at"],
+        }
+        for row in rows
+    ]

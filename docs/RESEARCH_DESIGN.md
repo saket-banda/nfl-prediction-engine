@@ -296,3 +296,21 @@ and the same game, cutoff and market-quote requirements. Weeks without
 verified same-season lookback or a timely full-slate capture remain gaps.
 The dashboard's team context summarizes previously published finals and
 has no role in inference, strategy selection or model promotion.
+
+## Preliminary forecasts
+
+Reviewed preliminary slates use frozen coefficients and same-season
+history through the latest verified complete week preceding the target
+week. Early-week previews may use an older complete week while the
+preceding week is still underway. A newly completed week must reconcile
+to the received play feed before it can replace the prior forecast.
+Kickoff and pregame status are rechecked before publication. Receipt and
+generation times are actual UTC instants. The preliminary ledger is
+outside the weekly cutoff, model comparison, paper and settlement cohorts.
+
+The frozen fits produce point probabilities. The research bootstrap
+estimates uncertainty in matched cohort summaries by resampling week
+blocks. No game-specific interval or model-disagreement measure has
+been validated. The dashboard signal is
+`100 × |home win probability − 0.50|` percentage points. Injuries and
+quarterback availability have no validated feature path in either fit.

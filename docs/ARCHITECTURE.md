@@ -288,7 +288,7 @@ the dashboard's read path. The Week 17 GitHub-hosted runner reconciles season-sc
 play receipts, runs the two frozen models, captures books and archives
 the exact private payload before publishing with an expiring scoped role.
 The local Streamlit dashboard uses a different TLS login and can read
-only the two prospective dashboard views in the market schema. The
+the prospective dashboard views in the market schema. The official
 views restrict the season range and model families. The dashboard
 combines results at identical game and cutoff keys and keeps paper
 decisions grouped by strategy and model version.
@@ -298,7 +298,7 @@ See the [prospective run record](PROSPECTIVE_SLATE.md) and
 
 ### Dashboard release and recurring publication
 
-Streamlit reads the two prospective views through the dedicated TLS
+Streamlit reads the dashboard views through the dedicated TLS
 reader. Its A06 summary comes from the verified development report.
 Team context groups earlier published finals by game and filters visible
 result receipts strictly before the selected cutoff. It shows point margin
@@ -313,3 +313,16 @@ settlement evidence before publishing the tables. Exact retries restore
 the archive and conflicting retries stop. The [activation procedure](../ops/README.md)
 keeps the default-branch schedule disabled through verified Week 17
 closeout and documents early-season coverage and credential isolation.
+
+### Preliminary publication
+
+A separate local publisher verifies a digest-pinned fixture map, exact
+season-scoped receipts and the two frozen model fingerprints. It checks
+pregame status twice and appends both predictions, available Kalshi
+quotes, timestamps and selected feature values. PostgreSQL also checks
+the actual insertion time against kickoff. A second private table
+records final score revisions for games in the preliminary ledger.
+The read-only projection displays the latest revision and the change
+from its predecessor. Official snapshots and paper decisions continue
+to use their existing views and writer. See the
+[preliminary operations guide](../ops/README.md#preliminary-refresh-on-the-mac).

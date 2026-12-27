@@ -95,6 +95,7 @@ def scoreboard(directory, week, *, season=SEASON):
             away=away,
             kickoff=datetime.fromisoformat(event["date"]),
             location="Neutral" if competition["neutralSite"] else "Home",
+            pregame=status["name"] == "STATUS_SCHEDULED" and status["state"] == "pre",
             final=status["name"] == "STATUS_FINAL" and status["completed"] is True,
         )
         if game["final"]:

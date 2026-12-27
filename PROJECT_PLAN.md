@@ -7,6 +7,20 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 8 workstream · Live matchup cards and preliminary publication, 2026-12-27 UTC.**
+The owner authorized a one-time Week 16 late start for preliminary forecasts.
+Both frozen models and current Kalshi books were published for all ten
+reviewed games still scheduled. Week 17 also has 16 preliminary forecasts
+through verified Week 15 inputs. The existing Mac refreshes the separate
+ledger every 30 minutes for reviewed slates. The local dashboard has model
+selection, expandable matchup cards and separate Preliminary and Official
+views. Forecast confidence reports distance from 50% in percentage
+points. The work adds no new
+fits and both reserved seasons remain sealed. The official Week 17 capture
+and settlement remain due under the existing workflow. See the
+[run record](docs/EXPERIMENT_LOG.md#preliminary-week-16-and-matchup-dashboard--2026-12-27-utc)
+and [operations guide](ops/README.md#preliminary-refresh-on-the-mac).
+
 **Phase 8 workstream · Dashboard release candidate, 2026-12-26 UTC.**
 The candidate adds model-to-market gaps, return on settled cost, a separate
 A06 results tab and matchup form and team rankings from earlier published

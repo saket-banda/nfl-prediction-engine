@@ -16,6 +16,7 @@ def live_quote():
         "away_team": "BAL",
         "kickoff_at": "2027-01-01T01:15:00+00:00",
         "cutoff_at": CUTOFF,
+        "generated_at": "2026-12-31T01:10:00+00:00",
         "observed_at": "2026-12-31T01:14:30+00:00",
         "market_ticker": "KXNFLGAME-26DEC31BALCIN-CIN",
         "market_probability": 0.55,

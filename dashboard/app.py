@@ -3,7 +3,6 @@
 import subprocess
 from datetime import datetime
 from itertools import accumulate
-from zoneinfo import ZoneInfo
 
 import plotly.graph_objects as go
 import streamlit as st
@@ -11,30 +10,23 @@ from dashboard.data import (
     CUTOFF,
     LABELS,
     PREFIX,
+    WEEK16,
     WEEK17,
     now_utc,
+    preliminary_games,
     preview_fixtures,
     read_dashboard,
     slate_games,
     versions_for,
 )
 from dashboard.market_performance import render_market_performance
+from dashboard.matchups import eastern, render_matchups
 from dashboard.team_context import team_context
 
 from nfl_prediction_engine.market_evaluation import evaluate_market, summarize_paper
 
-ET = ZoneInfo("America/New_York")
 PERCENT = st.column_config.NumberColumn(format="percent")
-CENTS = st.column_config.NumberColumn(format="%.1f¢")
 DOLLARS = st.column_config.NumberColumn(format="dollar")
-
-
-def eastern(stamp):
-    return datetime.fromisoformat(stamp).astimezone(ET).strftime("%a, %b %d %I:%M %p ET")
-
-
-def cents(value):
-    return None if value is None else 100 * value
 
 
 def choose_models(odds):
@@ -50,47 +42,6 @@ def choose_models(odds):
         elif options:
             versions[arm] = options[0]
     return versions
-
-
-def probability_gap(game, arm):
-    model = game["probabilities"].get(arm)
-    market = game.get("market_probability")
-    return None if model is None or market is None else round(100 * (model - market), 1)
-
-
-def show_odds(games):
-    st.dataframe(
-        [
-            {
-                "Matchup": f"{game['away_team']} at {game['home_team']}",
-                "Kickoff": eastern(game["kickoff_at"]),
-                "Model B": game["probabilities"].get("independent"),
-                "Season-reset challenger": game["probabilities"].get("shadow"),
-                "Kalshi midpoint": game.get("market_probability"),
-                "Model B − Kalshi (pp)": probability_gap(game, "independent"),
-                "Challenger − Kalshi (pp)": probability_gap(game, "shadow"),
-                "YES bid": cents(game.get("yes_bid")),
-                "YES ask": cents(game.get("yes_ask")),
-                "Final (away–home)": (
-                    f"{game['away_score']}–{game['home_score']}"
-                    if game.get("home_score") is not None
-                    else None
-                ),
-            }
-            for game in games
-        ],
-        hide_index=True,
-        column_config={
-            "Model B": PERCENT,
-            "Season-reset challenger": PERCENT,
-            "Kalshi midpoint": PERCENT,
-            "YES bid": CENTS,
-            "YES ask": CENTS,
-        },
-    )
-    st.caption(
-        "Probabilities are for a home win. Kalshi midpoint is the average of the YES bid and ask."
-    )
 
 
 def show_paper(paper, all_paper, versions):
@@ -173,13 +124,25 @@ def render_dashboard():
     except (OSError, ValueError, subprocess.SubprocessError):
         st.error("The read-only dashboard could not load its data. Try Refresh.")
         return
+    preliminary = payload.get("preliminary", ())
     weeks = sorted(
-        {(row["season"], row["week"]) for row in payload["odds"]} | {WEEK17}, reverse=True
+        {(row["season"], row["week"]) for row in [*payload["odds"], *preliminary]} | {WEEK17},
+        reverse=True,
     )
+    clock = now_utc()
+    week16_active = any(
+        (row["season"], row["week"]) == WEEK16
+        and datetime.fromisoformat(row["kickoff_at"]) > clock
+        for row in preliminary
+    )
+    if week16_active:
+        weeks.remove(WEEK16)
+        weeks.insert(0, WEEK16)
     week = st.selectbox("Slate", weeks, format_func=lambda key: f"{key[0]} · Week {key[1]}")
     odds = [row for row in payload["odds"] if (row["season"], row["week"]) == week]
     paper = [row for row in payload["paper"] if (row["season"], row["week"]) == week]
-    versions = choose_models(odds)
+    preliminary = [row for row in preliminary if (row["season"], row["week"]) == week]
+    versions = choose_models(odds or payload["odds"])
     preview = []
     if week == WEEK17:
         try:
@@ -187,7 +150,8 @@ def render_dashboard():
         except (OSError, ValueError, KeyError):
             st.warning("The Week 17 fixture preview could not be verified.")
     try:
-        games = slate_games(preview if week == WEEK17 else [], odds, versions)
+        games = slate_games(preview, odds, versions)
+        live_games = preliminary_games(preliminary)
         cutoffs = {datetime.fromisoformat(game["cutoff_at"]) for game in games}
         if len(cutoffs) > 1:
             raise ValueError("The weekly cutoff is inconsistent.")
@@ -199,43 +163,63 @@ def render_dashboard():
     except (KeyError, ValueError):
         st.error("The published rows disagree on the slate, market snapshot, or results.")
         return
-    cutoff = next(iter(cutoffs), datetime.fromisoformat(CUTOFF))
-    st.caption(f"Forecast cutoff · {eastern(cutoff.isoformat())} · {cutoff:%Y-%m-%d %H:%M} UTC")
-    if not odds:
-        st.info(
-            "Awaiting the Week 17 cutoff capture."
-            if now_utc() < cutoff
-            else "A verified cutoff capture has not been published."
-        )
-    else:
-        paired = sum({"independent", "shadow"} <= row["probabilities"].keys() for row in games)
+    cutoff = next(iter(cutoffs), datetime.fromisoformat(CUTOFF) if week == WEEK17 else None)
+    if cutoff is not None:
         st.caption(
-            f"{paired} of {len(games)} games with both model forecasts and a Kalshi quote"
+            f"Official cutoff · {eastern(cutoff.isoformat())} · {cutoff:%Y-%m-%d %H:%M} UTC"
         )
     odds_tab, paper_tab, performance_tab, teams_tab, research_tab = st.tabs(
-        ["Odds", "Paper results", "Market performance", "Team context", "Research"]
+        ["Matchups", "Paper results", "Market performance", "Team context", "Research"]
+    )
+    team_rows = (
+        team_context(payload["odds"], *week, cutoff.isoformat()) if cutoff is not None else []
     )
     with odds_tab:
-        if games:
-            show_odds(games)
-        if versions:
-            with st.expander("Model versions and quote timestamps"):
-                for arm, version in versions.items():
-                    st.text(f"{LABELS[arm]} · {version}")
-                st.dataframe(
-                    [
-                        {
-                            "Matchup": f"{r['away_team']} at {r['home_team']}",
-                            "Forecast": LABELS[arm],
-                            "Generated at": r["generated_at"],
-                            "Kalshi quote at": r["observed_at"],
-                        }
-                        for arm, version in versions.items()
-                        for r in odds
-                        if r["model_version"] == version
-                    ],
-                    hide_index=True,
+        arm = st.segmented_control(
+            "Model",
+            list(PREFIX),
+            default="independent",
+            format_func=LABELS.__getitem__,
+            selection_mode="single",
+            required=True,
+        )
+        st.caption(
+            "Confidence is the selected model’s distance from 50% in percentage points. "
+            "Statistical uncertainty is unavailable. Kalshi is shown as a home YES midpoint."
+        )
+        forecast_types = (
+            ["Preliminary", "Official"]
+            if live_games and not odds
+            else ["Official", "Preliminary"]
+        )
+        sections = dict(zip(forecast_types, st.tabs(forecast_types), strict=True))
+        with sections["Official"]:
+            if odds:
+                paired = sum(
+                    {"independent", "shadow"} <= row["probabilities"].keys() for row in games
                 )
+                st.caption(
+                    f"{paired} of {len(games)} games with both model forecasts and a Kalshi quote"
+                )
+            elif week == WEEK17:
+                st.info(
+                    "Awaiting the Week 17 cutoff capture."
+                    if clock < cutoff
+                    else "A verified cutoff capture has not been published."
+                )
+            else:
+                st.info("There are no official forecasts for this slate.")
+            if games:
+                render_matchups(st, games, arm, {row["Team"]: row for row in team_rows}, clock)
+        with sections["Preliminary"]:
+            st.caption(
+                "Pregame updates are excluded from official performance and paper results. "
+                "The latest verified forecast stays visible after kickoff."
+            )
+            if live_games:
+                render_matchups(st, live_games, arm, {}, clock)
+            else:
+                st.info("There are no verified preliminary forecasts for this slate.")
     with paper_tab:
         show_paper(paper, payload["paper"], versions)
     with performance_tab:
@@ -245,7 +229,7 @@ def render_dashboard():
             render_market_performance(st, go, evaluation, labels=LABELS)
 
     with teams_tab:
-        show_team_context(team_context(payload["odds"], *week, cutoff.isoformat()), games)
+        show_team_context(team_rows, games or live_games)
     with research_tab:
         show_research()
 
@@ -305,6 +289,6 @@ def show_research():
     )
 
 
-st.set_page_config(page_title="NFL odds dashboard", layout="wide")
-st.title("NFL odds dashboard")
+st.set_page_config(page_title="NFL Matchups", page_icon="🏈", layout="wide")
+st.title("NFL Matchups")
 render_dashboard()

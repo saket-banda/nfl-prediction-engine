@@ -73,6 +73,10 @@ def slate(week, *, settled):
     return {"odds": [b, shadow], "paper": decisions}
 
 
+def matchup_markup(app):
+    return "\n".join(element.proto.body for element in app.get("html"))
+
+
 @pytest.fixture
 def launch(monkeypatch):
     preview = [
@@ -101,8 +105,8 @@ def test_fixtures_with_no_published_capture(launch, monkeypatch, after_cutoff):
     app = launch({"odds": [], "paper": []})
     expected = "has not been published" if after_cutoff else "Awaiting the Week 17 cutoff"
     assert any(expected in item.value for item in app.info)
-    assert app.dataframe[0].value.iloc[0]["Matchup"] == "A at B"
-    assert app.dataframe[0].value.iloc[0]["Model B"] is None
+    assert "Awaiting official" in matchup_markup(app)
+    assert "Forecast pending" in matchup_markup(app)
     assert any("A06 development" in heading.value for heading in app.subheader)
 
 
@@ -110,15 +114,17 @@ def test_capture_displays_matched_prices_and_pending_settlement(launch):
     app = launch(slate(17, settled=False))
     assert not app.error
     assert any("1 of 1 games" in caption.value for caption in app.caption)
-    odds = app.dataframe[0].value.iloc[0]
-    assert (odds["Model B"], odds["Season-reset challenger"], odds["Kalshi midpoint"]) == (
-        0.70,
-        0.55,
-        0.55,
-    )
-    assert odds["Model B − Kalshi (pp)"] == 15
-    assert app.dataframe[2].value.iloc[0]["Status"] == "Pending"
-    assert app.dataframe[3].value.iloc[0]["Decision"] == "Skip"
+    markup = matchup_markup(app)
+    for metric in (
+        "<dt>Model B</dt><dd>70.0%",
+        "<dt>Season-reset challenger</dt><dd>55.0%",
+        "<dt>Kalshi midpoint</dt><dd>55.0%",
+        "<dt>Model B − Kalshi</dt><dd>+15.0 pp",
+        "width:30.00000000%",
+    ):
+        assert metric in markup
+    assert app.dataframe[0].value.iloc[0]["Status"] == "Pending"
+    assert app.dataframe[1].value.iloc[0]["Decision"] == "Skip"
     assert any("no matched, decided games" in item.value for item in app.info)
 
 
@@ -127,7 +133,7 @@ def test_settled_slate_displays_cash_flows_history_and_prior_team_form(launch):
     current = slate(17, settled=True)
     app = launch({key: earlier[key] + current[key] for key in current})
     assert not app.error
-    selection = app.dataframe[2].value.iloc[0]
+    selection = app.dataframe[0].value.iloc[0]
     assert selection["Status"] == "Settled"
     assert (
         selection["Entry price"],
@@ -167,3 +173,47 @@ def test_read_failure_displays_retryable_error(monkeypatch):
     app = streamlit_test.AppTest.from_file(str(APP)).run()
     assert not app.exception
     assert "could not load its data" in app.error[0].value
+
+
+def test_preliminary_uses_separate_cards_and_switches_model(launch, monkeypatch):
+    monkeypatch.setattr(data, "now_utc", lambda: datetime(2026, 12, 24, 3, tzinfo=UTC))
+    row = quote(16, settled=False) | {
+        "game_id": "2026_16_CLE_BAL",
+        "home_team": "BAL",
+        "away_team": "CLE",
+        "model_b_version": "B-test",
+        "challenger_version": "dynamic-season-reset-test",
+        "model_b_probability": 0.70,
+        "challenger_probability": 0.55,
+        "model_b_change": 0.01,
+        "challenger_change": -0.015,
+        "market_observed_at": None,
+        "market_probability": None,
+        "yes_bid": None,
+        "yes_ask": None,
+        "history_week": 15,
+        "factors": {"home_point_margin": 8.5},
+    }
+    app = launch({"odds": [], "paper": [], "preliminary": [row]})
+    assert app.selectbox[0].value == data.WEEK16
+    markup = matchup_markup(app)
+    for text in (
+        "Baltimore Ravens",
+        "Cleveland Browns",
+        "500/bal.png",
+        "Preliminary",
+        "<details ",
+        "20.0 pp from 50%",
+        "Through Week 15",
+        "<dt>Kalshi midpoint</dt><dd>—",
+        "<dt>Model B change</dt><dd>+1.00 pp",
+        "<dt>Season-reset challenger change</dt><dd>-1.50 pp",
+        "Verified model inputs",
+    ):
+        assert text in markup
+    app.button_group[0].set_value("shadow").run()
+    assert not app.exception
+    assert "5.0 pp from 50%" in matchup_markup(app)
+    assert "width:45.00000000%" in matchup_markup(app)
+    assert not app.get("plotly_chart")
+    assert any("no official forecasts" in item.value for item in app.info)

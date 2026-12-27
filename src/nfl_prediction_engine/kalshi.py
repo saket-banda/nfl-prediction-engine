@@ -193,6 +193,21 @@ def prospective_snapshot(match: ContractMatch) -> tuple[dict, dict]:
     retrieved = datetime.now(UTC)
     if retrieved > match.cutoff_at:
         raise ValueError("Book response arrived after the forecast cutoff.")
+    bid, ask, bid_size, ask_size = _best_quotes(payload)
+    evidence["quote"] = payload["orderbook_fp"]
+    return _snapshot(
+        match,
+        evidence,
+        study="prospective",
+        observed=observed,
+        retrieved=retrieved,
+        bid=bid,
+        ask=ask,
+        sizes=(bid_size, ask_size),
+    ), evidence
+
+
+def _best_quotes(payload):
     book = payload["orderbook_fp"]
     if len(book["yes_dollars"]) != 1 or len(book["no_dollars"]) != 1:
         raise ValueError("Require one bid level on each side of the book.")
@@ -201,14 +216,32 @@ def prospective_snapshot(match: ContractMatch) -> tuple[dict, dict]:
     )
     if not (bid_size.is_finite() and ask_size.is_finite() and min(bid_size, ask_size) > 0):
         raise ValueError("Invalid best-quote book depth.")
-    evidence["quote"] = book
-    return _snapshot(
-        match,
-        evidence,
-        study="prospective",
-        observed=observed,
-        retrieved=retrieved,
-        bid=bid,
-        ask=1 - no_bid,
-        sizes=(bid_size, ask_size),
-    ), evidence
+    ask = 1 - no_bid
+    if not (bid.is_finite() and ask.is_finite() and 0 < bid <= ask < 1):
+        raise ValueError("Require a two-sided, uncrossed best quote.")
+    return bid, ask, bid_size, ask_size
+
+
+def preliminary_snapshot(match: ContractMatch) -> tuple[dict, dict]:
+    """Read a live pregame book independently of the frozen weekly snapshot."""
+    evidence = verify_prospective_match(match)
+    observed = datetime.now(UTC)
+    if evidence["market"]["status"] not in ("active", "open") or observed >= match.kickoff_at:
+        raise ValueError("Require an open pregame market.")
+    payload = _get(f"/markets/{match.market_ticker}/orderbook", depth=1)
+    retrieved = datetime.now(UTC)
+    if (
+        retrieved >= match.kickoff_at
+        or not timedelta(0) <= retrieved - observed <= MAX_QUOTE_AGE
+    ):
+        raise ValueError("Pregame quote was not received in time.")
+    bid, ask, _, _ = _best_quotes(payload)
+    evidence["quote"] = payload["orderbook_fp"]
+    return {
+        "market_ticker": match.market_ticker,
+        "market_observed_at": observed.isoformat(),
+        "market_retrieved_at": retrieved.isoformat(),
+        "yes_bid": str(bid),
+        "yes_ask": str(ask),
+        "market_evidence_sha256": _digest(evidence),
+    }, evidence

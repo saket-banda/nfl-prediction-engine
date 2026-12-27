@@ -1040,3 +1040,52 @@ conflicts, and the block on generating a late capture. The dummy settlement
 fixtures checked that a missing exchange payout leaves a slate pending.
 The candidate workflow and archive are staged. The Week 17 scheduler and
 frozen artifacts remain pinned. Neither reserved season was accessed.
+
+## Preliminary Week 16 and matchup dashboard · 2026-12-27 UTC
+
+The owner authorized a Week 16 preliminary-only cutoff exception and
+approved an expiring, scoped Supabase refresh login. The NFL's December
+14 schedule announcement matched the 16 Week 16 fixtures in the season
+scoreboard. Ten were scheduled and six were already final. The scorer
+reconciled 224 earlier games through Week 15 with 16 scoped receipts
+and applied the existing frozen artifacts. Each of the ten upcoming
+games had both model forecasts and a home YES Kalshi book. Week 17
+preliminary coverage was 16 of 16, also through Week 15. Nothing was
+fitted and neither reserved season was accessed.
+
+The first production batch and the separate Mac agent's startup refresh
+each stored ten Week 16 and sixteen Week 17 rows. The second Week 16
+batch generated at 07:55:48 UTC and published at 07:55:49 UTC.
+The official odds, paper and Week 17 cloud archive views had zero
+production rows at verification. This checkpoint supplies no performance
+or settlement results.
+
+Kept the Week 16 schedule PDF and exact source revisions locally.
+The schedule SHA-256 was
+`16c1aebd6653627940201f230879658c367526134e98255b6076e50d77b09b75`.
+The reviewed preliminary plan SHA-256 values were
+`a79b14dadd8d93b6a904ded185480d123c0ab0cee24b00de0849f37378de879d`
+for Week 16 and
+`947484909d2170b698b20b53e72c0ca2195ecdb9ce110b424ac13b7a84a93c87`
+for Week 17. The exact per-refresh play and schedule receipts, Kalshi
+proofs and forecast times remain in ignored local evidence. During
+setup the first publication transaction rolled back on a final-score
+comparison error. The corrected transaction and the startup refresh
+appended rows successfully.
+
+Verified the live dashboard on this Mac. Week 16 opened on Preliminary
+with team logos, split probability bars and both model choices. The
+expanded Cardinals–Saints card showed both probabilities, the midpoint,
+bid and ask, model-to-market gaps, change, source times and team statistics.
+Switching models changed the probabilities in the closed card. Its
+Official tab showed no official Week 16 forecasts. The dashboard reports
+distance from 50% as a descriptive confidence signal. The frozen
+methodology has no validated game-level intervals or injury/QB features.
+The scheduled official Week 17 cutoff remains December 31 at 01:15 UTC.
+
+`make doctor` verified the reference environment and both Git hooks.
+`make check` passed with 299 tests, four environment-dependent skips
+and 15 passing subtests. The dashboard suite passed 14 tests. The
+disposable PostgreSQL suite passed three tests covering official
+settlement, archive retry behavior, and preliminary append and access
+isolation. The scheduled Mac service reported a 1,800-second interval.

@@ -30,3 +30,11 @@ Hosted synthetic pairing, timings and paper settlement tests passed in a
 rolled-back transaction. Production capture is pending a verified
 prospective slate. See the
 [market protocol and coverage probe](../docs/MARKET_BENCHMARK.md).
+
+Migration [`20261227075047`](migrations/20261227075047_preliminary_forecast_publication.sql)
+adds the separate preliminary ledger and finals table. The scoped preliminary
+publisher has select and insert rights on those tables only. The dashboard
+reader can select the latest-revision projection. Preliminary rows carry
+actual pregame publication times and have no relationship to the official
+evaluation views. Anonymous and authenticated client roles have no schema
+access.

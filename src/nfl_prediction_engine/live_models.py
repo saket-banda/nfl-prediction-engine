@@ -134,6 +134,16 @@ def freeze_challenger(path):
 
 def live_forecasts(history, plays, targets, cutoff, baseline, shadow):
     """Predict from the same verified season history using two frozen coefficients."""
+    return {
+        game: probabilities
+        for game, (probabilities, _) in live_forecast_details(
+            history, plays, targets, cutoff, baseline, shadow
+        ).items()
+    }
+
+
+def live_forecast_details(history, plays, targets, cutoff, baseline, shadow):
+    """Return the frozen inference probabilities and the inputs used to obtain them."""
     groups = RatingGroups()
     if (
         shadow["snapshot"] != A06
@@ -169,10 +179,11 @@ def live_forecasts(history, plays, targets, cutoff, baseline, shadow):
         row = FeatureRow(
             FeatureKey(A06, POLICY, target["game_id"], cutoff.isoformat()), values, ()
         )
-        rows[target["game_id"]] = {
+        probabilities = {
             baseline["model_version"]: _probability(baseline, row),
             shadow["model_version"]: _probability(
                 shadow, replace(row, values=values | rating), groups
             ),
         }
+        rows[target["game_id"]] = probabilities, values | rating
     return rows

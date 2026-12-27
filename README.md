@@ -22,11 +22,13 @@ The first prospective Week 17 run is armed on free GitHub-hosted runners
 for December 30 at 8:15 p.m. Eastern, subject to verified Week 16 history
 and a timely market capture. The existing Supabase project receives the
 batch even when the Mac is asleep.
-The [local read-only dashboard](dashboard/README.md) shows the Week 17
-fixtures and will display published odds, hypothetical paper results,
-and weekly and cumulative performance for matched decided games. The
-release candidate includes earlier published team form and a separate
-A06 research summary. See the [dashboard deployment and test guide](dashboard/README.md).
+The [local read-only dashboard](dashboard/README.md) shows expandable NFL
+matchup cards for both models and separates preliminary from official
+forecasts. On December 27 both models and current Kalshi quotes were
+published for the ten Week 16 games still scheduled, and for the
+16 Week 17 matchups. The preliminary refresh runs on the existing Mac
+and stays outside paper results and weekly evaluation. The dashboard
+also includes earlier published team form and a separate A06 summary.
 The [recurring workflow candidate](ops/README.md) is staged for use after a
 verified Week 17 closeout, with separate credentials and a reviewed slate plan.
 See the [prospective run record](docs/PROSPECTIVE_SLATE.md).
