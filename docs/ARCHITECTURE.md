@@ -277,6 +277,16 @@ regularization using prior seasons only. The primary and lagged paired
 runs store separate provenance and forecast evidence. The existing Model B
 artifact and slate scorer remain the operational baseline.
 
+### Proposed XGBoost development run
+
+The [protocol](XGBOOST_PROTOCOL.md) reuses the verified read-only A06
+snapshot, the chronological P01 fold manifests and the frozen
+retrospective comparator records. Both matched feature sets use the
+existing training-only preprocessing. The proposed runner stores inner
+forecasts, annual settings and sealed outer forecasts in a separate
+ignored local run directory with local MLflow provenance. The run has
+no connection to the live adapters, database writers or scheduled jobs.
+
 ### Market benchmark
 
 A read-only Kalshi adapter records exact receipts and reviewed contract

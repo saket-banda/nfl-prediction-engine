@@ -1,8 +1,9 @@
 # Research experiment log
 
-**No modeling experiments have run.** The [research design](RESEARCH_DESIGN.md) is a
-proposal. Environment checks and synthetic tests provide no evidence about
-predictive performance.
+This log records proposals, approvals, synthetic rehearsals and observed
+results. Environment checks and synthetic tests establish engineering
+behavior. Predictive performance comes from the scored cohorts identified
+in each [study](RESEARCH_DESIGN.md).
 
 ## A11 · 2026-12-22 · Frozen parser on additional games
 
@@ -1106,3 +1107,20 @@ read-only dashboard projection showed those same slate counts and a
 Kalshi quote for each game. The rehearsal left production rows and
 scheduled capture untouched. See
 [pull request #1](https://github.com/saket-banda/nfl-prediction-engine/pull/1).
+
+## Phase 4 · XGBoost protocol for approval
+
+**2026-12-27 UTC · Proposed.** The owner reopened Phase 4 for independent
+predictive development. The [protocol](XGBOOST_PROTOCOL.md) registers two
+matched XGBoost comparisons, one on Model B's 11 inputs and one on the
+dynamic model's 13 inputs. It reuses the approved pinned A06 pipeline and
+both fixed Option C policies. It proposes eight settings per annual
+selection, paired log loss as the decision metric, and accuracy, Brier
+score, calibration and paired uncertainty as reporting requirements.
+
+Methodology and the A06 reuse scope await approval at the reviewed
+revision. Execution is pending. The 2024–2025 holdout remains sealed.
+Preliminary and official Week 17 forecasts and settlements retain their
+separate operational workflow. Append the approved revision, run
+provenance, all matched scores and intervals, deviations and limitations
+when the experiment runs.
