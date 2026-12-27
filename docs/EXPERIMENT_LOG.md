@@ -1089,3 +1089,20 @@ and 15 passing subtests. The dashboard suite passed 14 tests. The
 disposable PostgreSQL suite passed three tests covering official
 settlement, archive retry behavior, and preliminary append and access
 isolation. The scheduled Mac service reported a 1,800-second interval.
+
+## Repository integration review · 2026-12-27 UTC
+
+GitHub attributed all 44 development commits ahead of `main` to
+`saket-banda`. All other development branch tips were ancestors of this
+work. The isolated candidate merged cleanly with the latest `main`.
+The scheduled Week 17 workflow and its pinned callable runner matched
+their prior bytes.
+
+The full local suite passed 303 tests and 15 subtests with the tracking,
+dashboard and socket-only PostgreSQL integrations enabled. The dashboard
+suite passed 14 tests. A source-only rehearsal scored all ten Week 16
+and sixteen Week 17 fixtures using the frozen models. The hosted
+read-only dashboard projection showed those same slate counts and a
+Kalshi quote for each game. The rehearsal left production rows and
+scheduled capture untouched. See
+[pull request #1](https://github.com/saket-banda/nfl-prediction-engine/pull/1).

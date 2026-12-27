@@ -7,6 +7,16 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Repository integration · 2026-12-27 UTC.** The owner directed that
+completed, tested milestones be merged into `main` through pull
+requests with regular merge commits. GitHub attributes all 44
+development commits in the integration to `saket-banda`. The integration
+preserves the exact default-branch Week 17 scheduler, its pinned runner
+and the development branch's dashboard checks. The full local suite
+passed 303 tests with 15 subtests, including the disposable PostgreSQL
+rehearsals. See [pull request #1](https://github.com/saket-banda/nfl-prediction-engine/pull/1).
+Continue the official Week 17 capture and settlement under the existing plan.
+
 **Phase 8 workstream · Live matchup cards and preliminary publication, 2026-12-27 UTC.**
 The owner authorized a one-time Week 16 late start for preliminary forecasts.
 Both frozen models and current Kalshi books were published for all ten

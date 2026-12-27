@@ -79,7 +79,11 @@
    Keep both hooks enabled locally. Never bypass them for project work.
 5. Commit each verified milestone descriptively. Audit outgoing history,
    push each milestone to its GitHub branch and verify the remote commit
-   before proceeding. Avoid rewriting shared history.
+   before proceeding. Open a pull request for each completed, tested
+   milestone and merge it into `main` with a regular merge commit after
+   checks pass. Preserve active scheduled workflows and start subsequent
+   milestones on separate branches from the updated `main`. Avoid
+   rewriting shared history.
 6. Summarize what changed, why it matters, what to understand and which
    decisions need the owner's input.
 
