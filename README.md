@@ -17,9 +17,11 @@ also passed the lag sensitivity screen. The 2022–2023 subset favored B
 on log loss. Model B remains the current engine and the challenger moves
 to prospective shadow comparison. Both reserved seasons are sealed.
 
-**Phase 4 reopened.** The [XGBoost proposal](docs/XGBOOST_PROTOCOL.md)
-compares boosted trees with Model B and dynamic scoring on matching inputs
-and A06 folds. Execution awaits owner approval. The
+**XGBoost development comparison complete.** Boosted trees picked more
+winners in the pooled A06 comparison, but all four matched log-loss tests
+missed the advancement rule. See the
+[verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result).
+The
 [research sequence](PROJECT_PLAN.md#reopened-phase-4-sequence) continues
 with strength-of-schedule adjustments, advanced team metrics, coaching
 tendencies, player availability and matchup-specific features. This work
@@ -300,6 +302,28 @@ the source cutoffs and ordered opponent histories alongside the fitting
 keys, annual selections and paired results. The completed
 `opponent-a06-01` comparison missed both advancement criteria.
 [Benchmark results](docs/EXPERIMENT_LOG.md#opponent-adjusted-team-strength--verified-a06-result)
+
+## Run the registered XGBoost comparison
+
+The owner approved the [A06 protocol](docs/XGBOOST_PROTOCOL.md) at
+`8621666`. Use a clean committed checkout, the pinned A06 cache, and the
+named frozen B, P01 and dynamic scoring development runs. Set up a separate
+local environment using the project's reference Python.
+
+```sh
+python3.14 -m venv artifacts/xgboost-env/venv
+artifacts/xgboost-env/venv/bin/python -m pip install -c requirements/dev-constraints.txt -e '.[dev,audit,model,tracking,boost]'
+artifacts/xgboost-env/venv/bin/python -m pytest -q tests/test_xgboost_comparison.py
+```
+
+The run command is
+`artifacts/xgboost-env/venv/bin/python -m nfl_prediction_engine.xgboost_comparison RUN_ID`.
+Use a fresh run ID for an approved execution or a retry before the registered
+outer result exists. The local run directory under `artifacts/xgboost/`
+keeps fold and feature hashes, trial predictions, annual settings, the
+sealed outer forecasts, the result and reliability plots. The
+[experiment log](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
+records the approval and run history.
 
 ## Reproduce the expanded coverage check
 

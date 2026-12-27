@@ -290,12 +290,14 @@ seasons. The 2024–2025 holdout stays sealed. The
 [market protocol](MARKET_BENCHMARK.md) defines a separate matched cohort
 with prospective time-aligned quotes and paper-only tracking.
 
-The owner reopened Phase 4 on 2026-12-27 UTC with a proposed
+The owner reopened Phase 4 on 2026-12-27 UTC and approved the
 [XGBoost comparison](XGBOOST_PROTOCOL.md). Model B and dynamic scoring
 define two input sets. Each pair shares its features, preprocessing,
-eligible game keys and weekly deadlines. The proposal limits selection to
+eligible game keys and weekly deadlines. The protocol limits selection to
 the preceding-season folds and treats all results as development evidence.
-Approval is pending and 2024–2025 remain sealed. The
+The [registered run](EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
+missed the prespecified log-loss rule on both feature sets and both timing
+policies. The 2024–2025 holdout remains sealed. The
 [project plan](../PROJECT_PLAN.md#reopened-phase-4-sequence) specifies the
 order of future feature studies.
 

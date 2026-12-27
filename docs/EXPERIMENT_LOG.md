@@ -1124,3 +1124,88 @@ Preliminary and official Week 17 forecasts and settlements retain their
 separate operational workflow. Append the approved revision, run
 provenance, all matched scores and intervals, deviations and limitations
 when the experiment runs.
+
+## Phase 4 · XGBoost owner approval
+
+**2026-12-27 UTC.** The owner explicitly approved the XGBoost methodology
+and reuse of the existing A06 pipeline at `8621666`, including
+implementation, fitting and evaluation. The 2024–2025 seasons stay sealed
+and live prediction evaluation continues independently.
+
+## Phase 4 · Verified A06 XGBoost result
+
+**2026-12-27 UTC · Completed.** Run `xgb-a06-01` executed at
+`e943b5db0379dd97ce6e035ccdcad5fbf636bf86` under the
+[approved protocol](XGBOOST_PROTOCOL.md) at `8621666`. The read-only
+snapshot was `a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Rebuilt and verified 173 weekly fold designs per timing policy against
+the frozen B and dynamic scoring records. The regenerated logistic
+forecasts reproduced the saved probabilities within 1e-12. The search
+evaluated eight settings at each of 28 annual selections across the two
+feature sets and two timing policies. Both policies matched all 122
+outer slates and 1,839 games. Accuracy uses 1,832 decided games.
+
+| Timing and arm, 2017–2023 | Correct / decided | Accuracy | Log loss | Brier |
+| --- | ---: | ---: | ---: | ---: |
+| Primary · Model B | 1,142 / 1,832 | 62.34% | 0.646564 | 0.227360 |
+| Primary · XGBoost on B inputs | 1,164 / 1,832 | 63.54% | 0.644384 | 0.226391 |
+| Primary · Dynamic scoring | 1,174 / 1,832 | 64.08% | 0.640074 | 0.224175 |
+| Primary · XGBoost on dynamic inputs | 1,188 / 1,832 | 64.85% | 0.641264 | 0.224681 |
+| One-week lag · Model B | 1,142 / 1,832 | 62.34% | 0.649001 | 0.228465 |
+| One-week lag · XGBoost on B inputs | 1,159 / 1,832 | 63.26% | 0.645598 | 0.226930 |
+| One-week lag · Dynamic scoring | 1,162 / 1,832 | 63.43% | 0.643471 | 0.225866 |
+| One-week lag · XGBoost on dynamic inputs | 1,172 / 1,832 | 63.97% | 0.642858 | 0.225645 |
+
+All contrasts are XGBoost minus its matched incumbent. Intervals use the
+registered 10,000 season-stratified three-week block draws with seed 42.
+
+| Policy and comparator | Log-loss difference [95% interval] | Brier difference [95% interval] | Accuracy change in percentage points [95% interval] |
+| --- | ---: | ---: | ---: |
+| Primary · Model B | −0.002180 [−0.007422, +0.003213] | −0.000968 [−0.003235, +0.001417] | +1.20 [−0.22, +2.59] |
+| Primary · Dynamic scoring | +0.001190 [−0.003246, +0.005725] | +0.000506 [−0.001413, +0.002473] | +0.76 [−0.44, +1.99] |
+| One-week lag · Model B | −0.003403 [−0.007924, +0.001160] | −0.001536 [−0.003549, +0.000455] | +0.93 [−0.28, +2.09] |
+| One-week lag · Dynamic scoring | −0.000613 [−0.004309, +0.003153] | −0.000221 [−0.001857, +0.001441] | +0.55 [−0.49, +1.57] |
+
+All four log-loss differences missed the 0.005 improvement threshold and
+all four intervals included zero. Two- and four-week blocks reached the
+same full-cohort conclusion. On the 543 recent games, both primary
+contrasts favored the incumbents (+0.004595 for B and +0.007834 for
+dynamic scoring), and both lagged contrasts favored XGBoost (−0.007177
+and −0.007068). The recent lagged dynamic interval was [−0.013615,
+−0.000300]. The recent slice overlaps the development cohort. The
+direction change across timing policies limits the case for a robust gain.
+
+In the primary 40–60% band, XGBoost on B inputs averaged a 50.28% home-win
+forecast versus 47.81% observed (755 games). On dynamic inputs it averaged
+50.00% versus 49.34% observed (752 games). The lowest primary band
+contained just two XGBoost forecasts on B inputs and 18 on dynamic
+inputs. The local report includes all five bands with counts, each
+season's metrics, recent and full paired comparisons, and the block
+length sensitivity. A06 contains revised data and seasons used to inform
+earlier model choices. The intervals describe these paired predictions,
+with prospective and final generalization still open.
+
+**Decision.** Close the registered XGBoost search. The two frozen live
+models, preliminary forecasts and official Week 17 workflow continue
+independently. The 2024–2025 holdout remains sealed. The next planned
+research topic is strength-of-schedule adjustment under a separately
+reviewed protocol.
+
+The run pinned Python 3.14.6, XGBoost 3.2.0, NumPy 2.5.5, scikit-learn
+1.8.0 and MLflow 3.19.0 in its own local environment. Both boosting-round
+checkpoints on an identical training path reproduced standalone
+synthetic fits exactly. The independent rescore verified both cohorts
+and all 244 sealed policy slates, the paired intervals, all annual
+selections and the four finished MLflow records below.
+
+| Timing | XGBoost on B inputs | XGBoost on dynamic inputs |
+| --- | --- | --- |
+| Primary | `9e380b24375d4efcbc5337e49a252efc` | `69ba34bbaedd4368ba1e5f9c36f78e52` |
+| One-week lag | `59985ae492fa464d9f044d0c8275e2ac` | `7b373a9d2e894bab884272cd3120a3d1` |
+
+Ignored `artifacts/xgboost/xgb-a06-01/` holds the source fingerprints,
+runtime and resolved settings, selections, inner and outer forecasts,
+seal, MLflow database and `results.json`. The reviewed calibration image
+`calibration-review.png` adjusts only the layout of the original
+`calibration.png`, which remains in the run record. Model outputs were
+generated in one A06 attempt.

@@ -1,10 +1,11 @@
 # XGBoost · Phase 4 development protocol
 
-**Proposed on 2026-12-27 UTC. Execution awaits owner approval of the
-methodology and reuse of the approved A06 pipeline under this protocol.**
+**Proposed and approved on 2026-12-27 UTC.** The owner approved this
+methodology and A06 pipeline reuse at `8621666`. See the
+[verified run](EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result).
 The owner reopened Phase 4 for predictive development, starting with
-XGBoost. This study can proceed independently of the live evaluation after
-approval. Model B and dynamic scoring continue to serve preliminary and
+XGBoost. The study runs independently of the live evaluation.
+Model B and dynamic scoring continue to serve preliminary and
 official forecasts under their existing procedures. Both reserved seasons,
 2024 and 2025, stay sealed. The earlier restricted B-only intake remains paused.
 
@@ -166,7 +167,7 @@ code and protocol revisions, configuration, dependency versions, seeds,
 fold and feature manifests, trial losses, selections and timestamped
 probabilities. Append results, matched comparisons, failure and recovery
 records, limitations and local MLflow run IDs to the
-[experiment log](EXPERIMENT_LOG.md#phase-4--xgboost-protocol-for-approval).
+[experiment log](EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result).
 
 The run uses local compute and separate research outputs. It has no publication
 path into the frozen models, preliminary forecast ledger, dashboard or official

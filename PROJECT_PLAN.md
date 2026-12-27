@@ -7,16 +7,16 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 4 reopened · XGBoost protocol ready for owner review, 2026-12-27 UTC.**
-The owner authorized a new predictive development workstream. The
-[proposed protocol](docs/XGBOOST_PROTOCOL.md) compares XGBoost separately
-with Model B and dynamic scoring on each incumbent's exact inputs and
-the verified A06 chronological folds. It sets an eight-configuration
-search, matched probability and winner metrics, and a paired uncertainty
-and advancement rule. Methodology and A06 reuse under this protocol await
-explicit approval against the reviewed revision. The 2024–2025 holdout
-stays sealed. The frozen operational models, preliminary forecasts and
-official Week 17 capture and settlement continue independently.
+**Phase 4 · XGBoost comparison complete, 2026-12-27 UTC.**
+Run `xgb-a06-01` matched both incumbents on pinned A06. Full-cohort
+primary log loss changed by −0.002180 versus B and +0.001190 versus
+dynamic scoring. All four registered log-loss comparisons missed the
+advancement rule, so the XGBoost search is complete. The
+[run record](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
+has the paired intervals and the opposite 2022–2023 directions under
+the two timing policies. Strength-of-schedule adjustments are the next
+planned study, with a distinct hypothesis and review. The 2024–2025
+holdout stays sealed. The live Week 17 evaluation continues independently.
 
 **Repository integration · 2026-12-27 UTC.** The owner directed that
 completed, tested milestones be merged into `main` through pull
@@ -237,7 +237,7 @@ cannot establish causation.
 | Week 17 prospective shadow methodology and source scope | **Approved · 2026-12-24 UTC** | At preflight revision `30c01f9`, the owner directed a separately versioned challenger with ratings initialized from 2026 only and a paper-only Week 17 run. Use fixed A06 fits and the 2026-only live receipt pipeline described in [the prospective plan](docs/PROSPECTIVE_SLATE.md). The holdout remains sealed. |
 | Renewed development methodology and pipeline scope | **Owner direction · 2026-12-24 UTC** | Owner authorized independent predictive optimization with B as benchmark at `bf49967`, using chronological development and a sealed holdout. The first protocol reuses the A06 pipeline approved at `0e7c20b`. New source intake follows its own availability and verification gates. |
 | Phase 4 reopening | **Owner direction · 2026-12-27 UTC** | Owner directed XGBoost protocol preparation from the integrated baseline `a7dcd49`, with a sealed holdout and separate live evaluation. |
-| XGBoost methodology and A06 pipeline reuse | **Pending owner approval** | Review the [bounded protocol](docs/XGBOOST_PROTOCOL.md), including matched inputs, search budget and evidence rule. Record the approved revision and confirmed A06 scope before fitting or evaluation. |
+| XGBoost methodology and A06 pipeline reuse | **Approved · 2026-12-27 UTC** | Owner explicitly approved the [bounded protocol](docs/XGBOOST_PROTOCOL.md) at `8621666` for implementation, fitting and evaluation on the existing local A06 snapshot approved at `0e7c20b`. Both reserved seasons stay sealed. The live evaluation has its own scope. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
@@ -296,7 +296,7 @@ same model family. The workstream runs independently of live evaluation.
 
 | Order | Proposed work and boundary |
 | --- | --- |
-| 1 | **XGBoost.** Compare a small regularized tree grid against Model B and dynamic scoring, with identical features within each comparison. The [protocol](docs/XGBOOST_PROTOCOL.md) is ready for owner review. |
+| 1 | **XGBoost · Complete.** The bounded comparison matched both incumbents on their features and folds. The [verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result) missed the advancement rule. |
 | 2 | **Strength-of-schedule adjustments.** Prespecify a schedule-difficulty hypothesis and design it in light of the prior opponent-adjustment result. Use eligible earlier opponents and results. |
 | 3 | **Advanced team metrics.** Audit play definitions and coverage, then test one prespecified group of derived team metrics. |
 | 4 | **Coaching tendencies.** Define a stable team or coach attribution and record the minimum history and cutoff requirements before a comparison. |
