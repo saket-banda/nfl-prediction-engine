@@ -7,12 +7,16 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 4 · XGBoost execution approved, 2026-12-27 UTC.**
-The owner approved the [protocol](docs/XGBOOST_PROTOCOL.md) and reuse of
-the pinned A06 pipeline at `8621666`. Implement and verify the two
-matched comparisons, then run the registered local development study.
-The 2024–2025 holdout stays sealed. The live Week 17 evaluation
-continues independently.
+**Phase 4 · XGBoost comparison complete, 2026-12-27 UTC.**
+Run `xgb-a06-01` matched both incumbents on pinned A06. Full-cohort
+primary log loss changed by −0.002180 versus B and +0.001190 versus
+dynamic scoring. All four registered log-loss comparisons missed the
+advancement rule, so the XGBoost search is complete. The
+[run record](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
+has the paired intervals and the opposite 2022–2023 directions under
+the two timing policies. Strength-of-schedule adjustments are the next
+planned study, with a distinct hypothesis and review. The 2024–2025
+holdout stays sealed. The live Week 17 evaluation continues independently.
 
 **Repository integration · 2026-12-27 UTC.** The owner directed that
 completed, tested milestones be merged into `main` through pull
@@ -292,7 +296,7 @@ same model family. The workstream runs independently of live evaluation.
 
 | Order | Proposed work and boundary |
 | --- | --- |
-| 1 | **XGBoost.** Compare a small regularized tree grid against Model B and dynamic scoring, with identical features within each comparison. The [protocol](docs/XGBOOST_PROTOCOL.md) is ready for owner review. |
+| 1 | **XGBoost · Complete.** The bounded comparison matched both incumbents on their features and folds. The [verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result) missed the advancement rule. |
 | 2 | **Strength-of-schedule adjustments.** Prespecify a schedule-difficulty hypothesis and design it in light of the prior opponent-adjustment result. Use eligible earlier opponents and results. |
 | 3 | **Advanced team metrics.** Audit play definitions and coverage, then test one prespecified group of derived team metrics. |
 | 4 | **Coaching tendencies.** Define a stable team or coach attribution and record the minimum history and cutoff requirements before a comparison. |

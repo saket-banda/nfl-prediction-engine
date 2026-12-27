@@ -249,3 +249,13 @@ cohort with paired uncertainty estimates. See the
 - Documented the full rerun procedures from the registered runners.
   Model fitting, full replay, reserved evaluation, and live capture or
   settlement were outside this draft's verification pass.
+
+## Phase 4 follow-up · XGBoost
+
+The [verified development run](EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
+links the approved protocol, execution revision, pinned A06 source and
+four local MLflow records. All four matched log-loss contrasts missed the
+advancement rule. The underlying run directory has 244 sealed outer
+slates, each annual selection and a calibration report. An independent
+rescore verified the paired metrics and intervals. This follow-up has
+no reserved-season or live evaluation evidence.

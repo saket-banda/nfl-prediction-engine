@@ -17,9 +17,11 @@ also passed the lag sensitivity screen. The 2022–2023 subset favored B
 on log loss. Model B remains the current engine and the challenger moves
 to prospective shadow comparison. Both reserved seasons are sealed.
 
-**Phase 4 reopened.** The [approved XGBoost protocol](docs/XGBOOST_PROTOCOL.md)
-compares boosted trees with Model B and dynamic scoring on matching inputs
-and A06 folds. The
+**XGBoost development comparison complete.** Boosted trees picked more
+winners in the pooled A06 comparison, but all four matched log-loss tests
+missed the advancement rule. See the
+[verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result).
+The
 [research sequence](PROJECT_PLAN.md#reopened-phase-4-sequence) continues
 with strength-of-schedule adjustments, advanced team metrics, coaching
 tendencies, player availability and matchup-specific features. This work
@@ -320,7 +322,7 @@ Use a fresh run ID for an approved execution or a retry before the registered
 outer result exists. The local run directory under `artifacts/xgboost/`
 keeps fold and feature hashes, trial predictions, annual settings, the
 sealed outer forecasts, the result and reliability plots. The
-[experiment log](docs/EXPERIMENT_LOG.md#phase-4--xgboost-owner-approval)
+[experiment log](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
 records the approval and run history.
 
 ## Reproduce the expanded coverage check

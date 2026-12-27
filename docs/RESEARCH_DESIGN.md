@@ -295,7 +295,9 @@ The owner reopened Phase 4 on 2026-12-27 UTC and approved the
 define two input sets. Each pair shares its features, preprocessing,
 eligible game keys and weekly deadlines. The protocol limits selection to
 the preceding-season folds and treats all results as development evidence.
-The 2024–2025 holdout remains sealed. The
+The [registered run](EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
+missed the prespecified log-loss rule on both feature sets and both timing
+policies. The 2024–2025 holdout remains sealed. The
 [project plan](../PROJECT_PLAN.md#reopened-phase-4-sequence) specifies the
 order of future feature studies.
 

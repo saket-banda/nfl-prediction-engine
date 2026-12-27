@@ -191,16 +191,17 @@ def evaluate(folder: Path, calendars: dict, score, *, draws: int = RESAMPLES) ->
     }
 
 
-def reliability_plot(folder: Path, report: dict) -> None:
+def reliability_plot(path: Path, report: dict) -> None:
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
 
     colors = ("#285989", "#27785f", "#a44720", "#8c4d86")
     markers = ("o", "s", "^", "D")
     labels = ("Model B", "Dynamic scoring", "XGBoost on B inputs", "XGBoost on dynamic inputs")
-    fig = Figure(figsize=(10, 8), layout="constrained")
+    fig = Figure(figsize=(10, 8))
     FigureCanvasAgg(fig)
     axes = fig.subplots(2, 2, sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.10, right=0.98, bottom=0.18, top=0.89, wspace=0.10, hspace=0.23)
     for axes_row, (policy, periods) in zip(axes, report["policies"].items(), strict=True):
         for ax, (period, title) in zip(
             axes_row, (("development", "2017–2023"), ("recent", "2022–2023")), strict=True
@@ -219,10 +220,10 @@ def reliability_plot(folder: Path, report: dict) -> None:
             timing = "Primary" if policy == "primary" else "One-week lag"
             ax.set(title=f"{timing} · {title}", xlim=(0, 1), ylim=(0, 1))
             ax.grid(alpha=0.2)
-    fig.supxlabel("Mean forecast home-win probability")
+    fig.supxlabel("Mean forecast home-win probability", y=0.11)
     fig.supylabel("Observed home-win frequency")
     fig.suptitle("A06 reliability across five probability bands")
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncols=2)
-    with (folder / "calibration.png").open("xb") as file:
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.02), ncols=2)
+    with path.open("xb") as file:
         fig.savefig(file, format="png", dpi=170)

@@ -326,7 +326,7 @@ def execute(run_id: str, revision: str, folder: Path) -> None:
             with closing(readonly(snapshot / "results.sqlite3")) as evaluation_results:
                 report = evaluate(folder, calendars, partial(result_score, evaluation_results))
             write_record(folder / "results.json", report)
-            reliability_plot(folder, report)
+            reliability_plot(folder / "calibration.png", report)
             record_results(folder, client, run_ids, report)
     except Exception as error:
         write_record(
