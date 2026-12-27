@@ -7,16 +7,12 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 4 reopened · XGBoost protocol ready for owner review, 2026-12-27 UTC.**
-The owner authorized a new predictive development workstream. The
-[proposed protocol](docs/XGBOOST_PROTOCOL.md) compares XGBoost separately
-with Model B and dynamic scoring on each incumbent's exact inputs and
-the verified A06 chronological folds. It sets an eight-configuration
-search, matched probability and winner metrics, and a paired uncertainty
-and advancement rule. Methodology and A06 reuse under this protocol await
-explicit approval against the reviewed revision. The 2024–2025 holdout
-stays sealed. The frozen operational models, preliminary forecasts and
-official Week 17 capture and settlement continue independently.
+**Phase 4 · XGBoost execution approved, 2026-12-27 UTC.**
+The owner approved the [protocol](docs/XGBOOST_PROTOCOL.md) and reuse of
+the pinned A06 pipeline at `8621666`. Implement and verify the two
+matched comparisons, then run the registered local development study.
+The 2024–2025 holdout stays sealed. The live Week 17 evaluation
+continues independently.
 
 **Repository integration · 2026-12-27 UTC.** The owner directed that
 completed, tested milestones be merged into `main` through pull
@@ -237,7 +233,7 @@ cannot establish causation.
 | Week 17 prospective shadow methodology and source scope | **Approved · 2026-12-24 UTC** | At preflight revision `30c01f9`, the owner directed a separately versioned challenger with ratings initialized from 2026 only and a paper-only Week 17 run. Use fixed A06 fits and the 2026-only live receipt pipeline described in [the prospective plan](docs/PROSPECTIVE_SLATE.md). The holdout remains sealed. |
 | Renewed development methodology and pipeline scope | **Owner direction · 2026-12-24 UTC** | Owner authorized independent predictive optimization with B as benchmark at `bf49967`, using chronological development and a sealed holdout. The first protocol reuses the A06 pipeline approved at `0e7c20b`. New source intake follows its own availability and verification gates. |
 | Phase 4 reopening | **Owner direction · 2026-12-27 UTC** | Owner directed XGBoost protocol preparation from the integrated baseline `a7dcd49`, with a sealed holdout and separate live evaluation. |
-| XGBoost methodology and A06 pipeline reuse | **Pending owner approval** | Review the [bounded protocol](docs/XGBOOST_PROTOCOL.md), including matched inputs, search budget and evidence rule. Record the approved revision and confirmed A06 scope before fitting or evaluation. |
+| XGBoost methodology and A06 pipeline reuse | **Approved · 2026-12-27 UTC** | Owner explicitly approved the [bounded protocol](docs/XGBOOST_PROTOCOL.md) at `8621666` for implementation, fitting and evaluation on the existing local A06 snapshot approved at `0e7c20b`. Both reserved seasons stay sealed. The live evaluation has its own scope. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |

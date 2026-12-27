@@ -1124,3 +1124,10 @@ Preliminary and official Week 17 forecasts and settlements retain their
 separate operational workflow. Append the approved revision, run
 provenance, all matched scores and intervals, deviations and limitations
 when the experiment runs.
+
+## Phase 4 · XGBoost owner approval
+
+**2026-12-27 UTC.** The owner explicitly approved the XGBoost methodology
+and reuse of the existing A06 pipeline at `8621666`, including
+implementation, fitting and evaluation. The 2024–2025 seasons stay sealed
+and live prediction evaluation continues independently.
