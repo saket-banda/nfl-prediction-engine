@@ -1629,3 +1629,22 @@ The results SHA-256 is
 | Positive-EPA play success · XGBoost | `f5827f7e788a44e2857b71bd9fc403b6` | `8c41d16e31e14e438bb8155b34f9acdb` |
 | Series conversion · Logistic | `b7911e0f6a854aa39c661f0b3d9aae50` | `6afb6517442b474287ac0a8914c6cd8b` |
 | Series conversion · XGBoost | `e4154a03ef354e7a9a38e5449d8c1e9d` | `c187af0eab5d45129c6575bc45f9b10c` |
+
+## Phase 4 · Quarterback source audit and proposed performance screen
+
+On 2026-12-29 UTC, local audit `source-audit-01` read the verified
+2010–2023 A06 play keys,
+pinned schedule identity fields for comparison only, and 29 locked
+processed archives. Passer identity and binary event flags were usable
+on all 250,232 qualifying non-sack attempts. Among the 478 recent
+reduced-cohort targets, archived focal pass records were present by the
+deadline for 77 primary and 376 lagged targets. Those archives do not
+verify historical replay. No read of game labels, feature search,
+preprocessing fit, scoring or MLflow run took place.
+
+The [quarterback audit and proposed protocol](QUARTERBACK_PERFORMANCE.md)
+registers a team-rate comparison with matched raw B and an incremental
+lead-passer comparison with team rates. Source audit report SHA-256 is
+`d8e3a262f9761b41da34d67aaae685359ce08d651cac5d7bffb703e426fc454f`.
+The exact source scope and proposed methodology require owner approval.
+The 2024–2025 holdout and Week 17 operations remain outside scope.

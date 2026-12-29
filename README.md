@@ -33,7 +33,8 @@ tested five standalone additions on 1,496 matched games. None advanced.
 XGBoost with series conversion led the comparisons but fell below the
 practical gain threshold under both timing policies. The
 [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence) next prioritizes
-quarterback performance, player availability and coaching tendencies.
+a [quarterback performance protocol](docs/QUARTERBACK_PERFORMANCE.md)
+awaiting approval, followed by player availability and coaching tendencies.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.
