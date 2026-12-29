@@ -1340,3 +1340,9 @@ P01 hierarchy is closed. Margin above expectation remains in the
 [candidate register](P01_CANDIDATES.md#retained-candidate-for-combined-feature-research)
 for a separately registered combination. Approval is pending and fitting
 has not begun. The holdout stays sealed and live forecasting is separate.
+
+## Phase 4 · Situational efficiency owner approval
+
+**2026-12-29 UTC.** The owner approved the situational methodology and
+pinned A06 reuse at `80a812f` for implementation, fitting and evaluation.
+The 2024–2025 holdout stays sealed and the operational forecast scope is unchanged.

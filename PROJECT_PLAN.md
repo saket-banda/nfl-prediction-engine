@@ -7,10 +7,10 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 4 · Situational efficiency proposal ready for review, 2026-12-29 UTC.**
+**Phase 4 · Situational efficiency execution approved, 2026-12-29 UTC.**
 The [protocol](docs/SITUATIONAL_EFFICIENCY.md) registers six matched feature
 increments in logistic regression and XGBoost at frozen learner settings.
-Methodology and pinned A06 reuse await approval. Margin above expectation
+The owner approved methodology and pinned A06 reuse at `80a812f`. Margin above expectation
 stays in the candidate register for a separately proposed combination.
 New feature discovery follows this experiment. Both reserved seasons
 stay sealed and live forecasting continues independently.
@@ -256,7 +256,7 @@ cannot establish causation.
 | XGBoost methodology and A06 pipeline reuse | **Approved · 2026-12-27 UTC** | Owner explicitly approved the [bounded protocol](docs/XGBOOST_PROTOCOL.md) at `8621666` for implementation, fitting and evaluation on the existing local A06 snapshot approved at `0e7c20b`. Both reserved seasons stay sealed. The live evaluation has its own scope. |
 | Phase 4 schedule and legacy-feature work | **Owner direction · 2026-12-27 UTC** | Owner requested a new strength-of-schedule protocol first, then separately registered nonlinear reevaluations of earlier features. |
 | Strength-of-schedule methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner explicitly approved the [registered schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) at `e4cc3cd` for implementation, fitting and evaluation on pinned local A06. The 2024–2025 holdout stays sealed and live forecasts have an independent scope. |
-| Situational efficiency methodology and A06 reuse | **Pending owner approval** | Review the [situational protocol](docs/SITUATIONAL_EFFICIENCY.md) and approve the exact reviewed revision and pinned A06 scope before fitting. |
+| Situational efficiency methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner approved the [situational protocol](docs/SITUATIONAL_EFFICIENCY.md) at `80a812f` for implementation, fitting and evaluation on pinned A06. The holdout stays sealed and live forecasting remains separate. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
