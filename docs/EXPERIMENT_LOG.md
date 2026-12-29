@@ -1329,3 +1329,14 @@ All 20 MLflow runs finished. Ignored
 The 2024–2025 holdout stays sealed and official Week 17 and preliminary
 forecasts continue independently. Legacy feature comparisons require
 their own registration and approval.
+
+## Phase 4 · Situational efficiency proposal
+
+**2026-12-29 UTC · Proposed.** The [protocol](SITUATIONAL_EFFICIENCY.md)
+registers six fixed feature increments for passing and rushing in both
+learners. It reuses verified settings and matched A06 folds and protects
+the twelve primary comparisons with a Bonferroni screen. The historical
+P01 hierarchy is closed. Margin above expectation remains in the
+[candidate register](P01_CANDIDATES.md#retained-candidate-for-combined-feature-research)
+for a separately registered combination. Approval is pending and fitting
+has not begun. The holdout stays sealed and live forecasting is separate.

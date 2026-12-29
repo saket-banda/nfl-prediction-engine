@@ -52,6 +52,21 @@ prefers stronger regularization on ties. M and HM tune over that grid.
 The training home-win-rate reference uses no candidate features.
 No candidate has been fitted or selected at this checkpoint.
 
+## Retained candidate for combined-feature research
+
+**Margin above expectation · Retained, 2026-12-29 UTC.** Use the two
+features from the [schedule protocol](STRENGTH_OF_SCHEDULE.md#margin-based-strength).
+They average each team's actual margin minus its pregame matchup
+expectation across its eight eligible games. With logistic regression,
+the full-cohort log-loss differences versus B were −0.002423
+[−0.004215, −0.000721] primary and −0.002628 [−0.004388, −0.000787]
+lagged. The primary adjusted upper bound was −0.000176. Both mean gains
+fell below 0.005. XGBoost's intervals included zero in both policies.
+Retain the candidate for a separately registered combination with a
+complementary mechanism. Compare the combination with each component
+and raw B on matched folds and seek independent confirmation for any
+qualifying result. See the [schedule result](EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
+
 ## Coverage and chronological joins
 
 Run `make p01-audit` on the verified A06 cache. The audit materializes B and

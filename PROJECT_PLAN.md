@@ -7,14 +7,21 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 4 · Situational efficiency proposal ready for review, 2026-12-29 UTC.**
+The [protocol](docs/SITUATIONAL_EFFICIENCY.md) registers six matched feature
+increments in logistic regression and XGBoost at frozen learner settings.
+Methodology and pinned A06 reuse await approval. Margin above expectation
+stays in the candidate register for a separately proposed combination.
+New feature discovery follows this experiment. Both reserved seasons
+stay sealed and live forecasting continues independently.
+
 **Phase 4 · Strength-of-schedule comparison complete, 2026-12-29 UTC.**
 Run `schedule-a06-01` tested five groups with both learners under both
 timing policies. Margin above expectation gave logistic regression the
 largest mean log-loss reduction, 0.002423 primary and 0.002628 lagged.
 Both gains fell below the 0.005 threshold and none of the ten
 group–learner pairs advanced. See the [verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
-The next planned work is a separately registered legacy-feature
-comparison. The 2024–2025 holdout stays sealed and Week 17 remains
+The 2024–2025 holdout stays sealed and Week 17 remains
 an independent workflow.
 
 **Phase 4 · XGBoost comparison complete, 2026-12-27 UTC.**
@@ -249,6 +256,7 @@ cannot establish causation.
 | XGBoost methodology and A06 pipeline reuse | **Approved · 2026-12-27 UTC** | Owner explicitly approved the [bounded protocol](docs/XGBOOST_PROTOCOL.md) at `8621666` for implementation, fitting and evaluation on the existing local A06 snapshot approved at `0e7c20b`. Both reserved seasons stay sealed. The live evaluation has its own scope. |
 | Phase 4 schedule and legacy-feature work | **Owner direction · 2026-12-27 UTC** | Owner requested a new strength-of-schedule protocol first, then separately registered nonlinear reevaluations of earlier features. |
 | Strength-of-schedule methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner explicitly approved the [registered schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) at `e4cc3cd` for implementation, fitting and evaluation on pinned local A06. The 2024–2025 holdout stays sealed and live forecasts have an independent scope. |
+| Situational efficiency methodology and A06 reuse | **Pending owner approval** | Review the [situational protocol](docs/SITUATIONAL_EFFICIENCY.md) and approve the exact reviewed revision and pinned A06 scope before fitting. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
@@ -310,11 +318,11 @@ live evaluation and keeps 2024–2025 sealed.
 | Order | Proposed work and boundary |
 | --- | --- |
 | 1 | **Strength of schedule · Complete.** The five standalone additions missed the registered rule in both learner families. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result) |
-| 2 | **Legacy features with XGBoost · Planned.** Reevaluate the specific candidate groups below through separate, bounded registrations and matched logistic comparisons. |
-| 3 | **Advanced efficiency metrics.** Verify eligible play definitions, coverage and cutoff-safe rate construction before testing a prespecified group. |
-| 4 | **Quarterback availability.** Verify starting-QB identity and dated pregame status revisions, and measure complete weekly match coverage. |
+| 2 | **Situational efficiency · Proposed.** Compare early-down, first-down and early-down matchup additions for passing and rushing in the two matched learners. [Protocol](docs/SITUATIONAL_EFFICIENCY.md) |
+| 3 | **EPA and success rate.** Audit expected points added (EPA) provenance and prespecify a success-rate definition, play eligibility and denominators. Register each group separately after verifying coverage and cutoff-safe construction. |
+| 4 | **Quarterback performance.** Verify player and starting-QB identity, exposure and prior-game attribution. Prespecify minimum history and shrinkage for a performance group. |
 | 5 | **Coaching tendencies.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |
-| 6 | **Injuries.** Audit dated team status reports and roster identity before testing an availability group beyond quarterbacks. |
+| 6 | **Personnel availability.** Audit dated quarterback status and injury or availability reports across positions, with verified player identities, publication times and weekly coverage. |
 | 7 | **Player-level matchup analysis.** Register an offense–defense mechanism and verify player roles, exposure and opponent joins at the cutoff before testing interactions. |
 
 #### Priority 2 · Legacy-feature registrations
@@ -326,16 +334,14 @@ testing history. A prior null result stays in that history.
 
 | Study | Proposed comparison |
 | --- | --- |
-| Situational passing and rushing | Register the [passing and rushing early-down contrasts](docs/P01_CANDIDATES.md#candidate-inputs) separately. A first-down contrast can enter a new study only after its parent qualifies. Compare that child with the parent-only model. Preserve the 30-play fallback. |
-| Offense–defense interactions | Register the four fixed P01 products as one group on top of the raw components. Both learners receive the same products from training-standardized inputs. |
-| Recency-weighted performance | Register the [existing rank-weighted eight-game summaries](docs/RECENCY_WEIGHTED_FORM.md) versus the corresponding uniform summaries. Prespecify the permitted half-life or frozen selection procedure for each policy. |
-| Previously tested opponent adjustment | Register the [original shrunken raw-margin correction](docs/OPPONENT_ADJUSTED_STRENGTH.md) with the same replacement feature definition in both learners. Prespecify the permitted correction or frozen selection procedure for each policy. This recreation is a learner comparison for a legacy feature, separate from the proposed new schedule measures. |
+| Situational passing and rushing | The proposed fixed panel tests each first-down increment and its own early-down parent without outcome-driven branch selection. Preserve the 30-play fallback. |
+| Offense–defense interactions | The current proposal tests early-down products within each family. Keep the completed P01 all-down products as historical evidence. |
+| Recency weighting and original opponent adjustment · Deferred | Keep their completed records. Prioritize new predictive features after the situational study. A future nonlinear revisit requires a separate hypothesis and registration. |
 
-For each registration compare the augmented or replacement feature set
-with its raw control within logistic regression and within XGBoost.
-Compare learners on the same feature set and fold. Consider a combined
-group only after standalone evidence and a separately reviewed football
-hypothesis. Compare any proposed combination with its component arms.
+Keep [margin above expectation](docs/P01_CANDIDATES.md#retained-candidate-for-combined-feature-research)
+as a candidate for a separately registered combined-feature experiment.
+Require a football hypothesis and compare any combination with its
+component arms.
 
 Pause broad historical parser reconstruction and unrestricted searches
 over feature combinations or hyperparameters.

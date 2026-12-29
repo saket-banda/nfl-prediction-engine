@@ -26,11 +26,11 @@ missed the advancement rule. See the
 gave logistic regression the largest log-loss improvement, 0.002423 in
 primary and 0.002628 under the one-week lag, below the 0.005 advancement
 threshold. See the [verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
-The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence) schedules
-separately registered nonlinear reviews of earlier features next, then
-advanced efficiency, quarterback availability, coaching tendencies,
-injuries and player-level matchups. This work runs separately from live
-prediction evaluation.
+The [situational efficiency protocol](docs/SITUATIONAL_EFFICIENCY.md)
+awaits approval. The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence)
+then prioritizes new features for EPA, success rate, quarterback
+performance, coaching tendencies and personnel availability. This
+work runs separately from live prediction evaluation.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.
