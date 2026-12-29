@@ -29,9 +29,10 @@ threshold. See the [verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a
 The [situational efficiency study](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result)
 is complete. All twelve feature–learner comparisons missed the
 advancement rule. The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence)
-now prioritizes new features for EPA, success rate, quarterback
-performance, coaching tendencies and personnel availability. This
-work runs separately from live prediction evaluation.
+now prioritizes the [EPA and success-rate protocol](docs/EPA_SUCCESS_RATE.md),
+then quarterback performance, player availability and coaching tendencies.
+The pinned coverage audit is complete and fitting awaits approval.
+This work runs separately from live prediction evaluation.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.

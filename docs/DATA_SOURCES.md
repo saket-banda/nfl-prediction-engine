@@ -71,6 +71,8 @@ accept that revision.
   Its model can change history. The [nflfastR changelog](https://nflfastr.com/news/index.html)
   describes a revision affecting earlier seasons. Require an appropriate model
   vintage and training horizon before using these estimates.
+  The [A06 field audit and proposed EPA protocol](EPA_SUCCESS_RATE.md)
+  document the current coverage, provenance gap and proposed cutoff-scoped estimator.
 - **Injuries and player participation.** [Injury reports](https://nflreadr.nflverse.com/reference/load_injuries.html)
   need dated report versions. A final inactive list can reveal late decisions.
   The [update guide](https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html)

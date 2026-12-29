@@ -1428,3 +1428,16 @@ the sealed forecasts, fold and feature manifests, runtime, settings,
 seeds, MLflow database, results and both calibration plots. Margin
 above expectation stays in the candidate register. The next focus is
 new EPA and success-rate features under separately reviewed protocols.
+
+## Phase 4 · EPA and success-rate audit and proposal
+
+**2026-12-29 UTC · Audited and proposed.** The read-only A06 join matched
+456,018 eligible play keys in the 14 pinned season files. EPA and
+EPA-positive success each covered 456,016 plays. The 201,707 oriented
+series keys on screened plays had consistent vendor series labels.
+Repeated the aggregate audit byte for byte. Exact vendor EP training
+provenance and full event endpoints still require separate evidence.
+The [protocol](EPA_SUCCESS_RATE.md) proposes a cutoff-scoped project EP
+estimator, observed series conversion and five matched feature groups.
+Methodology and scoped A06 field reuse await approval. No fits or
+predictive comparisons occurred. Live and reserved-season work stay separate.
