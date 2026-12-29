@@ -1514,8 +1514,118 @@ focal histories, then verified the revised chronology and common
 predictor training membership against both frozen policy ledgers.
 The proposed evaluation has 1,496 of 1,839 original targets, 122 weeks
 and 478 of 543 recent diagnostic targets. See the
-[coverage and decision rules](EPA_RECONCILIATION.md#recommended-reduced-cohort-protocol-pending-approval)
+[coverage and decision rules](EPA_RECONCILIATION.md#reduced-cohort-protocol)
 for denominators and limitations. Pinned audit, source verification and
 scope checking were read-only. Zero fits, no scores, no MLflow run and
 no changes to the holdout, operational forecasts or Week 17 workflow.
 The revised cohort is proposed and requires owner approval.
+
+## Phase 4 · Reduced-cohort EPA owner approval
+
+On 2026-12-29 UTC the owner approved the reduced-cohort methodology and
+pinned A06 scope at `c8f5d3d`. The execution gate requires completed
+preflight before any model fitting. The holdout and Week 17 operations
+remain outside scope.
+
+## Phase 4 · Verified reduced-cohort EPA and success-rate result
+
+Run `epa-a06-reduced-01` finished on 2026-12-29 UTC at execution revision
+`3d32701bc228c8cab5f1b984de69f7f60f6bab16` under the owner's approval at
+`c8f5d3d`. It used pinned A06
+`a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`
+and the frozen [reduced cohort](EPA_RECONCILIATION.md#reduced-cohort-protocol).
+The default project environment lacked XGBoost, so the execution used the
+existing sealed-control environment with Python 3.14.6, XGBoost 3.2.0,
+NumPy 2.5.5, scikit-learn 1.8.0, Polars 2.2.0 and MLflow 3.19.0.
+The initial launch stopped at import before opening A06 or fitting.
+
+Preflight reproduced the source flags, quarantined 39 games, and verified
+the ordered eight-game focal histories, label eligibility, both binary
+classes in every training fold and common outer membership. Both policies
+used 2,743 own-cutoff feature rows and 1,496 outer games across 122 weeks,
+including 478 recent games (2022–2023). Accuracy used 1,491 decided games.
+Each team's offense and defense had at least 184 qualifying passes, 130
+rushes and 172 eligible series in its pooled histories. Coverage varied by
+team. Kansas City retained 79 of 115 outer games (68.7%).
+
+The run fit 2,743 cutoff-specific EP tables per policy using the frozen
+state bins and shrinkage toward the parent and grand means. It refit 488
+raw-B controls and 2,440 augmented game predictors on matched training
+keys, with zero new tuning trials. It used frozen annual learner settings
+and training-only scaling. The common cohort includes both timing-policy
+exclusions. Final outcomes were scored after the 244 policy-slate
+forecast files were sealed. An independent pass reproduced the sealed
+forecasts' game keys, metrics, calibration bins, paired contrasts,
+log-loss intervals and multiplicity bounds, and verified all 20 finished
+local MLflow runs.
+
+**None of the ten registered comparisons advanced.** XGBoost with series
+conversion had the largest mean log-loss decrease in both policies.
+Its nominal intervals and primary adjusted bound supported a decrease,
+but the gains of 0.004503 primary and 0.004367 lagged were both below
+0.005. Its 2022–2023 gain was smaller (0.002468 primary and 0.001318 lagged).
+The XGBoost-minus-logistic series increment had a primary 95% interval
+of [−0.004488, +0.001168], so the apparent difference in feature benefit
+between learners remains uncertain. Passing EPA and positive-EPA success
+helped XGBoost in the primary policy by the nominal interval. Neither
+passed the adjusted screen, and neither showed a supported gain under
+the lagged policy.
+
+| Feature and learner | Primary Δ log loss [95% interval] | Lagged Δ log loss [95% interval] | Primary 99.5% upper bound |
+| --- | ---: | ---: | ---: |
+| Overall EPA · Logistic | -0.001931 [-0.004127, +0.000293] | -0.001768 [-0.004102, +0.000603] | +0.000888 |
+| Overall EPA · XGBoost | -0.002707 [-0.005713, +0.000364] | -0.001565 [-0.004690, +0.001610] | +0.001311 |
+| Passing EPA · Logistic | -0.000361 [-0.002281, +0.001588] | -0.000472 [-0.002605, +0.001688] | +0.002222 |
+| Passing EPA · XGBoost | -0.002049 [-0.003824, -0.000305] | +0.000828 [-0.000728, +0.002418] | +0.000172 |
+| Rushing EPA · Logistic | +0.000053 [-0.002212, +0.002384] | +0.000500 [-0.001787, +0.002826] | +0.003063 |
+| Rushing EPA · XGBoost | -0.001712 [-0.004634, +0.001165] | -0.000018 [-0.002135, +0.002114] | +0.001916 |
+| Positive-EPA play success · Logistic | -0.001902 [-0.004925, +0.001066] | -0.001063 [-0.003901, +0.001718] | +0.001958 |
+| Positive-EPA play success · XGBoost | -0.003008 [-0.005394, -0.000415] | -0.000261 [-0.002697, +0.002184] | +0.000435 |
+| Series conversion · Logistic | -0.002901 [-0.005902, +0.000137] | -0.002541 [-0.005408, +0.000325] | +0.001035 |
+| Series conversion · XGBoost | -0.004503 [-0.007419, -0.001539] | -0.004367 [-0.007889, -0.000750] | -0.000548 |
+
+Differences are added-feature minus matched raw-B control, so negative
+log-loss changes favor the addition. Intervals use 10,000 paired
+season-stratified circular three-week draws, seed 42. The saved report
+also includes two- and four-week log-loss sensitivity, Brier and accuracy
+contrasts, per-season scores, calibration bins and recent diagnostics.
+
+| Matched arm | Primary log loss | Primary Brier | Primary accuracy | Lagged log loss | Lagged Brier | Lagged accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Raw B · Logistic | 0.647116 | 0.227435 | 62.91% | 0.649096 | 0.228354 | 62.51% |
+| Raw B · XGBoost | 0.648011 | 0.227920 | 63.58% | 0.646439 | 0.227403 | 63.65% |
+| Series conversion · Logistic | 0.644216 | 0.226001 | 63.85% | 0.646555 | 0.227130 | 63.31% |
+| Series conversion · XGBoost | 0.643509 | 0.225878 | 63.65% | 0.642072 | 0.225291 | 63.78% |
+
+**Decision.** Close this registered EPA screen. Preserve margin above
+expectation in the existing combined-feature candidate register. The
+reduced cohort estimates performance on games with clean eight-game
+inputs under both policies and has uneven season and team coverage.
+The A06 data are revised and have guided repeated studies. The
+multiplicity check covers this family of ten comparisons. The work
+supports no full-cohort, historical replay or deployment claim. The
+2024–2025 holdout and all Week 17 operations remained intact. The next
+research priority is a separately registered quarterback-performance
+source audit and protocol.
+
+Local artifacts are under `artifacts/epa_success_rate/epa-a06-reduced-01/`.
+The `preflight.json`, `provenance.json`, `outer_seal.json` and `results.json`
+files record the source receipt, execution configuration, cutoff and
+forecast evidence and full evaluation. The two calibration plots and
+per-fold design records are in the same run directory. The forecast-seal
+SHA-256 is `3f854c63fddf3dce2cada582c8598bccaa9f1f7b0dda3899b4342aaa77bc1da5`.
+The results SHA-256 is
+`2d08524f78846c7dad4f63bce0ef4bb27803a253f6d024425bc2c493a9f8c37d`.
+
+| Feature and learner | Primary local MLflow run | Lagged local MLflow run |
+| --- | --- | --- |
+| Overall EPA · Logistic | `c9afebd56a7141438a82d940a60d275f` | `039874ed59e746e4afdeca8dc23a8b61` |
+| Overall EPA · XGBoost | `04ffc32de3e84630b58cdf14016bdf69` | `60c5badaf5504e61a086f23932e6ac12` |
+| Passing EPA · Logistic | `1f25b25530c5412da493a2b23ff9490c` | `abc41b7e8f2a44ca8b81da6f63ad8e5d` |
+| Passing EPA · XGBoost | `5df3af17407445e7abd8ad5ad27a0db8` | `5f9cd8e364da4d4ead95549561a43655` |
+| Rushing EPA · Logistic | `9b0a454e994a4bafb39962f77c109c4d` | `4578b4ec6ba7469fbda838a618a4cf78` |
+| Rushing EPA · XGBoost | `399af582b2bf4dc7bc6fb4e949a4ae3f` | `bf3fa246dd364180b13e7f015ce2bc01` |
+| Positive-EPA play success · Logistic | `b8885c687e9d491e8e9105b91a99024e` | `04700118178b400fa5f0345b3d0e807d` |
+| Positive-EPA play success · XGBoost | `f5827f7e788a44e2857b71bd9fc403b6` | `8c41d16e31e14e438bb8155b34f9acdb` |
+| Series conversion · Logistic | `b7911e0f6a854aa39c661f0b3d9aae50` | `6afb6517442b474287ac0a8914c6cd8b` |
+| Series conversion · XGBoost | `e4154a03ef354e7a9a38e5449d8c1e9d` | `c187af0eab5d45129c6575bc45f9b10c` |

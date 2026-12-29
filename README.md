@@ -28,15 +28,12 @@ primary and 0.002628 under the one-week lag, below the 0.005 advancement
 threshold. See the [verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
 The [situational efficiency study](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result)
 is complete. All twelve feature–learner comparisons missed the
-advancement rule. The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence)
-now prioritizes the [EPA and success-rate protocol](docs/EPA_SUCCESS_RATE.md),
-then quarterback performance, player availability and coaching tendencies.
-The [EPA source preflight](docs/EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight)
-blocked all five groups before fitting. It identified conflicts in the
-approved event sequences. The [reconciliation review](docs/EPA_RECONCILIATION.md)
-verifies a proposed common cohort of 1,496 evaluation games. Owner approval
-is pending for the revised cohort. This work runs separately from live
-prediction evaluation.
+advancement rule. The [reduced-cohort EPA and success-rate study](docs/EXPERIMENT_LOG.md#phase-4--verified-reduced-cohort-epa-and-success-rate-result)
+tested five standalone additions on 1,496 matched games. None advanced.
+XGBoost with series conversion led the comparisons but fell below the
+practical gain threshold under both timing policies. The
+[roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence) next prioritizes
+quarterback performance, player availability and coaching tendencies.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.

@@ -333,7 +333,12 @@ blocked all five groups on pinned A06. A cutoff-safe estimator also
 requires unambiguous event order and endpoints. The
 [reconciliation proposal](EPA_RECONCILIATION.md) would quarantine games
 with unresolved inputs while preserving the registered checks and exact
-focal histories. The revised cohort and any source repair need owner review.
+focal histories. The owner approved this reduced cohort at `c8f5d3d`.
+The [completed evaluation](EXPERIMENT_LOG.md#phase-4--verified-reduced-cohort-epa-and-success-rate-result)
+found a supported reduction in log loss for XGBoost with series
+conversion under both timings. The effect fell below the practical
+threshold. The matched cohort has selection limitations and any source
+repair needs separate review.
 
 The recurring publication workstream preserves the frozen prospective arms
 and the same game, cutoff and market-quote requirements. Weeks without
