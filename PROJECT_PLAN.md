@@ -7,14 +7,16 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 4 · EPA coverage audit complete and protocol proposed, 2026-12-29 UTC.**
-The [audit and protocol](docs/EPA_SUCCESS_RATE.md) matched 456,018 cached
-play keys and leaves vendor EP, EPA and success as audit fields because
-their training provenance is unverified. The proposal adds five
-standalone groups, using a cutoff-scoped EP table and observed series
-conversion. Verify full transition and series reconstruction before
-fitting. Methodology and scoped A06 reuse await approval. The reserved
-seasons stay sealed and Week 17 evaluation proceeds independently.
+**Phase 4 · EPA and success-rate preflight blocked, 2026-12-29 UTC.**
+The owner approved the [protocol](docs/EPA_SUCCESS_RATE.md) at `19957d6`.
+The [preflight](docs/EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight)
+found event-order, scoring and series-endpoint conflicts. All 1,839
+outer EP training scopes per policy contained unresolved games.
+Series source issues blocked 132 primary and 130 lagged outer rows.
+All five groups stopped before fitting or performance evaluation.
+Reconciled event evidence for a separately reviewed source repair
+is required to resume this experiment. The holdout stays sealed and
+Week 17 evaluation proceeds independently.
 
 **Phase 4 · Situational efficiency comparison complete, 2026-12-29 UTC.**
 Run `situational-a06-02` completed 2,928 registered fits. All twelve
@@ -269,7 +271,7 @@ cannot establish causation.
 | Phase 4 schedule and legacy-feature work | **Owner direction · 2026-12-27 UTC** | Owner requested a new strength-of-schedule protocol first, then separately registered nonlinear reevaluations of earlier features. |
 | Strength-of-schedule methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner explicitly approved the [registered schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) at `e4cc3cd` for implementation, fitting and evaluation on pinned local A06. The 2024–2025 holdout stays sealed and live forecasts have an independent scope. |
 | Situational efficiency methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner approved the [situational protocol](docs/SITUATIONAL_EFFICIENCY.md) at `80a812f` for implementation, fitting and evaluation on pinned A06. The holdout stays sealed and live forecasting remains separate. |
-| EPA and success-rate methodology and A06 field reuse | **Pending owner approval** | Review the [coverage audit and protocol](docs/EPA_SUCCESS_RATE.md), including the project-fit EP model, endpoint preflight and scoped reuse of the pinned play files. |
+| EPA and success-rate methodology and A06 field reuse | **Approved · 2026-12-29 UTC** | Owner approved the [protocol](docs/EPA_SUCCESS_RATE.md) and scoped pinned A06 reuse at `19957d6`, with preflight before fitting, sealed holdout and separate Week 17 operations. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
@@ -332,7 +334,7 @@ live evaluation and keeps 2024–2025 sealed.
 | --- | --- |
 | 1 | **Strength of schedule · Complete.** The five standalone additions missed the registered rule in both learner families. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result) |
 | 2 | **Situational efficiency · Complete.** All twelve comparisons missed the advancement rule. [Verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result) |
-| 3 | **EPA and success rate · Proposed.** Verify scoring transitions and series endpoints, then test overall, passing and rushing EPA, positive-EPA play success, and observed series conversion as standalone additions. [Audit and protocol](docs/EPA_SUCCESS_RATE.md) |
+| 3 | **EPA and success rate · Blocked in preflight.** Preserve the five standalone groups pending a reviewed event-source repair. [Preflight](docs/EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight) |
 | 4 | **Quarterback performance.** Verify player and starting-QB identity, exposure and prior-game attribution. Prespecify minimum history and shrinkage for a performance group. |
 | 5 | **Player availability.** Audit dated quarterback status and injury or availability reports across positions, with verified player identities, publication times and weekly coverage. |
 | 6 | **Coaching tendencies.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |
