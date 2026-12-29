@@ -259,3 +259,14 @@ advancement rule. The underlying run directory has 244 sealed outer
 slates, each annual selection and a calibration report. An independent
 rescore verified the paired metrics and intervals. This follow-up has
 no reserved-season or live evaluation evidence.
+
+## Phase 4 follow-up · Strength of schedule
+
+The [schedule experiment record](EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result)
+links the approved protocol, two frozen controls per policy, execution
+revision, read-only A06 snapshot and twenty local MLflow runs. An
+independent rescore verified 463 rating histories, 244 sealed slates,
+the evaluation metrics and calibration bands, and the paired log-loss
+intervals and multiplicity bounds. The best mean gain missed the
+registered advancement threshold under both policies. The results
+cover revised retrospective development.

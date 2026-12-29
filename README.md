@@ -21,12 +21,16 @@ to prospective shadow comparison. Both reserved seasons are sealed.
 winners in the pooled A06 comparison, but all four matched log-loss tests
 missed the advancement rule. See the
 [verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result).
-The [strength-of-schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) is ready
-for owner review. The [revised roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence)
-schedules separately registered nonlinear reviews of earlier features
-next, then advanced efficiency, quarterback availability, coaching
-tendencies, injuries and player-level matchups. This work runs separately
-from live prediction evaluation.
+
+**Strength-of-schedule comparison complete.** Margin above expectation
+gave logistic regression the largest log-loss improvement, 0.002423 in
+primary and 0.002628 under the one-week lag, below the 0.005 advancement
+threshold. See the [verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
+The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence) schedules
+separately registered nonlinear reviews of earlier features next, then
+advanced efficiency, quarterback availability, coaching tendencies,
+injuries and player-level matchups. This work runs separately from live
+prediction evaluation.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.
@@ -325,6 +329,19 @@ keeps fold and feature hashes, trial predictions, annual settings, the
 sealed outer forecasts, the result and reliability plots. The
 [experiment log](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
 records the approval and run history.
+
+## Review the registered strength-of-schedule comparison
+
+The owner approved the [schedule protocol](docs/STRENGTH_OF_SCHEDULE.md)
+at `e4cc3cd`. The experiment reused the local XGBoost environment and
+the completed P01, B and XGBoost control records. From a clean checkout,
+the registered runner is
+`artifacts/xgboost-env/venv/bin/python -m nfl_prediction_engine.schedule_comparison RUN_ID`.
+The runner checks for an existing outer result before opening A06.
+The completed run's `results.json` and two calibration plots are under
+ignored `artifacts/strength_of_schedule/schedule-a06-01/`. The
+[experiment log](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result)
+records the decision and the provenance for inspecting that run.
 
 ## Reproduce the expanded coverage check
 

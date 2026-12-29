@@ -1236,3 +1236,96 @@ The holdout and live prediction workflows retain their existing scope.
 pinned A06 reuse at `e4cc3cd`, including implementation, fitting and
 evaluation. Both reserved seasons stay sealed and live forecasts
 continue independently.
+
+## Phase 4 · Verified A06 strength-of-schedule result
+
+**2026-12-29 UTC · Completed.** Run `schedule-a06-01` executed at
+`b4efec3322db9c2f89e75d53e13dc9671dfbd9dd` under the
+[approved protocol](STRENGTH_OF_SCHEDULE.md) at `e4cc3cd`. The read-only
+snapshot was `a38bed5bb004d0366260aa0ecc1b97b68450199506ad6d625a807ffe6a4beb2a`.
+Verified 173 raw-feature fold designs per policy, reproduced the
+two frozen controls on every outer slate, and checked the existing
+annual selections against their inner forecasts. The registered run
+fit 2,440 augmented weekly models with those fixed settings. Each
+policy matched 122 outer slates and 1,839 games. Accuracy uses
+1,832 decided games.
+
+All differences below are additions minus the same learner on raw
+B. Brackets contain the nominal 95% paired three-week-block interval.
+The last column is the primary one-sided 99.5% upper bound for the
+ten registered tests.
+
+| Feature group | Learner | Primary log-loss change [95% interval] | Lagged log-loss change [95% interval] | Adjusted primary upper |
+| --- | --- | ---: | ---: | ---: |
+| Schedule strength | Logistic | +0.000535 [−0.000738, +0.001797] | +0.000079 [−0.000788, +0.000899] | +0.002257 |
+| Schedule strength | XGBoost | −0.000154 [−0.001295, +0.000981] | −0.000088 [−0.000649, +0.000458] | +0.001360 |
+| Adjusted margin | Logistic | +0.000129 [−0.001160, +0.001398] | +0.000113 [−0.000904, +0.001117] | +0.001830 |
+| Adjusted margin | XGBoost | +0.001329 [−0.000892, +0.003487] | −0.000081 [−0.002467, +0.002296] | +0.004100 |
+| Adjusted passing | Logistic | +0.000586 [−0.000113, +0.001295] | +0.000459 [−0.000280, +0.001183] | +0.001510 |
+| Adjusted passing | XGBoost | +0.000243 [−0.000804, +0.001294] | +0.000131 [−0.000731, +0.001032] | +0.001629 |
+| Adjusted rushing | Logistic | −0.000546 [−0.000900, −0.000175] | −0.000454 [−0.000996, +0.000059] | −0.000051 |
+| Adjusted rushing | XGBoost | +0.000119 [−0.000303, +0.000535] | −0.000216 [−0.000738, +0.000288] | +0.000675 |
+| Margin above expectation | Logistic | −0.002423 [−0.004215, −0.000721] | −0.002628 [−0.004388, −0.000787] | −0.000176 |
+| Margin above expectation | XGBoost | −0.000022 [−0.000681, +0.000596] | −0.000307 [−0.000875, +0.000273] | +0.000763 |
+
+**Decision.** None of the ten pairs reached a 0.005 mean log-loss
+improvement under either timing policy. Close the registered study.
+Margin above expectation with logistic regression cleared the
+uncertainty checks under both policies and fell short of the
+practical gain. It picked 1,156 of 1,832 winners under primary
+timing, up from 1,142, and lowered Brier score from 0.227360 to
+0.226292. The same feature added essentially zero primary log-loss
+gain for XGBoost. The primary difference in feature effects between
+the learners was +0.002401 [0.000906, 0.003897] on log loss and is
+descriptive. Adjusted margin with logistic regression increased
+primary accuracy by 1.31 percentage points while increasing log
+loss by 0.000129.
+
+On the 543-game 2022–2023 subset, the logistic margin-above-expectation
+differences were −0.001622 [−0.003602, +0.000252] under primary
+timing and −0.001834 [−0.003579, −0.000102] under the lag.
+XGBoost adjusted passing improved primary log loss in that subset
+by 0.002037 with interval [−0.003792, −0.000298], while the primary
+full cohort had slightly higher loss. This subset overlaps the
+pooled cohort.
+
+In the primary 40–60% band, logistic margin above expectation
+averaged 50.77% versus 48.79% observed across 746 games. Raw logistic
+B averaged 50.89% versus 49.32% across 734 games in that band.
+Full calibration, accuracy, Brier score, learner comparisons,
+feature-by-learner differences, per-season estimates and two- and
+four-week log-loss sensitivity are in `results.json`.
+
+All training-fold diagnostic matrices had centered rank 25 across
+the raw features and all standalone additions. The strongest
+correlations involved raw and adjusted offensive passing rates,
+reaching 0.989 to three decimals under both policies. The
+diagnostic matrices measure overlap. Forecasts used single-group
+additions. A06 contains revised data, and prior development used
+the same seasons. The 99.5% bounds address the ten new comparisons
+within this run. Fresh evidence would require an independent study.
+
+The independent artifact check rebuilt all 463 source-cutoff history
+memberships, verified 244 sealed outer slates, and reproduced the
+scoring metrics, calibration, paired contrasts, log-loss intervals and
+multiplicity bounds. There were no missing core inputs or adjustment
+fallbacks on the observed A06 focal histories. Synthetic tests covered
+cutoff boundaries, venue signs, sparse and zero-play histories, sealed
+cohorts and retries. The run reused Python 3.14.6, XGBoost 3.2.0,
+NumPy 2.5.5, scikit-learn 1.8.0 and MLflow 3.19.0. The local artifacts
+retain the package versions, settings, seeds, rating and feature
+manifests, and both cohort calibration plots.
+
+| Feature group | Primary logistic | Primary XGBoost | Lagged logistic | Lagged XGBoost |
+| --- | --- | --- | --- | --- |
+| Schedule strength | `621ba6397f634e06b4e70e5ef18fb46f` | `68eb38a5cb3542958be7bb3bacb44787` | `be6e689b39854e769f28b84ba2c6821d` | `d27aa5f7e86d42eaa5aa92e920d918f1` |
+| Adjusted margin | `9a483f0c123644b0bed2aecde8084d99` | `b5f59e9985324df3bfcf4ddf935340df` | `2b918ad79ff4437d9557672f14fdf015` | `2fad3ba4cad94d62a0e516de9fde2850` |
+| Adjusted passing | `f2b2ab0fe42b463f94643ddcb8ce0e02` | `fe53104235ea42b885ca5e2d84403c45` | `18929165af474807bb1df3d0f23280b3` | `7d2a1518804d4e008cc40c03aae2a697` |
+| Adjusted rushing | `3aaf5e097ba342b9970d270f6990c1b1` | `1c2ff6ffcbe742df8e0a53476d4ccaf4` | `5789da17ea48421dbe879b4e8ad4e595` | `6a971bc321d24aaf8d3ca5a7ecb12eef` |
+| Margin above expectation | `953682ab07ba44d1840051e14ece62cc` | `9f69508937c247c8a3680cd8c2fbb179` | `ecd2941f60504156b3cd7dcb5833d49d` | `48df6d563a1d49ba9aecf7b974bf9c51` |
+
+All 20 MLflow runs finished. Ignored
+`artifacts/strength_of_schedule/schedule-a06-01/` holds the run record.
+The 2024–2025 holdout stays sealed and official Week 17 and preliminary
+forecasts continue independently. Legacy feature comparisons require
+their own registration and approval.

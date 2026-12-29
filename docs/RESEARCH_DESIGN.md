@@ -301,14 +301,16 @@ policies. The 2024–2025 holdout remains sealed. The
 [project plan](../PROJECT_PLAN.md#reopened-phase-4-sequence) specifies the
 order of future feature studies.
 
-The next [proposed schedule study](STRENGTH_OF_SCHEDULE.md) estimates
+The [schedule study](STRENGTH_OF_SCHEDULE.md) estimates
 opponent strength at each source game's own cutoff. It adds five groups
 individually to raw B. Logistic regression and XGBoost share the same
 inputs and reuse their respective recorded settings. The design compares
 feature value within each learner and the learner difference on identical
 features. A within-study multiplicity screen supplements the existing
-paired advancement rule. The earlier A06 runs still limit independent
-inference. Legacy feature groups have separate registration and approval
+paired advancement rule. All ten pairs missed the rule in the
+[completed run](EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
+The earlier A06 runs still limit independent inference. Legacy feature
+groups have separate registration and approval
 on the [roadmap](../PROJECT_PLAN.md#priority-2--legacy-feature-registrations).
 
 The recurring publication workstream preserves the frozen prospective arms

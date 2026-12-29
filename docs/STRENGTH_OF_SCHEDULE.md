@@ -1,8 +1,9 @@
 # Strength of schedule · Phase 4 development protocol
 
-**Proposed on 2026-12-27 UTC.** Owner approval of this methodology and
-reuse of the pinned A06 pipeline is required before fitting ratings,
-preprocessing or predictive models. The 2024–2025 holdout stays sealed.
+**Approved on 2026-12-29 UTC at `e4cc3cd`.** The owner approved this
+methodology and pinned A06 reuse. See the
+[verified run](EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
+The 2024–2025 holdout stays sealed.
 The frozen Model B and dynamic scoring forecasts continue under the
 existing preliminary and official Week 17 workflow.
 
@@ -227,7 +228,7 @@ conflicting evidence and preserve the registered game cohort.
 Keep outputs in ignored local research storage. Record the approved
 revision, executed code, snapshot, runtime, settings, seeds, all
 contrasts, limitations, failures and local MLflow run IDs in the
-[experiment log](EXPERIMENT_LOG.md#phase-4--strength-of-schedule-proposal).
+[experiment log](EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
 Approval of this proposal covers only this schedule study. The legacy
 feature studies on the [roadmap](../PROJECT_PLAN.md#reopened-phase-4-sequence)
 each need separate registration and approval.
