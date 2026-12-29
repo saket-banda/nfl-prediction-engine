@@ -26,9 +26,10 @@ missed the advancement rule. See the
 gave logistic regression the largest log-loss improvement, 0.002423 in
 primary and 0.002628 under the one-week lag, below the 0.005 advancement
 threshold. See the [verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
-The [situational efficiency protocol](docs/SITUATIONAL_EFFICIENCY.md)
-awaits approval. The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence)
-then prioritizes new features for EPA, success rate, quarterback
+The [situational efficiency study](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result)
+is complete. All twelve feature–learner comparisons missed the
+advancement rule. The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence)
+now prioritizes new features for EPA, success rate, quarterback
 performance, coaching tendencies and personnel availability. This
 work runs separately from live prediction evaluation.
 
@@ -342,6 +343,17 @@ The completed run's `results.json` and two calibration plots are under
 ignored `artifacts/strength_of_schedule/schedule-a06-01/`. The
 [experiment log](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result)
 records the decision and the provenance for inspecting that run.
+
+## Review the registered situational comparison
+
+The [situational protocol](docs/SITUATIONAL_EFFICIENCY.md) was approved at
+`80a812f`. It reused the local XGBoost environment, frozen controls and
+verified schedule focal-history records. The registered command is
+`artifacts/xgboost-env/venv/bin/python -m nfl_prediction_engine.situational_comparison RUN_ID`
+from a clean checkout. The runner checks for an existing outer result
+before opening A06. The [experiment log](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result)
+describes the completed run under ignored
+`artifacts/situational_efficiency/situational-a06-02/`.
 
 ## Reproduce the expanded coverage check
 

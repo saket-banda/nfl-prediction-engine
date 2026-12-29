@@ -1,6 +1,7 @@
 """Run the owner-approved strength-of-schedule comparison on pinned local A06."""
 
 import subprocess
+from collections.abc import Callable
 from contextlib import closing
 from dataclasses import asdict, dataclass
 from fcntl import LOCK_EX, LOCK_NB, flock
@@ -29,7 +30,7 @@ from .p01_scoring import Week
 from .p01_selection import BASE, Groups, P01Study
 from .retrospective import fingerprint, readonly
 from .schedule_controls import XGB_RUN, controls, verify_runtime
-from .schedule_evaluation import FEATURE_TESTS, evaluate, plot_reliability
+from .schedule_evaluation import SCHEDULE, FeaturePanel, evaluate, plot_reliability
 from .schedule_features import GROUPS, PENALTY, WINDOW, prepare_features
 from .team_form_comparison import frozen_b_folds, run_cli, verify_fold
 from .timing import POLICIES, paired_report
@@ -59,11 +60,13 @@ def fold_record(fold, frozen, keys, slate: Week) -> dict:
     }
 
 
-def prepare_policy(xgb, inputs, results, folder: Path, policy: str):
+def prepare_policy(
+    xgb, inputs, results, folder: Path, policy: str, feature_builder=prepare_features
+):
     check_scope(inputs, results)
     timing = paired_report(inputs, results, A06)
     candidate = CandidateInputs(inputs, results, A06)
-    features = prepare_features(candidate, timing, folder, policy)
+    features = feature_builder(candidate, timing, folder, policy)
     study = P01Study(candidate, features, policy, fit_logistic)
     calendar = {}
     for season, week, game, cutoff in inputs.execute(
@@ -153,7 +156,13 @@ def design_diagnostics(columns: tuple, training: np.ndarray) -> dict:
     }
 
 
-def forecast_policy(xgb, folder: Path, policy: str, prepared) -> int:
+def schedule_designs(fold):
+    return {
+        group: design(fold, ScheduleGroup(added=columns)) for group, columns in GROUPS.items()
+    }
+
+
+def forecast_policy(xgb, folder: Path, policy: str, prepared, comparison) -> int:
     study, outer, folds, penalties, trees, baseline = prepared
     example_configs = {}
     fits = 0
@@ -164,9 +173,9 @@ def forecast_policy(xgb, folder: Path, policy: str, prepared) -> int:
         base, base_record = design(fold, Groups())
         forecasts = dict(baseline[slate])
         designs = {"B": base_record}
-        pieces = [base.training]
-        for group, columns in GROUPS.items():
-            matrix, designs[group] = design(fold, ScheduleGroup(added=columns))
+        distinct = dict(zip(BASE, base.training.T, strict=True))
+        for group, (matrix, manifest) in comparison.designs(fold).items():
+            designs[group] = manifest
             if (
                 matrix.games != base.games
                 or matrix.labels != base.labels
@@ -178,7 +187,12 @@ def forecast_policy(xgb, folder: Path, policy: str, prepared) -> int:
                 )
             ):
                 raise CoverageError(f"Raw B columns differ for {policy} {group} {slate}.")
-            pieces.append(matrix.training[:, len(BASE) :])
+            for name, values in zip(designs[group]["columns"], matrix.training.T, strict=True):
+                if name in distinct and not np.array_equal(distinct[name], values):
+                    raise CoverageError(
+                        f"Shared feature {name} differs for {policy} {group} {slate}."
+                    )
+                distinct[name] = values
             logistic = fit_estimator(matrix.training, matrix.labels, penalties[year])
             forecasts[f"logistic_{group}"] = dict(
                 zip(
@@ -194,14 +208,15 @@ def forecast_policy(xgb, folder: Path, policy: str, prepared) -> int:
             fits += 2
         for values in forecasts.values():
             check_probabilities(values, targets)
-        names = BASE + tuple(name for columns in GROUPS.values() for name in columns)
         week_file = f"{year}-W{week:02}.json"
         write_record(
             folder / "designs" / week_file,
             record
             | {
                 "designs": designs,
-                "redundancy": design_diagnostics(names, np.concatenate(pieces, axis=1)),
+                "redundancy": design_diagnostics(
+                    tuple(distinct), np.column_stack(tuple(distinct.values()))
+                ),
             },
         )
         write_record(
@@ -218,7 +233,9 @@ def forecast_policy(xgb, folder: Path, policy: str, prepared) -> int:
             },
         )
         if (year, week + 1) not in outer:
-            print(f"{policy} {year}: matched schedule forecasts saved", flush=True)
+            print(
+                f"{policy} {year}: matched {comparison.panel.title} forecasts saved", flush=True
+            )
     write_record(folder / "resolved_booster_examples.json", example_configs)
     return fits
 
@@ -246,16 +263,38 @@ def log_runs(client, ids, report, folder: Path) -> None:
             client.log_artifact(run_id, str(folder / policy / "controls.json"))
 
 
-def execute(run_id: str, revision: str, folder: Path) -> None:
+@dataclass(frozen=True)
+class Comparison:
+    protocol: str
+    study: str
+    panel: FeaturePanel
+    features: Callable
+    designs: Callable
+    parameters: dict
+
+
+SCHEDULE_COMPARISON = Comparison(
+    PROTOCOL,
+    "StrengthOfSchedule",
+    SCHEDULE,
+    prepare_features,
+    schedule_designs,
+    {"rating_days": WINDOW.days, "rating_penalty": PENALTY},
+)
+
+
+def execute(run_id: str, revision: str, folder: Path, comparison=SCHEDULE_COMPARISON) -> None:
     import xgboost as xgb
 
-    subprocess.run(["git", "merge-base", "--is-ancestor", PROTOCOL, revision], check=True)
+    subprocess.run(
+        ["git", "merge-base", "--is-ancestor", comparison.protocol, revision], check=True
+    )
     folder.mkdir(exist_ok=False)
     try:
         snapshot = verified_a06()
         manifest = fingerprint(snapshot / "manifest.json")
         runtime = verify_runtime(manifest)
-        params = {"rating_days": WINDOW.days, "rating_penalty": PENALTY, "protocol": PROTOCOL}
+        params = comparison.parameters | {"protocol": comparison.protocol}
         write_record(
             folder / "provenance.json",
             {
@@ -265,12 +304,16 @@ def execute(run_id: str, revision: str, folder: Path) -> None:
                 "source_manifest": manifest,
                 "run_id": run_id,
                 "git_revision": revision,
-                "protocol_approval": PROTOCOL,
+                "protocol_approval": comparison.protocol,
                 "pipeline_approval": PIPELINE,
                 "generated_at_utc": now(),
                 "runtime": runtime | {"current_xgboost_build": xgb.build_info()},
                 "parameters": params
-                | {"logistic": SETTINGS, "xgboost": PARAMETERS, "groups": GROUPS},
+                | {
+                    "logistic": SETTINGS,
+                    "xgboost": PARAMETERS,
+                    "parents": comparison.panel.parents,
+                },
                 "packages": {dist.metadata["Name"]: dist.version for dist in distributions()},
             },
         )
@@ -285,33 +328,38 @@ def execute(run_id: str, revision: str, folder: Path) -> None:
                 revision,
                 run_id,
                 dataset="A06",
-                arms=tuple(FEATURE_TESTS),
-                study="StrengthOfSchedule",
+                arms=tuple(comparison.panel.feature_tests),
+                study=comparison.study,
                 model_params=params,
             ) as (client, ids),
         ):
             prepared = {}
             for policy, inputs in zip(POLICIES, (primary, lagged), strict=True):
                 print(
-                    f"{policy}: building cutoff-scoped ratings and verifying frozen controls",
+                    f"{policy}: building cutoff-scoped features and verifying frozen controls",
                     flush=True,
                 )
                 prepared[policy] = prepare_policy(
-                    xgb, inputs, historical, folder / policy, policy
+                    xgb, inputs, historical, folder / policy, policy, comparison.features
                 )
             calendars = {policy: state[1] for policy, state in prepared.items()}
             if calendars["primary"] != calendars["sensitivity"]:
                 raise CoverageError("Registered policies disagree on targets or cutoffs.")
             fits = sum(
-                forecast_policy(xgb, folder / policy, policy, state)
+                forecast_policy(xgb, folder / policy, policy, state, comparison)
                 for policy, state in prepared.items()
             )
-            if fits != 2440:
+            if fits != 122 * len(POLICIES) * len(comparison.panel.feature_tests):
                 raise CoverageError(f"Unexpected number of registered weekly fits: {fits}.")
             with closing(readonly(snapshot / "results.sqlite3")) as evaluation_results:
-                report = evaluate(folder, calendars, partial(result_score, evaluation_results))
+                report = evaluate(
+                    folder,
+                    calendars,
+                    partial(result_score, evaluation_results),
+                    panel=comparison.panel,
+                )
             write_record(folder / "results.json", report | {"augmented_predictive_fits": fits})
-            plot_reliability(folder, report)
+            plot_reliability(folder, report, panel=comparison.panel)
             log_runs(client, ids, report, folder)
     except Exception as error:
         write_record(
@@ -322,13 +370,13 @@ def execute(run_id: str, revision: str, folder: Path) -> None:
     write_record(folder / "status.json", {"status": "finished", "ended_at_utc": now()})
 
 
-def run(run_id: str, revision: str, folder: Path) -> None:
+def run(run_id: str, revision: str, folder: Path, comparison=SCHEDULE_COMPARISON) -> None:
     folder.parent.mkdir(parents=True, exist_ok=True)
     with (folder.parent / ".a06-run.lock").open("a") as lock:
         flock(lock, LOCK_EX | LOCK_NB)
         if next(folder.parent.glob("*/results.json"), None) is not None:
-            raise ValueError("The registered schedule outer evaluation already has a result.")
-        execute(run_id, revision, folder)
+            raise ValueError("The registered outer evaluation already has a result.")
+        execute(run_id, revision, folder, comparison)
 
 
 if __name__ == "__main__":

@@ -7,13 +7,16 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 4 · Situational efficiency proposal ready for review, 2026-12-29 UTC.**
-The [protocol](docs/SITUATIONAL_EFFICIENCY.md) registers six matched feature
-increments in logistic regression and XGBoost at frozen learner settings.
-Methodology and pinned A06 reuse await approval. Margin above expectation
-stays in the candidate register for a separately proposed combination.
-New feature discovery follows this experiment. Both reserved seasons
-stay sealed and live forecasting continues independently.
+**Phase 4 · Situational efficiency comparison complete, 2026-12-29 UTC.**
+Run `situational-a06-02` completed 2,928 registered fits. All twelve
+feature–learner comparisons missed the advancement rule. XGBoost's
+early-down rushing matchup products reduced primary log loss by 0.000504
+and increased lagged log loss by 0.000989. See the
+[verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result).
+Margin above expectation stays in the candidate register. The next
+priority is discovering new EPA and success-rate features, with separate
+protocol review. Both reserved seasons stay sealed and live forecasting
+continues independently.
 
 **Phase 4 · Strength-of-schedule comparison complete, 2026-12-29 UTC.**
 Run `schedule-a06-01` tested five groups with both learners under both
@@ -256,7 +259,7 @@ cannot establish causation.
 | XGBoost methodology and A06 pipeline reuse | **Approved · 2026-12-27 UTC** | Owner explicitly approved the [bounded protocol](docs/XGBOOST_PROTOCOL.md) at `8621666` for implementation, fitting and evaluation on the existing local A06 snapshot approved at `0e7c20b`. Both reserved seasons stay sealed. The live evaluation has its own scope. |
 | Phase 4 schedule and legacy-feature work | **Owner direction · 2026-12-27 UTC** | Owner requested a new strength-of-schedule protocol first, then separately registered nonlinear reevaluations of earlier features. |
 | Strength-of-schedule methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner explicitly approved the [registered schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) at `e4cc3cd` for implementation, fitting and evaluation on pinned local A06. The 2024–2025 holdout stays sealed and live forecasts have an independent scope. |
-| Situational efficiency methodology and A06 reuse | **Pending owner approval** | Review the [situational protocol](docs/SITUATIONAL_EFFICIENCY.md) and approve the exact reviewed revision and pinned A06 scope before fitting. |
+| Situational efficiency methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner approved the [situational protocol](docs/SITUATIONAL_EFFICIENCY.md) at `80a812f` for implementation, fitting and evaluation on pinned A06. The holdout stays sealed and live forecasting remains separate. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
@@ -318,7 +321,7 @@ live evaluation and keeps 2024–2025 sealed.
 | Order | Proposed work and boundary |
 | --- | --- |
 | 1 | **Strength of schedule · Complete.** The five standalone additions missed the registered rule in both learner families. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result) |
-| 2 | **Situational efficiency · Proposed.** Compare early-down, first-down and early-down matchup additions for passing and rushing in the two matched learners. [Protocol](docs/SITUATIONAL_EFFICIENCY.md) |
+| 2 | **Situational efficiency · Complete.** All twelve comparisons missed the advancement rule. [Verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result) |
 | 3 | **EPA and success rate.** Audit expected points added (EPA) provenance and prespecify a success-rate definition, play eligibility and denominators. Register each group separately after verifying coverage and cutoff-safe construction. |
 | 4 | **Quarterback performance.** Verify player and starting-QB identity, exposure and prior-game attribution. Prespecify minimum history and shrinkage for a performance group. |
 | 5 | **Coaching tendencies.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |
@@ -334,7 +337,7 @@ testing history. A prior null result stays in that history.
 
 | Study | Proposed comparison |
 | --- | --- |
-| Situational passing and rushing | The proposed fixed panel tests each first-down increment and its own early-down parent without outcome-driven branch selection. Preserve the 30-play fallback. |
+| Situational passing and rushing | The completed fixed panel tested each first-down increment against its own early-down parent and preserved the 30-play fallback. |
 | Offense–defense interactions | The current proposal tests early-down products within each family. Keep the completed P01 all-down products as historical evidence. |
 | Recency weighting and original opponent adjustment · Deferred | Keep their completed records. Prioritize new predictive features after the situational study. A future nonlinear revisit requires a separate hypothesis and registration. |
 
