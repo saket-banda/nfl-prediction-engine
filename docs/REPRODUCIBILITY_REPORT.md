@@ -278,3 +278,11 @@ records the preflight recovery, 2,928 registered fits, twelve paired
 tests, matched feature controls, and local run evidence. No contrast
 passed the advancement rule. Forecast seals and reported results were
 independently verified on pinned revised A06.
+
+## Phase 4 follow-up · EPA and success-rate preflight
+
+The [blocked source preflight](EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight)
+records event-order and endpoint conflicts, coverage by family and the
+affected feature and EP training scopes. The gate stopped all groups
+before fitting or model evaluation. The pinned snapshot and prospective
+work retain their separate scopes.

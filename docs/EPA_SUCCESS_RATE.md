@@ -1,8 +1,9 @@
 # EPA and success rate · Phase 4 audit and protocol
 
-**Audit completed and protocol proposed on 2026-12-29 UTC.** Approval of
-the methodology and scoped A06 field reuse is required before fitting an
-expected-points model, preprocessing or fitting a game predictor.
+**Approved on 2026-12-29 UTC at `19957d6`.** The
+[completed preflight](EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight)
+blocked all five groups before fitting. Its source evidence and scope
+manifests are available for review.
 Both reserved seasons stay sealed. Live forecasts and the official
 Week 17 evaluation continue independently.
 
@@ -197,3 +198,9 @@ For all arms, verify one-to-one rows, common fold membership and sealed
 forecasts before scoring. Record source and state rules, provenance,
 forecasts, folds, seeds, failures, uncertainty and local MLflow IDs.
 Keep raw data and artifacts local and the live workflow independent.
+
+From the repository root, run
+`.venv/bin/python -m nfl_prediction_engine.epa_preflight ATTEMPT_ID`
+to repeat source and fold preflight in a new ignored attempt directory.
+It writes a coverage report and both fit-scope manifests before returning
+a blocked result. It opens no game outcomes for performance scoring.

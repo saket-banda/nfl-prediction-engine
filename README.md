@@ -31,7 +31,9 @@ is complete. All twelve feature–learner comparisons missed the
 advancement rule. The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence)
 now prioritizes the [EPA and success-rate protocol](docs/EPA_SUCCESS_RATE.md),
 then quarterback performance, player availability and coaching tendencies.
-The pinned coverage audit is complete and fitting awaits approval.
+The [EPA source preflight](docs/EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight)
+blocked all five groups before fitting. It identified conflicts in the
+approved event sequences that require verified source reconciliation.
 This work runs separately from live prediction evaluation.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data

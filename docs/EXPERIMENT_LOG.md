@@ -1448,3 +1448,53 @@ predictive comparisons occurred. Live and reserved-season work stay separate.
 reuse at `19957d6`, including implementation, complete preflight and
 evaluation. The reserved seasons stay sealed and Week 17 operations
 retain their independent scope.
+
+## Phase 4 · EPA and success-rate source preflight
+
+**2026-12-29 UTC · Blocked before fitting.** The owner-approved
+`19957d6` design ran source preflight at `6a4f667` on the read-only
+pinned A06 snapshot. Reconciled the source projection to 643,377 event
+rows and 456,018 eligible A06 play keys. The
+regulation checks produced the following coverage and issues. Passing
+these row-level checks alone would still require a clear fitting scope.
+
+| Source check | Count |
+| --- | ---: |
+| Passing regulation plays with a classified transition | 265,569 / 265,576 |
+| Rushing regulation plays with a classified transition | 187,278 / 187,288 |
+| Valid state observations with an identified next score or half terminal | 505,365 |
+| Series reconciled after excluding 226 terminal-kneel series | 200,080 / 200,094 |
+| Games carrying EPA preflight issues | 31 |
+| Games carrying series preflight issues | 18 |
+
+The event scan used the pinned provider's official order sequence and
+treated play IDs as identities. Some official sequences tied across
+scrimmage plays. In Detroit at New Orleans, 2011 Week 13, the pinned
+records include two plays at 9:47 in the second quarter for the same
+three-yard Detroit rush. They have distinct play IDs and different
+series IDs. A later event in the supplied sequence returns the clock
+to 11:44. That is evidence of overlapping event blocks. The report also
+records 17 unresolved intervening events, scoring-flag disagreements
+with the running score, and series endpoint disagreements. These issue
+counts may overlap. No independent version of the overlapping game was
+present in the approved local cache.
+
+Both cutoff policies matched the verified ordered eight-game histories
+for 3,375 feature rows. Each row's planned EP fitting set excluded both
+teams' focal games and was bound to only eligible earlier games. All
+1,839 outer EP scopes per policy still included games with unresolved
+source issues. The series arm had 132 blocked primary and 130 blocked
+lagged outer rows. The protocol requires the matched cohort and verified
+inputs. **All five arms are blocked.** The gate produced zero EP fits,
+zero game-predictor fits and zero predictive evaluations. No performance
+metrics, forecast files or MLflow IDs were created.
+
+Ignored `artifacts/epa_success_rate/preflight-01/` contains the per-season
+coverage, per-game issue keys and both fold-scope manifests. The
+second preflight reproduced all three JSON files byte for byte.
+Synthetic tests cover scoring credit, half closures, tied sequences,
+missing keys and focal exclusions. A source repair would need an
+independently verified event version and reconciliation against the
+pinned keys. Review that repair before changing inputs or the cohort.
+Keep A06, margin above expectation, the sealed holdout and Week 17
+operations in their existing scopes.

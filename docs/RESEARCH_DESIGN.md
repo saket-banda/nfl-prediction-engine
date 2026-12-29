@@ -328,6 +328,11 @@ uses observed game events. The two learners share frozen settings,
 features and folds for five standalone additions. Full transition and
 series checks are a precondition for the affected fits.
 
+The [EPA and series preflight](EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight)
+blocked all five groups on pinned A06. A cutoff-safe estimator also
+requires unambiguous event order and endpoints. A source repair needs
+review before this design can proceed.
+
 The recurring publication workstream preserves the frozen prospective arms
 and the same game, cutoff and market-quote requirements. Weeks without
 verified same-season lookback or a timely full-slate capture remain gaps.
