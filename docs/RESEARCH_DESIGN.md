@@ -340,6 +340,12 @@ conversion under both timings. The effect fell below the practical
 threshold. The matched cohort has selection limitations and any source
 repair needs separate review.
 
+The [quarterback audit and proposal](QUARTERBACK_PERFORMANCE.md) tests
+player attribution separately from aggregate passing outcomes. Dated
+archives establish partial field availability. The proposed predictor
+uses prior games and excludes recorded target starters, which have no
+verified announcement timestamps in the pinned schedule.
+
 The recurring publication workstream preserves the frozen prospective arms
 and the same game, cutoff and market-quote requirements. Weeks without
 verified same-season lookback or a timely full-slate capture remain gaps.
