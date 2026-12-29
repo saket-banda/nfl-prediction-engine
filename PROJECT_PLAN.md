@@ -7,6 +7,16 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 4 · EPA reconciliation audit complete, 2026-12-29 UTC.**
+The [source review and reduced-cohort proposal](docs/EPA_RECONCILIATION.md)
+document 39 flagged games and distinguish upstream duplicates, vendor series
+conflicts and local handling of special events. Quarantining those games
+leaves 1,496 of 1,839 matched outer targets across all 122 weeks with
+the frozen eight-game histories and both Option C policies. A06 remains
+pinned. The owner needs to approve the reduced-cohort methodology and data
+scope before any fit. The 2024–2025 holdout stays sealed and Week 17
+continues independently.
+
 **Phase 4 · EPA and success-rate preflight blocked, 2026-12-29 UTC.**
 The owner approved the [protocol](docs/EPA_SUCCESS_RATE.md) at `19957d6`.
 The [preflight](docs/EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight)
@@ -14,8 +24,7 @@ found event-order, scoring and series-endpoint conflicts. All 1,839
 outer EP training scopes per policy contained unresolved games.
 Series source issues blocked 132 primary and 130 lagged outer rows.
 All five groups stopped before fitting or performance evaluation.
-Reconciled event evidence for a separately reviewed source repair
-is required to resume this experiment. The holdout stays sealed and
+A reviewed source repair would be required to run this original full-cohort design. The holdout stays sealed and
 Week 17 evaluation proceeds independently.
 
 **Phase 4 · Situational efficiency comparison complete, 2026-12-29 UTC.**
@@ -271,6 +280,7 @@ cannot establish causation.
 | Phase 4 schedule and legacy-feature work | **Owner direction · 2026-12-27 UTC** | Owner requested a new strength-of-schedule protocol first, then separately registered nonlinear reevaluations of earlier features. |
 | Strength-of-schedule methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner explicitly approved the [registered schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) at `e4cc3cd` for implementation, fitting and evaluation on pinned local A06. The 2024–2025 holdout stays sealed and live forecasts have an independent scope. |
 | Situational efficiency methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner approved the [situational protocol](docs/SITUATIONAL_EFFICIENCY.md) at `80a812f` for implementation, fitting and evaluation on pinned A06. The holdout stays sealed and live forecasting remains separate. |
+| EPA reduced cohort and quarantined source scope | **Pending owner review** | [Reconciliation proposal](docs/EPA_RECONCILIATION.md) retains 1,496 matched outer games under both timing policies. |
 | EPA and success-rate methodology and A06 field reuse | **Approved · 2026-12-29 UTC** | Owner approved the [protocol](docs/EPA_SUCCESS_RATE.md) and scoped pinned A06 reuse at `19957d6`, with preflight before fitting, sealed holdout and separate Week 17 operations. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
@@ -334,7 +344,7 @@ live evaluation and keeps 2024–2025 sealed.
 | --- | --- |
 | 1 | **Strength of schedule · Complete.** The five standalone additions missed the registered rule in both learner families. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result) |
 | 2 | **Situational efficiency · Complete.** All twelve comparisons missed the advancement rule. [Verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result) |
-| 3 | **EPA and success rate · Blocked in preflight.** Preserve the five standalone groups pending a reviewed event-source repair. [Preflight](docs/EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight) |
+| 3 | **EPA and success rate · Reduced cohort proposed.** Preserve the five standalone groups and seek approval for the verified matched cohort. The original full cohort needs a reviewed source repair. [Reconciliation review](docs/EPA_RECONCILIATION.md) |
 | 4 | **Quarterback performance.** Verify player and starting-QB identity, exposure and prior-game attribution. Prespecify minimum history and shrinkage for a performance group. |
 | 5 | **Player availability.** Audit dated quarterback status and injury or availability reports across positions, with verified player identities, publication times and weekly coverage. |
 | 6 | **Coaching tendencies.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |

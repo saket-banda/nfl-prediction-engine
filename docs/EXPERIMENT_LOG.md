@@ -1498,3 +1498,24 @@ independently verified event version and reconciliation against the
 pinned keys. Review that repair before changing inputs or the cohort.
 Keep A06, margin above expectation, the sealed holdout and Week 17
 operations in their existing scopes.
+
+## Phase 4 · EPA reconciliation and common-cohort verification
+
+On 2026-12-29 UTC, local audit `reconciliation-02` reproduced the exact
+season-level source reports of `preflight-02` and recorded the associated
+play IDs, successor records and series outcomes. The
+[source review](EPA_RECONCILIATION.md) reconciles specific event facts in six
+flagged games, including raw duplicates, scoring penalties, fair-catch
+kicks and inconsistent derived series labels. No repaired game was
+admitted. The same 39 games are quarantined across all proposed arms.
+
+The audit reproduced original per-row EP membership hashes and ordered
+focal histories, then verified the revised chronology and common
+predictor training membership against both frozen policy ledgers.
+The proposed evaluation has 1,496 of 1,839 original targets, 122 weeks
+and 478 of 543 recent diagnostic targets. See the
+[coverage and decision rules](EPA_RECONCILIATION.md#recommended-reduced-cohort-protocol-pending-approval)
+for denominators and limitations. Pinned audit, source verification and
+scope checking were read-only. Zero fits, no scores, no MLflow run and
+no changes to the holdout, operational forecasts or Week 17 workflow.
+The revised cohort is proposed and requires owner approval.

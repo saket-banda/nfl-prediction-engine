@@ -33,8 +33,10 @@ now prioritizes the [EPA and success-rate protocol](docs/EPA_SUCCESS_RATE.md),
 then quarterback performance, player availability and coaching tendencies.
 The [EPA source preflight](docs/EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight)
 blocked all five groups before fitting. It identified conflicts in the
-approved event sequences that require verified source reconciliation.
-This work runs separately from live prediction evaluation.
+approved event sequences. The [reconciliation review](docs/EPA_RECONCILIATION.md)
+verifies a proposed common cohort of 1,496 evaluation games. Owner approval
+is pending for the revised cohort. This work runs separately from live
+prediction evaluation.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.

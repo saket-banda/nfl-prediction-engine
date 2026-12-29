@@ -58,6 +58,19 @@ class GameEvents:
     series_excluded_kneels: int
     epa_issues: Counter
     series_issues: Counter
+    evidence: list | None = None
+
+    def flag(self, group, reason, *rows, **details):
+        (self.epa_issues if group == "epa" else self.series_issues)[reason] += 1
+        if self.evidence is not None:
+            self.evidence.append(
+                {
+                    "group": group,
+                    "reason": reason,
+                    "play_ids": [int(row["play_id"]) for row in rows if row is not None],
+                    **details,
+                }
+            )
 
 
 def normalize(team):
@@ -118,13 +131,12 @@ def signed(score, offense):
     return score[1] if score[0] == offense else -score[1]
 
 
-def validate_score_events(rows, teams):
-    issues = Counter()
+def validate_score_events(rows, teams, output):
     prior = (0, 0)
     for row in rows:
         tally = (row["total_home_score"], row["total_away_score"])
         if any(value is None for value in tally):
-            issues["missing running score"] += 1
+            output.flag("epa", "missing running score", row)
             continue
         try:
             score = score_event(row, teams)
@@ -135,9 +147,10 @@ def validate_score_events(rows, teams):
             scorer = teams.index(score[0])
             scoreboard_value = 6 if score[1] == 7 else score[1]
             if changes[scorer] != scoreboard_value or changes[1 - scorer] != 0:
-                issues["scoring flag differs from running score"] += 1
+                output.flag(
+                    "epa", "scoring flag differs from running score", row, score_change=changes
+                )
         prior = tally
-    return issues
 
 
 def complete_half(half, rows, all_rows):
@@ -155,8 +168,9 @@ def epa_half(rows, teams, eligible, complete, output):
     # Track ambiguity only as far back as a verified state or score resolves it.
     transition_block = False
     scoring_block = False
+    blocker = None
     if not complete:
-        output.epa_issues["unverified half terminal"] += 1
+        output.flag("epa", "unverified half terminal", *rows[-1:])
     for row in reversed(rows):
         identity = int(row["play_id"])
         team = normalize(row["posteam"])
@@ -166,7 +180,8 @@ def epa_half(rows, teams, eligible, complete, output):
         try:
             current_score = score_event(row, teams)
         except CoverageError as error:
-            output.epa_issues[str(error)] += 1
+            output.flag("epa", str(error), row)
+            blocker = row
             scoring_block = transition_block = True
         if current_score is not None:
             next_score, scoring_block = current_score, False
@@ -176,24 +191,26 @@ def epa_half(rows, teams, eligible, complete, output):
                     (cell, signed(next_score, team) if next_score else 0)
                 )
         elif official(row) and kind in SCRIMMAGE:
-            output.epa_issues["invalid official scrimmage state"] += 1
+            output.flag("epa", "invalid official scrimmage state", row)
             transition_block = True
+            blocker = row
         elif official(row) and kind not in OTHER:
-            output.epa_issues["unrecognized official event"] += 1
+            output.flag("epa", "unrecognized official event", row)
             transition_block = True
+            blocker = row
         if identity in eligible:
             family, expected_offense, expected_defense = eligible[identity]
             output.eligible[family] += 1
             if (team, normalize(row["defteam"])) != (expected_offense, expected_defense):
-                output.epa_issues["eligible play orientation mismatch"] += 1
+                output.flag("epa", "eligible play orientation mismatch", row)
             elif cell is None:
-                output.epa_issues["missing eligible state"] += 1
+                output.flag("epa", "missing eligible state", row)
             elif current_score is not None:
                 output.plays.append((team, family, cell, None, signed(current_score, team)))
                 output.valid_transitions[family] += 1
                 output.transition_types["score_terminal"] += 1
             elif transition_block:
-                output.epa_issues["unresolved intervening event"] += 1
+                output.flag("epa", "unresolved intervening event", row, blocker)
             elif next_cell is not None:
                 output.plays.append(
                     (team, family, cell, next_cell, 1 if team == next_team else -1)
@@ -207,18 +224,20 @@ def epa_half(rows, teams, eligible, complete, output):
                 output.valid_transitions[family] += 1
                 output.transition_types["half_terminal"] += 1
             else:
-                output.epa_issues["missing eligible endpoint"] += 1
+                output.flag("epa", "missing eligible endpoint", row)
         if cell is not None:
             next_cell, next_team, transition_block = cell, team, False
         elif current_score is not None:
             # A scoring event without a valid intervening snap needs explicit attribution.
             next_cell, next_team, transition_block = None, None, True
+            blocker = row
         elif official(row) and kind == "kickoff":
             transition_block = True
+            blocker = row
 
 
 def series_half(rows, teams, eligible, complete, output):
-    oriented, candidates = defaultdict(list), set()
+    oriented, candidates = defaultdict(list), defaultdict(list)
     following = {}
     next_snap = None
     for index in reversed(range(len(rows))):
@@ -230,7 +249,7 @@ def series_half(rows, teams, eligible, complete, output):
         offense = normalize(row["posteam"])
         key = (offense, row["series"])
         if int(row["play_id"]) in eligible:
-            candidates.add(key)
+            candidates[key].append(row)
         if (
             official(row)
             and offense in teams
@@ -248,7 +267,7 @@ def series_half(rows, teams, eligible, complete, output):
             or identity < 1
             or identity != int(identity)
         ):
-            output.series_issues["missing official series boundary"] += 1
+            output.flag("series", "missing official series boundary", *candidates[key])
             continue
         index, last = events[-1]
         if last["play_type"] == "qb_kneel":
@@ -257,7 +276,7 @@ def series_half(rows, teams, eligible, complete, output):
         try:
             score = score_event(last, teams)
         except CoverageError:
-            output.series_issues["ambiguous series score credit"] += 1
+            output.flag("series", "ambiguous series score credit", last)
             continue
         later = following[index]
         if score is not None:
@@ -267,7 +286,9 @@ def series_half(rows, teams, eligible, complete, output):
                 later is not None
                 and (normalize(later["posteam"]) != offense or later["series"] == identity)
             ):
-                output.series_issues["first-down endpoint lacks new same-offense series"] += 1
+                output.flag(
+                    "series", "first-down endpoint lacks new same-offense series", last, later
+                )
                 continue
             outcome = 1
         elif (
@@ -283,17 +304,24 @@ def series_half(rows, teams, eligible, complete, output):
         ):
             outcome = 0
         else:
-            output.series_issues["unresolved series terminal"] += 1
+            output.flag("series", "unresolved series terminal", last, later)
             continue
         supported = {row["series_success"] for _, row in events}
         if supported != {outcome}:
-            output.series_issues["observed endpoint conflicts with series evidence"] += 1
+            output.flag(
+                "series",
+                "observed endpoint conflicts with series evidence",
+                last,
+                later,
+                expected=outcome,
+                supplied=sorted(supported, key=str),
+            )
             continue
         count, successes = output.series[offense]
         output.series[offense] = (count + 1, successes + outcome)
 
 
-def reconcile(rows, teams, eligible):
+def reconcile(rows, teams, eligible, *, evidence=None):
     if len({row["game_id"] for row in rows}) != 1 or len(set(teams)) != 2:
         raise CoverageError("Invalid game scope.")
     keys = [row["play_id"] for row in rows]
@@ -315,21 +343,23 @@ def reconcile(rows, teams, eligible):
         0,
         Counter(),
         Counter(),
+        evidence,
     )
     sequence = [int(row["order_sequence"]) for row in rows]
     if sequence != sorted(sequence):
         raise CoverageError("Pinned row order differs from official event sequence.")
-    active_sequence = [
+    active_sequence = Counter(
         int(row["order_sequence"])
         for row in rows
         if official(row)
         and (row["play_type"] in SCRIMMAGE or row["first_down_penalty"] == 1)
         and row["qtr"] in (1, 2, 3, 4)
-    ]
-    if len(active_sequence) != len(set(active_sequence)):
-        output.epa_issues["tied official scrimmage sequence"] += 1
-        output.series_issues["tied official scrimmage sequence"] += 1
-    output.epa_issues.update(validate_score_events(rows, teams))
+    )
+    if any(count > 1 for count in active_sequence.values()):
+        tied = [row for row in rows if active_sequence[int(row["order_sequence"])] > 1]
+        for group in ("epa", "series"):
+            output.flag(group, "tied official scrimmage sequence", *tied)
+    validate_score_events(rows, teams, output)
     for half, quarters in (("Half1", (1, 2)), ("Half2", (3, 4))):
         group = [row for row in rows if row["game_half"] == half and row["qtr"] in quarters]
         complete = complete_half(half, group, rows)
