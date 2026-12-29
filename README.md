@@ -31,10 +31,10 @@ is complete. All twelve feature–learner comparisons missed the
 advancement rule. The [reduced-cohort EPA and success-rate study](docs/EXPERIMENT_LOG.md#phase-4--verified-reduced-cohort-epa-and-success-rate-result)
 tested five standalone additions on 1,496 matched games. None advanced.
 XGBoost with series conversion led the comparisons but fell below the
-practical gain threshold under both timing policies. The
-[roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence) next prioritizes
-a [quarterback performance protocol](docs/QUARTERBACK_PERFORMANCE.md)
-awaiting approval, followed by player availability and coaching tendencies.
+practical gain threshold under both timing policies. The [quarterback performance comparison](docs/EXPERIMENT_LOG.md#phase-4--verified-quarterback-performance-result)
+also completed on the matched reduced cohort. None of its four tests
+advanced. The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence) next
+prioritizes player availability and coaching tendencies.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.

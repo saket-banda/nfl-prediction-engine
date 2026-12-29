@@ -7,6 +7,14 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 4 · Quarterback performance comparison complete, 2026-12-29 UTC.**
+Run `qb-a06-01` verified preflight and evaluated 1,496 matched games.
+None of four comparisons advanced. Lead-passer attribution increased
+mean log loss relative to matched team rates in both learners and
+both policies. See the [verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-quarterback-performance-result).
+The next workstream is a separately reviewed player-availability
+audit and protocol. The holdout and Week 17 remain outside scope.
+
 **Phase 4 · Quarterback performance execution approved, 2026-12-29 UTC.**
 The owner approved the [quarterback protocol and scoped A06 reuse](docs/QUARTERBACK_PERFORMANCE.md)
 at `d09b7b5`. Verify source integrity, frozen histories, matched
@@ -374,7 +382,7 @@ live evaluation and keeps 2024–2025 sealed.
 | 1 | **Strength of schedule · Complete.** The five standalone additions missed the registered rule in both learner families. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result) |
 | 2 | **Situational efficiency · Complete.** All twelve comparisons missed the advancement rule. [Verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result) |
 | 3 | **EPA and success rate · Complete on the reduced cohort.** None of the ten tests advanced. The original full cohort remains blocked pending a reviewed source repair. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-reduced-cohort-epa-and-success-rate-result) |
-| 4 | **Quarterback performance · Approved, preflight required.** Dated publication coverage is partial. Test prior lead-passer rates against matched team rates. [Audit and proposed protocol](docs/QUARTERBACK_PERFORMANCE.md) |
+| 4 | **Quarterback performance · Complete.** All four comparisons missed the rule on the matched reduced cohort. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-quarterback-performance-result) |
 | 5 | **Player availability.** Audit dated quarterback status and injury or availability reports across positions, with verified player identities, publication times and weekly coverage. |
 | 6 | **Coaching tendencies.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |
 | 7 | **Player-level matchup analysis.** Register an offense–defense mechanism and verify player roles, exposure and opponent joins at the cutoff before testing interactions. |

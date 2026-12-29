@@ -1654,3 +1654,91 @@ The 2024–2025 holdout and Week 17 operations remain outside scope.
 On 2026-12-29 UTC the owner approved the quarterback performance
 protocol and scoped A06 reuse at `d09b7b5`. Complete preflight before
 fitting. Preserve the sealed 2024–2025 holdout and Week 17 operations.
+
+## Phase 4 · Verified quarterback performance result
+
+Run `qb-a06-01` finished on 2026-12-29 UTC at execution revision
+`70e94ea1cea75cef4270ecc10f09aea102f382e2` under the owner's approval
+at `d09b7b5`. Preflight verified the pinned A06 source manifest, the
+250,232 eligible non-sack attempts, scope receipts, chronological
+joins, frozen histories and both label classes in every training fold.
+The standalone check and execution recorded byte-identical preflight
+results. The default local environment lacked XGBoost, so the preflight
+and evaluation used the existing verified model runtime with Python
+3.14.6, XGBoost 3.2.0, scikit-learn 1.8.0, NumPy 2.5.5 and MLflow 3.19.0.
+
+Both policies used 2,743 own-week feature rows and 1,496 outer games
+over 122 weeks, including 478 recent games (2022–2023). Accuracy used
+1,491 decided games. Of the 2,992 outer team appearances per policy,
+72 primary and 77 lagged used the registered zero-deviation fallback.
+Missing majorities accounted for 2 and 4 respectively, with insufficient
+exposure accounting for the remaining 70 and 73. Team rates were retained
+for those rows. Final starter fields, injuries and vendor QB EPA were
+outside the experiment.
+
+The run refit 488 raw-B controls and 976 augmented models with zero new
+tuning trials. It used the frozen annual settings and fold-only scaling.
+It sealed 244 policy-slate forecast files before scoring. Independent
+recomputation matched all sealed files to the approved folds, reproduced
+the raw-B probabilities from the preceding reduced-cohort EPA experiment,
+and verified the metrics, calibration bins, paired point estimates and
+log-loss intervals, multiplicity bounds, and eight finished local
+MLflow records.
+
+**No registered comparison advanced.** Lead-passer attribution increased
+mean log loss relative to team rates in both learners under both
+policies. All four paired log-loss intervals included zero in both
+policies. Logistic team rates had small mean gains in both policies.
+Lagged XGBoost team rates had the largest single-policy gain, 0.000919.
+All four feature additions increased mean loss relative to their
+respective parents in the 2022–2023 diagnostic, in both timing policies.
+On primary XGBoost, the lead-passer arm picked more winners than raw B
+(64.19% versus 63.58%), while its log loss rose from 0.648011 to 0.648987.
+
+| Registered contrast | Primary Δ log loss [95% interval] | Lagged Δ log loss [95% interval] | Primary 98.75% upper bound |
+| --- | ---: | ---: | ---: |
+| Team rates vs. raw B · Logistic | -0.000135 [-0.002473, +0.002188] | -0.000371 [-0.002634, +0.001907] | +0.002537 |
+| Team rates vs. raw B · XGBoost | +0.000218 [-0.002425, +0.002739] | -0.000919 [-0.003856, +0.001961] | +0.003112 |
+| Lead passer vs. team rates · Logistic | +0.000246 [-0.003808, +0.004458] | +0.001294 [-0.001761, +0.004208] | +0.005018 |
+| Lead passer vs. team rates · XGBoost | +0.000758 [-0.001614, +0.003150] | +0.000892 [-0.000710, +0.002500] | +0.003477 |
+
+Negative changes favor the feature addition. The interval uses 10,000
+paired season-stratified circular three-week draws with seed 42.
+Advancement required at least 0.005 mean improvement and a nominal
+95% interval wholly favoring the addition in both policies, plus the
+primary multiplicity-adjusted upper bound below zero.
+
+| Arm | Primary log loss | Primary Brier | Primary accuracy | Lagged log loss | Lagged Brier | Lagged accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Raw B · Logistic | 0.647116 | 0.227435 | 62.91% | 0.649096 | 0.228354 | 62.51% |
+| Team rates · Logistic | 0.646982 | 0.227255 | 63.04% | 0.648725 | 0.228062 | 62.84% |
+| Lead passer · Logistic | 0.647228 | 0.227352 | 63.58% | 0.650020 | 0.228541 | 64.12% |
+| Raw B · XGBoost | 0.648011 | 0.227920 | 63.58% | 0.646439 | 0.227403 | 63.65% |
+| Team rates · XGBoost | 0.648229 | 0.227970 | 64.05% | 0.645519 | 0.226939 | 63.72% |
+| Lead passer · XGBoost | 0.648987 | 0.228329 | 64.19% | 0.646411 | 0.227355 | 63.85% |
+
+The result estimates the value of rate attribution to a prior-game
+proxy on the revised, selected A06 cohort. It leaves the question of
+verified starter availability open. The coverage audit documented
+partial point-in-time evidence and proxy mismatches. Repeated A06 use
+limits generalization. Close this registered screen and retain margin
+above expectation in the candidate register. Player availability is
+the next separately registered workstream. The 2024–2025 holdout
+stayed sealed and Week 17 operations remained unchanged.
+
+Local `artifacts/quarterback_performance/qb-a06-01/` contains
+`preflight.json`, `provenance.json`, `outer_seal.json`, `results.json`,
+calibration plots and per-fold design records. The evaluation includes
+year and recent scores, same-feature learner contrasts, Brier and
+accuracy intervals, and log-loss block-length sensitivity. SHA-256
+for the forecast seal is
+`2a95d230ff5fbcc6559d6193cb8cc7faa844b12d21c3ff209a95ec25c00daefb`.
+SHA-256 for the results is
+`42b41ac4e3b761e9ae7c357ccc4dc3b287e12001cf866ec40d10021f08361427`.
+
+| Feature and learner | Primary MLflow run | One-week lag MLflow run |
+| --- | --- | --- |
+| Team rates vs. raw B · Logistic | `34972e5690da448783934e208996a325` | `649db95e25c64805851f3a1709edcdcc` |
+| Team rates vs. raw B · XGBoost | `8dd0b4d2b30f457c9b58a96f7c9a99f4` | `2da16adc1c03401e808deb9d237df98f` |
+| Lead passer vs. team rates · Logistic | `aacf65036898472b814b6f90b38fb343` | `20970c71f4c845dead975e7dba3d33e3` |
+| Lead passer vs. team rates · XGBoost | `b56dd6215f484408a271c4ea21feea05` | `8d69de97b1ea4abeb304a0b83121ad76` |

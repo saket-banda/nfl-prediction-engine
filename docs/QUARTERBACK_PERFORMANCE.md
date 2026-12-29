@@ -176,3 +176,6 @@ Uses the existing verified caches, base R and the ignored reduced
 cohort manifests. The resulting JSON reports coverage and release
 receipts by season, cohort and timing policy. The approved A06 snapshot
 is read-only. No game labels are queried.
+
+The approved experiment is complete. See the [verified result](EXPERIMENT_LOG.md#phase-4--verified-quarterback-performance-result)
+for the matched comparisons, uncertainty and advancement decisions.
