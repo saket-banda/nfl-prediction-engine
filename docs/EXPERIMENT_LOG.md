@@ -1209,3 +1209,23 @@ seal, MLflow database and `results.json`. The reviewed calibration image
 `calibration-review.png` adjusts only the layout of the original
 `calibration.png`, which remains in the run record. Model outputs were
 generated in one A06 attempt.
+
+## Phase 4 · Strength-of-schedule proposal
+
+**2026-12-27 UTC · Proposed.** The owner requested schedule strength
+before nonlinear reevaluation of legacy features. The
+[draft protocol](STRENGTH_OF_SCHEDULE.md) retains B's raw inputs and
+proposes five separate additions built from prior opponents and games.
+The earlier point-margin replacement missed its advancement rule.
+Dynamic scoring tested expected points for the upcoming game. This
+proposal summarizes prior opponents and specifies new rating definitions,
+within-learner controls and between-learner contrasts before execution.
+
+The draft reuses frozen annual learner settings and the pinned A06
+folds under both timing policies, with one joint outer evaluation.
+The existing log-loss advancement threshold and paired intervals are
+supplemented by a multiplicity screen across the ten group–learner
+pairs. Record each future legacy set in its own approved protocol.
+Approval of the schedule methodology and A06 reuse is pending.
+No new ratings, fits, selections, evaluations or run IDs were created.
+The holdout and live prediction workflows retain their existing scope.

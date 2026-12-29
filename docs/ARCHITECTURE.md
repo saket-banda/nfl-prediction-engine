@@ -287,6 +287,13 @@ forecasts, annual settings and sealed outer forecasts in a separate
 ignored local run directory with local MLflow provenance. The run has
 no connection to the live adapters, database writers or scheduled jobs.
 
+The [proposed schedule study](STRENGTH_OF_SCHEDULE.md) reuses the
+read-only A06 and fold-verification paths. It would record each rating
+by policy and source-game cutoff, together with the ordered eligible
+history keys. The later forecast row joins only its own eight eligible
+games to those records. Both learners would use the same fold-local
+feature matrix per group, with results and MLflow tracking kept local.
+
 ### Market benchmark
 
 A read-only Kalshi adapter records exact receipts and reviewed contract

@@ -21,11 +21,12 @@ to prospective shadow comparison. Both reserved seasons are sealed.
 winners in the pooled A06 comparison, but all four matched log-loss tests
 missed the advancement rule. See the
 [verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result).
-The
-[research sequence](PROJECT_PLAN.md#reopened-phase-4-sequence) continues
-with strength-of-schedule adjustments, advanced team metrics, coaching
-tendencies, player availability and matchup-specific features. This work
-runs separately from live prediction evaluation.
+The [strength-of-schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) is ready
+for owner review. The [revised roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence)
+schedules separately registered nonlinear reviews of earlier features
+next, then advanced efficiency, quarterback availability, coaching
+tendencies, injuries and player-level matchups. This work runs separately
+from live prediction evaluation.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.
