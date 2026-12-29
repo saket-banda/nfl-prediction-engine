@@ -4,8 +4,8 @@ This outcome-free audit uses the original pinned A06 snapshot and the
 existing 2021–2023 processed archives. It tests whether quarterback
 attribution can support a revised-data experiment. It does not establish
 full historical replay. No model, scaler, group search or game-outcome
-evaluation was run. Methodology and scoped pipeline reuse await owner
-approval.
+evaluation was run. The owner approved the methodology and scoped A06 reuse at `d09b7b5`
+on 2026-12-29 UTC.
 
 ## Historical field coverage
 
@@ -79,7 +79,7 @@ examined selected games and does not fill the uncovered folds. No
 | NFL Next Gen Stats, ESPN QBR, and vendor EP-derived fields | Weekly Next Gen Stats begins in 2016 and ESPN QBR in 2006. Separate scope and exact historical release receipts are needed. Vendor QB EPA inherits the estimator provenance issue from the EPA audit. [Next Gen Stats](https://nflreadr.nflverse.com/reference/load_nextgen_stats.html) · [ESPN QBR](https://nflreadr.nflverse.com/reference/load_espn_qbr.html) · [EPA review](EPA_RECONCILIATION.md#vendor-epa-is-unsuitable-for-this-experiment) |
 | Injury reports, depth charts and announced starters | Availability is a separate hypothesis. It requires source timestamps, earlier versions and game-to-player identity checks. [Roster and injury update schedule](https://nflreadr.nflverse.com/articles/nflverse_data_schedule.html#nflverse-roster-depth-chart-and-injury-data) |
 
-## Proposed bounded comparison
+## Approved bounded comparison
 
 **Question.** Do completion and interception rates add to Model B's
 yardage and scoring form, and does attributing those same outcomes to
@@ -163,8 +163,8 @@ label classes. Test ties, insufficient exposure, multiple passers,
 franchise changes, later corrections and Week 1 handling. Record
 quarantine, fallback counts, forecast and design hashes, dependencies,
 seeds, metrics and local MLflow IDs. Keep the holdout and Week 17
-operations outside this study. The owner needs to approve this
-protocol and scoped pipeline reuse before any fit.
+operations outside this study. Execution is limited to the protocol and pipeline scope approved
+at `d09b7b5`.
 
 ## Reproduce the source audit
 

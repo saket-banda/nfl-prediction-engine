@@ -1648,3 +1648,9 @@ lead-passer comparison with team rates. Source audit report SHA-256 is
 `d8e3a262f9761b41da34d67aaae685359ce08d651cac5d7bffb703e426fc454f`.
 The exact source scope and proposed methodology require owner approval.
 The 2024–2025 holdout and Week 17 operations remain outside scope.
+
+## Phase 4 · Quarterback performance owner approval
+
+On 2026-12-29 UTC the owner approved the quarterback performance
+protocol and scoped A06 reuse at `d09b7b5`. Complete preflight before
+fitting. Preserve the sealed 2024–2025 holdout and Week 17 operations.

@@ -7,13 +7,18 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 4 · Quarterback performance execution approved, 2026-12-29 UTC.**
+The owner approved the [quarterback protocol and scoped A06 reuse](docs/QUARTERBACK_PERFORMANCE.md)
+at `d09b7b5`. Verify source integrity, frozen histories, matched
+training and target keys and both label classes before fitting.
+The 2024–2025 holdout and Week 17 operations stay outside scope.
+
 **Phase 4 · Quarterback coverage audit complete and protocol proposed, 2026-12-29 UTC.**
 The [quarterback audit and protocol](docs/QUARTERBACK_PERFORMANCE.md)
 verified passer identity and event flags on 250,232 qualifying pass
 attempts. Historical publication evidence is partial, so the proposed
 test uses the revised A06 reduced cohort and a prior-game lead-passer
-proxy. The owner needs to approve methodology and scoped pipeline reuse
-before fitting. Holdout and Week 17 operations remain outside scope.
+proxy. Holdout and Week 17 operations remain outside scope.
 
 **Phase 4 · Reduced-cohort EPA and success-rate comparison complete, 2026-12-29 UTC.**
 Run `epa-a06-reduced-01` passed preflight and evaluated 1,496 matched
@@ -303,7 +308,7 @@ cannot establish causation.
 | Phase 4 schedule and legacy-feature work | **Owner direction · 2026-12-27 UTC** | Owner requested a new strength-of-schedule protocol first, then separately registered nonlinear reevaluations of earlier features. |
 | Strength-of-schedule methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner explicitly approved the [registered schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) at `e4cc3cd` for implementation, fitting and evaluation on pinned local A06. The 2024–2025 holdout stays sealed and live forecasts have an independent scope. |
 | Situational efficiency methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner approved the [situational protocol](docs/SITUATIONAL_EFFICIENCY.md) at `80a812f` for implementation, fitting and evaluation on pinned A06. The holdout stays sealed and live forecasting remains separate. |
-| Quarterback performance methodology and scoped A06 field reuse | **Pending owner review** | [Quarterback audit and proposed protocol](docs/QUARTERBACK_PERFORMANCE.md) uses the frozen reduced cohort and a prior-game lead-passer proxy. |
+| Quarterback performance methodology and scoped A06 field reuse | **Approved · 2026-12-29 UTC** | The owner approved methodology and scoped A06 field reuse at `d09b7b5`. The [protocol](docs/QUARTERBACK_PERFORMANCE.md) uses the frozen reduced cohort and a prior-game lead-passer proxy. |
 | EPA reduced cohort and quarantined source scope | **Approved · 2026-12-29 UTC** | Owner approved methodology and scoped pipeline reuse at `c8f5d3d`. [Reconciliation proposal](docs/EPA_RECONCILIATION.md) retains 1,496 matched outer games under both timing policies. |
 | EPA and success-rate methodology and A06 field reuse | **Approved · 2026-12-29 UTC** | Owner approved the [protocol](docs/EPA_SUCCESS_RATE.md) and scoped pinned A06 reuse at `19957d6`, with preflight before fitting, sealed holdout and separate Week 17 operations. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
@@ -369,7 +374,7 @@ live evaluation and keeps 2024–2025 sealed.
 | 1 | **Strength of schedule · Complete.** The five standalone additions missed the registered rule in both learner families. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result) |
 | 2 | **Situational efficiency · Complete.** All twelve comparisons missed the advancement rule. [Verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result) |
 | 3 | **EPA and success rate · Complete on the reduced cohort.** None of the ten tests advanced. The original full cohort remains blocked pending a reviewed source repair. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-reduced-cohort-epa-and-success-rate-result) |
-| 4 | **Quarterback performance · Awaiting protocol approval.** Dated publication coverage is partial. Test prior lead-passer rates against matched team rates. [Audit and proposed protocol](docs/QUARTERBACK_PERFORMANCE.md) |
+| 4 | **Quarterback performance · Approved, preflight required.** Dated publication coverage is partial. Test prior lead-passer rates against matched team rates. [Audit and proposed protocol](docs/QUARTERBACK_PERFORMANCE.md) |
 | 5 | **Player availability.** Audit dated quarterback status and injury or availability reports across positions, with verified player identities, publication times and weekly coverage. |
 | 6 | **Coaching tendencies.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |
 | 7 | **Player-level matchup analysis.** Register an offense–defense mechanism and verify player roles, exposure and opponent joins at the cutoff before testing interactions. |

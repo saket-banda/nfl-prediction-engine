@@ -319,7 +319,8 @@ def build_features(events, rows, fixtures, features, eligible):
     return dict(fits)
 
 
-def forecast(xgb, folder, policy, features, plans, settings):
+def forecast(xgb, folder, policy, features, plans, settings, *, groups=COLUMNS):
+    all_columns = tuple(dict.fromkeys(col for columns in groups.values() for col in columns))
     penalties, trees, receipt = settings
     write_record(
         folder / policy / "controls.json",
@@ -339,14 +340,14 @@ def forecast(xgb, folder, policy, features, plans, settings):
         )
         cutoff = {row.key.game_id: row.key.cutoff_utc for row in targets}
         calendar[year, week] = cutoff
-        matrix, manifest = design((targets, training, labels), ScheduleGroup(added=ALL_COLUMNS))
+        matrix, manifest = design((targets, training, labels), ScheduleGroup(added=all_columns))
         columns = manifest["columns"]
-        if columns != list(BASE + ALL_COLUMNS) or not (
+        if columns != list(BASE + all_columns) or not (
             np.isfinite(matrix.training).all() and np.isfinite(matrix.targets).all()
         ):
             raise CoverageError(f"Invalid ordered fold matrix at {name}.")
         forecasts, design_hashes = {}, {}
-        for group, added in {"B": (), **COLUMNS}.items():
+        for group, added in {"B": (), **groups}.items():
             indices = [columns.index(c) for c in (*BASE, *added)]
             arm = replace(
                 matrix,
