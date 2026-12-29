@@ -22,7 +22,7 @@ EPA_GROUPS = ("overall_epa", "passing_epa", "rushing_epa", "positive_epa_success
 SERIES_GROUP = "series_success"
 
 
-def collect_event_coverage(inputs):
+def collect_event_coverage(inputs, *, issue_evidence=None):
     all_games, reports = {}, {}
     for season in range(2010, 2024):
         teams = dict(
@@ -50,7 +50,8 @@ def collect_event_coverage(inputs):
             raise CoverageError(f"Scope mismatch for season {season}.")
         for (game,), frame in games.items():
             rows = frame.to_dicts()
-            item = reconcile(rows, teams[game], keys[game])
+            evidence = [] if issue_evidence is not None else None
+            item = reconcile(rows, teams[game], keys[game], evidence=evidence)
             known = {int(row["play_id"]) for row in rows if row["qtr"] in (1, 2, 3, 4)}
             expected = Counter(keys[game][key][0] for key in keys[game].keys() & known)
             if item.eligible != expected:
@@ -79,6 +80,35 @@ def collect_event_coverage(inputs):
                     "epa": dict(item.epa_issues),
                     "series": dict(item.series_issues),
                 }
+                if issue_evidence is not None:
+                    flagged = {key for flag in evidence for key in flag["play_ids"]}
+                    issue_evidence[game] = {
+                        "flags": evidence,
+                        "plays": {
+                            int(row["play_id"]): {
+                                field: row[field]
+                                for field in (
+                                    "order_sequence",
+                                    "qtr",
+                                    "half_seconds_remaining",
+                                    "play_type",
+                                    "posteam",
+                                    "down",
+                                    "ydstogo",
+                                    "yardline_100",
+                                    "touchdown",
+                                    "td_team",
+                                    "safety",
+                                    "first_down",
+                                    "first_down_penalty",
+                                    "series",
+                                    "series_success",
+                                )
+                            }
+                            for row in rows
+                            if int(row["play_id"]) in flagged
+                        },
+                    }
             all_games[game] = item
         reports[str(season)] = {
             "games": len(teams),

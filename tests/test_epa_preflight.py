@@ -73,7 +73,17 @@ def test_incomplete_or_ambiguous_event_evidence_is_preserved():
     rows[1]["order_sequence"] = 1
     rows[1]["total_home_score"] = 0
     rows.pop()
-    data = reconcile(rows, ("A", "B"), {11: ("pass", "A", "B"), 8: ("run", "A", "B")})
+    evidence = []
+    data = reconcile(
+        rows, ("A", "B"), {11: ("pass", "A", "B"), 8: ("run", "A", "B")}, evidence=evidence
+    )
+    assert [flag["play_ids"] for flag in evidence if flag["reason"].startswith("tied")] == [
+        [11, 8],
+        [11, 8],
+    ]
+    assert next(flag for flag in evidence if flag["reason"].startswith("scoring"))[
+        "play_ids"
+    ] == [8]
     assert data.epa_issues["tied official scrimmage sequence"] == 1
     assert data.series_issues["tied official scrimmage sequence"] == 1
     assert data.epa_issues["scoring flag differs from running score"] == 1

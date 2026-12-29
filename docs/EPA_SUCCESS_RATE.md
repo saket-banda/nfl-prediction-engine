@@ -204,3 +204,7 @@ From the repository root, run
 to repeat source and fold preflight in a new ignored attempt directory.
 It writes a coverage report and both fit-scope manifests before returning
 a blocked result. It opens no game outcomes for performance scoring.
+
+The [reconciliation audit and reduced-cohort proposal](EPA_RECONCILIATION.md)
+documents the blocked source records and a separately approvable design.
+The original full-cohort preflight remains blocked.

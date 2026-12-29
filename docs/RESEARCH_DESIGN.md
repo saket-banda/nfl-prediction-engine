@@ -330,8 +330,10 @@ series checks are a precondition for the affected fits.
 
 The [EPA and series preflight](EXPERIMENT_LOG.md#phase-4--epa-and-success-rate-source-preflight)
 blocked all five groups on pinned A06. A cutoff-safe estimator also
-requires unambiguous event order and endpoints. A source repair needs
-review before this design can proceed.
+requires unambiguous event order and endpoints. The
+[reconciliation proposal](EPA_RECONCILIATION.md) would quarantine games
+with unresolved inputs while preserving the registered checks and exact
+focal histories. The revised cohort and any source repair need owner review.
 
 The recurring publication workstream preserves the frozen prospective arms
 and the same game, cutoff and market-quote requirements. Weeks without
