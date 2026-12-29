@@ -1441,3 +1441,10 @@ The [protocol](EPA_SUCCESS_RATE.md) proposes a cutoff-scoped project EP
 estimator, observed series conversion and five matched feature groups.
 Methodology and scoped A06 field reuse await approval. No fits or
 predictive comparisons occurred. Live and reserved-season work stay separate.
+
+## Phase 4 · EPA and success-rate owner approval
+
+**2026-12-29 UTC.** The owner approved methodology and scoped A06 field
+reuse at `19957d6`, including implementation, complete preflight and
+evaluation. The reserved seasons stay sealed and Week 17 operations
+retain their independent scope.
