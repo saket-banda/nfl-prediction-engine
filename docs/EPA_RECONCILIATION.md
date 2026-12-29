@@ -81,9 +81,10 @@ comparators. [Older EP methodology](https://opensourcefootball.com/posts/2020-09
    plays, series, fitting scopes and matched targets. Any unresolved
    game remains quarantined. Full-cohort recovery is unverified.
 
-## Recommended reduced-cohort protocol (pending approval)
+## Reduced-cohort protocol
 
-Run one reduced-cohort retrospective experiment under the original
+The owner approved this protocol and pinned A06 scope at `c8f5d3d` on
+2026-12-29 UTC. Run one reduced-cohort retrospective experiment under the original
 five feature groups and the original thresholds. The audit selected
 the cohort solely from frozen schedule keys and input integrity flags.
 The original read-only A06 snapshot and source hashes are preserved.

@@ -1514,8 +1514,15 @@ focal histories, then verified the revised chronology and common
 predictor training membership against both frozen policy ledgers.
 The proposed evaluation has 1,496 of 1,839 original targets, 122 weeks
 and 478 of 543 recent diagnostic targets. See the
-[coverage and decision rules](EPA_RECONCILIATION.md#recommended-reduced-cohort-protocol-pending-approval)
+[coverage and decision rules](EPA_RECONCILIATION.md#reduced-cohort-protocol)
 for denominators and limitations. Pinned audit, source verification and
 scope checking were read-only. Zero fits, no scores, no MLflow run and
 no changes to the holdout, operational forecasts or Week 17 workflow.
 The revised cohort is proposed and requires owner approval.
+
+## Phase 4 · Reduced-cohort EPA owner approval
+
+On 2026-12-29 UTC the owner approved the reduced-cohort methodology and
+pinned A06 scope at `c8f5d3d`. The execution gate requires completed
+preflight before any model fitting. The holdout and Week 17 operations
+remain outside scope.
