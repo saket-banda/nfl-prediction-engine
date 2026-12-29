@@ -1229,3 +1229,10 @@ pairs. Record each future legacy set in its own approved protocol.
 Approval of the schedule methodology and A06 reuse is pending.
 No new ratings, fits, selections, evaluations or run IDs were created.
 The holdout and live prediction workflows retain their existing scope.
+
+## Phase 4 · Strength-of-schedule owner approval
+
+**2026-12-29 UTC.** The owner approved the schedule methodology and
+pinned A06 reuse at `e4cc3cd`, including implementation, fitting and
+evaluation. Both reserved seasons stay sealed and live forecasts
+continue independently.
