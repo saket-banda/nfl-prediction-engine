@@ -321,6 +321,13 @@ All twelve tests missed the registered rule in the
 [completed run](EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result).
 The next roadmap priority is discovering new predictive features.
 
+The [EPA and success-rate proposal](EPA_SUCCESS_RATE.md) keeps vendor
+EP-derived fields in the coverage audit. It proposes project-fit EP using
+only cutoff-eligible games outside the focal histories. Series conversion
+uses observed game events. The two learners share frozen settings,
+features and folds for five standalone additions. Full transition and
+series checks are a precondition for the affected fits.
+
 The recurring publication workstream preserves the frozen prospective arms
 and the same game, cutoff and market-quote requirements. Weeks without
 verified same-season lookback or a timely full-slate capture remain gaps.
