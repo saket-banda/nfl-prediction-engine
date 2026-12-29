@@ -7,6 +7,17 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 4 · Strength-of-schedule proposal ready for review, 2026-12-27 UTC.**
+The owner requested explicit opponent-strength features first, followed
+by separately registered nonlinear comparisons of earlier feature groups.
+The [schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) adds five groups
+individually to raw Model B inputs and compares matched logistic and
+XGBoost models with frozen learner settings. It defines source-game
+cutoffs, paired advancement criteria and a screen for the ten new
+group–learner tests. The methodology and A06 reuse await owner approval
+against the reviewed revision. The 2024–2025 holdout stays sealed and
+live Week 17 evaluation proceeds independently.
+
 **Phase 4 · XGBoost comparison complete, 2026-12-27 UTC.**
 Run `xgb-a06-01` matched both incumbents on pinned A06. Full-cohort
 primary log loss changed by −0.002180 versus B and +0.001190 versus
@@ -15,7 +26,7 @@ advancement rule, so the XGBoost search is complete. The
 [run record](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
 has the paired intervals and the opposite 2022–2023 directions under
 the two timing policies. Strength-of-schedule adjustments are the next
-planned study, with a distinct hypothesis and review. The 2024–2025
+planned study, with its own proposed protocol. The 2024–2025
 holdout stays sealed. The live Week 17 evaluation continues independently.
 
 **Repository integration · 2026-12-27 UTC.** The owner directed that
@@ -238,6 +249,8 @@ cannot establish causation.
 | Renewed development methodology and pipeline scope | **Owner direction · 2026-12-24 UTC** | Owner authorized independent predictive optimization with B as benchmark at `bf49967`, using chronological development and a sealed holdout. The first protocol reuses the A06 pipeline approved at `0e7c20b`. New source intake follows its own availability and verification gates. |
 | Phase 4 reopening | **Owner direction · 2026-12-27 UTC** | Owner directed XGBoost protocol preparation from the integrated baseline `a7dcd49`, with a sealed holdout and separate live evaluation. |
 | XGBoost methodology and A06 pipeline reuse | **Approved · 2026-12-27 UTC** | Owner explicitly approved the [bounded protocol](docs/XGBOOST_PROTOCOL.md) at `8621666` for implementation, fitting and evaluation on the existing local A06 snapshot approved at `0e7c20b`. Both reserved seasons stay sealed. The live evaluation has its own scope. |
+| Phase 4 schedule and legacy-feature work | **Owner direction · 2026-12-27 UTC** | Owner requested a new strength-of-schedule protocol first, then separately registered nonlinear reevaluations of earlier features. |
+| Strength-of-schedule methodology and A06 reuse | **Pending owner approval** | Review the [schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) and confirm the exact reviewed revision and existing A06 scope before fitting. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
@@ -263,7 +276,7 @@ Focused research in Phase 4 resumes after the baseline works.
 | 1 · Setup | Inspect existing work, configure local Python, tests, GitHub Actions, privacy and cloud templates | Verified install, automated checks, architecture and review documents |
 | 2 · Historical data | Check terms and versions first. Collect approved sources, profile, clean and store reproducible snapshots | Source inventory, missingness and reconciliation reports, replay and leakage tests, pipeline review |
 | 3 · Exploration | Examine eligible development data and compare broad predictors after approvals | Candidate register, availability evidence, redundancy analysis and baseline rationale |
-| 4 · Focused improvement | Completed P01, Elo, recency weighting, opponent adjustment and dynamic scoring. Reopened predictive development starts with a bounded XGBoost comparison and continues in the order below | Registered chronological comparisons with matching features and folds, decision criteria, results and limitations |
+| 4 · Focused improvement | Completed P01, Elo, recency weighting, opponent adjustment, dynamic scoring and the initial XGBoost comparison. Next, study schedule strength and reevaluate legacy features with both learners | Registered chronological comparisons with matching features and folds, decision criteria, results and limitations |
 | 5 · Predictive modeling | Package B first as a reusable fit and complete weekly slate scorer | Versioned model, timestamped game forecasts, run provenance and safe retries |
 | 6 · Evaluation | Rehearse on A06 and compare challengers on matched development slates. Approve and freeze the final candidate, methodology and pipeline before reserved access | Accuracy, log loss, Brier score, calibration, uncertainty and an untouched final test |
 | 7 · Publication | Add Supabase migrations, scheduled forecasts and separate hypothetical selection tracking | Access tests, timestamped immutable records, safe retries, reconciled settlements and prospective history |
@@ -288,23 +301,46 @@ negative results forward before considering further variants.
 
 ### Reopened Phase 4 sequence
 
-The XGBoost proposal uses only the approved A06 scope. Each later feature
-study needs its own hypothesis, fixed comparison and review. Verify exact
-cutoff availability, source coverage and joins before introducing any
-additional inputs. Compare each feature change on common folds within the
-same model family. The workstream runs independently of live evaluation.
+The initial [XGBoost learner comparison](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
+is complete. Compare feature additions against the raw control within
+each learner and compare learners on identical inputs. Each study
+needs its own hypothesis, budget, advancement rule and approval.
+Verify exact cutoff availability, source coverage and joins before
+introducing additional inputs. The workstream runs independently of
+live evaluation and keeps 2024–2025 sealed.
 
 | Order | Proposed work and boundary |
 | --- | --- |
-| 1 | **XGBoost · Complete.** The bounded comparison matched both incumbents on their features and folds. The [verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result) missed the advancement rule. |
-| 2 | **Strength-of-schedule adjustments.** Prespecify a schedule-difficulty hypothesis and design it in light of the prior opponent-adjustment result. Use eligible earlier opponents and results. |
-| 3 | **Advanced team metrics.** Audit play definitions and coverage, then test one prespecified group of derived team metrics. |
-| 4 | **Coaching tendencies.** Define a stable team or coach attribution and record the minimum history and cutoff requirements before a comparison. |
-| 5 | **Player availability.** Start with quarterbacks when dated status revisions, player identity and matchup coverage can be verified at the cutoff. Record unresolved coverage before widening scope. |
-| 6 | **Matchup-specific features.** Register a specific offense–defense mechanism and test its features with a fixed budget on common games. |
+| 1 | **Strength of schedule · Proposed.** Test explicit schedule difficulty, adjusted point margin, adjusted passing and rushing efficiency, and margin above pregame expectation as five standalone additions. [Protocol](docs/STRENGTH_OF_SCHEDULE.md) |
+| 2 | **Legacy features with XGBoost · Planned.** Reevaluate the specific candidate groups below through separate, bounded registrations and matched logistic comparisons. |
+| 3 | **Advanced efficiency metrics.** Verify eligible play definitions, coverage and cutoff-safe rate construction before testing a prespecified group. |
+| 4 | **Quarterback availability.** Verify starting-QB identity and dated pregame status revisions, and measure complete weekly match coverage. |
+| 5 | **Coaching tendencies.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |
+| 6 | **Injuries.** Audit dated team status reports and roster identity before testing an availability group beyond quarterbacks. |
+| 7 | **Player-level matchup analysis.** Register an offense–defense mechanism and verify player roles, exposure and opponent joins at the cutoff before testing interactions. |
 
-Pause broad historical parser reconstruction, searches around unsuccessful
-P01 feature combinations and standalone methodological comparisons.
+#### Priority 2 · Legacy-feature registrations
+
+Use the original definitions as the starting candidate register and
+publish a distinct hypothesis, controls, search budget, cutoff tests and
+paired decision rule for each study before fitting. Record the full A06
+testing history. A prior null result stays in that history.
+
+| Study | Proposed comparison |
+| --- | --- |
+| Situational passing and rushing | Register the [passing and rushing early-down contrasts](docs/P01_CANDIDATES.md#candidate-inputs) separately. A first-down contrast can enter a new study only after its parent qualifies. Compare that child with the parent-only model. Preserve the 30-play fallback. |
+| Offense–defense interactions | Register the four fixed P01 products as one group on top of the raw components. Both learners receive the same products from training-standardized inputs. |
+| Recency-weighted performance | Register the [existing rank-weighted eight-game summaries](docs/RECENCY_WEIGHTED_FORM.md) versus the corresponding uniform summaries. Prespecify the permitted half-life or frozen selection procedure for each policy. |
+| Previously tested opponent adjustment | Register the [original shrunken raw-margin correction](docs/OPPONENT_ADJUSTED_STRENGTH.md) with the same replacement feature definition in both learners. Prespecify the permitted correction or frozen selection procedure for each policy. This recreation is a learner comparison for a legacy feature, separate from the proposed new schedule measures. |
+
+For each registration compare the augmented or replacement feature set
+with its raw control within logistic regression and within XGBoost.
+Compare learners on the same feature set and fold. Consider a combined
+group only after standalone evidence and a separately reviewed football
+hypothesis. Compare any proposed combination with its component arms.
+
+Pause broad historical parser reconstruction and unrestricted searches
+over feature combinations or hyperparameters.
 Retain the audit history and keep replay gaps separate from revised results.
 Supabase publication, its database contracts, a read-only dashboard, the
 final report and private learning notes remain deliverables.
@@ -443,6 +479,7 @@ selections each week with no real wagering.
 | 2026-12-23 | Owner selected P01 first and requested its revised methodology for review | Hold the learner fixed for the feature comparison. Keep the equal-budget search comparison and final evaluation outside this protocol. |
 | 2026-12-23 | Owner carried B forward and deferred the follow-up comparison after reviewing `167673d` | B led on pooled log loss and Brier score under both policies. Draft a separate locked final evaluation for review and keep 2024–2025 sealed. |
 | 2026-12-27 | Owner reopened Phase 4, starting with a bounded XGBoost proposal | Matching each incumbent's feature set isolates the learner change. The proposed experiment reuses A06 development seasons and leaves final and live evidence separate. |
+| 2026-12-27 | Owner prioritized schedule strength, then separately registered legacy-feature comparisons | The proposed schedule study adds one group at a time to raw B, reuses each learner's recorded settings and accounts for multiple A06 comparisons within the study. Approval is pending. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and
