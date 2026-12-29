@@ -313,10 +313,12 @@ The earlier A06 runs still limit independent inference. Legacy feature
 groups have separate registration and approval
 on the [roadmap](../PROJECT_PLAN.md#priority-2--legacy-feature-registrations).
 
-The [proposed situational study](SITUATIONAL_EFFICIENCY.md) fixes six
+The [situational study](SITUATIONAL_EFFICIENCY.md) fixes six
 increments across the two learners. The first-down and early-down
 matchup arms use their own early-down parent as the incremental control.
 Both learners use the same matrices and their recorded annual settings.
+All twelve tests missed the registered rule in the
+[completed run](EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result).
 The next roadmap priority is discovering new predictive features.
 
 The recurring publication workstream preserves the frozen prospective arms

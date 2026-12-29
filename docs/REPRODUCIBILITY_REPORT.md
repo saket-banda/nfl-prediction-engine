@@ -270,3 +270,11 @@ the evaluation metrics and calibration bands, and the paired log-loss
 intervals and multiplicity bounds. The best mean gain missed the
 registered advancement threshold under both policies. The results
 cover revised retrospective development.
+
+## Phase 4 follow-up · Situational efficiency
+
+The [verified report](EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result)
+records the preflight recovery, 2,928 registered fits, twelve paired
+tests, matched feature controls, and local run evidence. No contrast
+passed the advancement rule. Forecast seals and reported results were
+independently verified on pinned revised A06.

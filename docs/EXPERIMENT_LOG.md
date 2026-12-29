@@ -1352,3 +1352,79 @@ The preflight compared two spellings of the same UTC deadline as strings
 at 2011 Week 1. The stored focal game keys matched. The recovery compares
 parsed instants and tests both equivalent spellings and a genuinely
 different deadline. The protocol and cohort are unchanged.
+
+## Phase 4 · Verified A06 situational efficiency result
+
+**2026-12-29 UTC · Completed.** Run `situational-a06-02` executed at
+`0f253964e72483ee5a2150bab50ff95fce5fed5d` under the
+[approved protocol](SITUATIONAL_EFFICIENCY.md) at `80a812f`. It used
+the pinned A06 snapshot and the same Python 3.14.6, XGBoost 3.2.0,
+NumPy 2.5.5 and scikit-learn 1.8.0 runtime as the schedule study.
+The runner verified the frozen controls and 173 shared fold designs
+per policy. It made 2,928 new weekly fits with zero tuning trials.
+Each policy matched 122 slates and 1,839 games, including 1,832 with
+a winner. The 3,375 feature rows per policy had zero subgroup fallbacks.
+
+All contrasts are within the same learner. Early-down groups use raw B
+as control. First-down and matchup groups use their own early-down
+parent. Brackets contain the paired nominal 95% interval with
+three-week blocks. The last column gives the one-sided primary upper
+bound adjusted for the twelve tests.
+
+| Increment | Learner | Primary log-loss change [95% interval] | Lagged log-loss change [95% interval] | Adjusted primary upper |
+| --- | --- | ---: | ---: | ---: |
+| Early-down passing | Logistic | +0.001092 [−0.001028, +0.003199] | −0.000317 [−0.002125, +0.001499] | +0.003877 |
+| Early-down passing | XGBoost | +0.000794 [−0.000313, +0.001896] | +0.000073 [−0.000856, +0.001009] | +0.002230 |
+| Early-down rushing | Logistic | +0.001421 [−0.000299, +0.003148] | +0.001108 [−0.000696, +0.002956] | +0.003747 |
+| Early-down rushing | XGBoost | +0.000384 [−0.000673, +0.001445] | −0.000149 [−0.001488, +0.001228] | +0.001805 |
+| First-down passing | Logistic | +0.002828 [+0.000899, +0.004808] | +0.001738 [+0.000486, +0.003010] | +0.005463 |
+| First-down passing | XGBoost | +0.000486 [−0.000975, +0.002073] | +0.000427 [−0.001192, +0.001994] | +0.002710 |
+| First-down rushing | Logistic | +0.001190 [−0.000597, +0.003031] | +0.001158 [−0.000472, +0.002816] | +0.003676 |
+| First-down rushing | XGBoost | +0.000352 [−0.001197, +0.001838] | −0.000769 [−0.002690, +0.001180] | +0.002314 |
+| Early-down passing matchup | Logistic | +0.000529 [+0.000087, +0.001016] | +0.000827 [−0.000003, +0.001635] | +0.001216 |
+| Early-down passing matchup | XGBoost | +0.000356 [+0.000010, +0.000666] | −0.000264 [−0.000695, +0.000196] | +0.000763 |
+| Early-down rushing matchup | Logistic | +0.000315 [−0.000644, +0.001334] | +0.000214 [−0.000621, +0.001018] | +0.001691 |
+| Early-down rushing matchup | XGBoost | −0.000504 [−0.002089, +0.001057] | +0.000989 [−0.000153, +0.002150] | +0.001527 |
+
+**Decision.** Close the registered comparison. None of the twelve
+increments reached a 0.005 mean improvement under either policy.
+The strongest primary result, XGBoost's early-down rushing matchup,
+changed log loss by −0.000504 and Brier score by −0.000292 while
+accuracy fell by 0.11 percentage points relative to its parent.
+Its lagged log loss increased by 0.000989. The strongest lagged
+increment was XGBoost first-down rushing at −0.000769, with a nominal
+interval crossing zero. Logistic first-down passing increased log loss
+under both policies, with both nominal intervals entirely positive.
+
+On the overlapping 543-game recent subset, primary XGBoost rushing
+matchups changed log loss by −0.000549 [−0.003486, +0.002311]. The
+largest mean gain in the recent lagged slice was logistic early-down
+passing at −0.001644 [−0.004486, +0.001250]. In the primary 40–60%
+band, logistic early-down passing averaged 50.58% versus 47.93%
+observed (724 games). The analogous XGBoost band averaged 50.27%
+versus 46.83% observed (758 games). Five-band tables, Brier scores,
+accuracy, per-season results, direct learner contrasts, feature-by-learner
+differences, child comparisons with B and two- and four-week sensitivities
+are in the local report.
+
+An independent check verified 448 ordered focal-history manifests,
+244 sealed outer slates, all model metrics and calibration, the paired
+contrasts, log-loss intervals and multiplicity bounds, and the 24
+finished local MLflow runs. These estimates use revised A06 seasons
+already used in development. The 2024–2025 holdout stays sealed and
+operational forecasts continue independently.
+
+| Increment | Primary logistic | Primary XGBoost | Lagged logistic | Lagged XGBoost |
+| --- | --- | --- | --- | --- |
+| Early-down passing | `23f027fe4959473287eecb512d6a4514` | `c622c1b3557d437c8c1820994bc9a3d8` | `baba09108c284ef7941bda080aaae0c8` | `10fd80d1753c43039ca20902e6df632a` |
+| Early-down rushing | `409dc4e3ae68449a81c773e8b0af0419` | `768cbf827ebd4a40b93941b4e501403c` | `14a711b31dcc475aa830b544183518ec` | `b260ccaae79742c49b4112e9103b88fe` |
+| First-down passing | `71e8b639a42b4767a2f4337e9900ade5` | `e88cde2f3e6b4c19b732b83f44aeaae6` | `3e92ed6ef44d4ddeb92659f184c755b7` | `38e0202a90f24051b97af4e1ff1a5c40` |
+| First-down rushing | `9de117f38a85416eb4724500c0c158ca` | `67e0ae5ddf354a8386a39dcc10df447f` | `47daf8e4e4ec418b856a4f7814053b37` | `6cc4b17e45d740bda8b22b13df7e726c` |
+| Early-down passing matchup | `df54110435c340c88b81c783ebb060af` | `12a503b11c23412ebc18416cc6c40048` | `9b8b5cb56811414fb84b248a5296ddc8` | `dcd5521f76874dacb52d3d4d279dca47` |
+| Early-down rushing matchup | `218bd3fc173c4beea48c4cf14660fece` | `3f60688d37c64b3c9e58b9a55ab105b5` | `f6f0d85b08d74a49bff7331d212d1ec3` | `fc5199fc97a143e48ffa056404a0db54` |
+
+Ignored `artifacts/situational_efficiency/situational-a06-02/` contains
+the sealed forecasts, fold and feature manifests, runtime, settings,
+seeds, MLflow database, results and both calibration plots. Margin
+above expectation stays in the candidate register. The next focus is
+new EPA and success-rate features under separately reviewed protocols.

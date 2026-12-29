@@ -294,9 +294,9 @@ history keys. The later forecast row joins only its own eight eligible
 games to those records. Both learners use the same fold-local
 feature matrix per group, with results and MLflow tracking kept local.
 
-The [situational proposal](SITUATIONAL_EFFICIENCY.md) would reuse the A06
-feature and control checks. Matchup products would be derived from
-training-standardized early-down contrasts. Parent forecasts would serve
+The [situational runner](SITUATIONAL_EFFICIENCY.md) reuses the A06
+feature and control checks. Matchup products use
+training-standardized early-down contrasts. Parent forecasts serve
 as controls for both first-down and matchup increments.
 
 ### Market benchmark

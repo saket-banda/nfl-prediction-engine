@@ -1,7 +1,9 @@
 # Situational efficiency · Phase 4 development protocol
 
-**Proposed on 2026-12-29 UTC.** Fitting awaits approval of this
-methodology and pinned A06 reuse. The 2024–2025 holdout stays sealed.
+**Approved on 2026-12-29 UTC at `80a812f`.** The owner approved the
+methodology and pinned A06 reuse. See the
+[verified results](EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result).
+The 2024–2025 holdout stays sealed.
 The frozen live models, preliminary forecasts and official Week 17
 workflow continue independently.
 
@@ -51,8 +53,8 @@ the opposing side's early-down performance.
 
 Register all six comparisons before execution. A first-down or matchup
 arm retains its own early-down parent only. The fixed design evaluates
-child increments even if their
-parent's pooled result falls short. The contrasts against each parent
+child increments even if their parent's pooled result falls short.
+The contrasts against each parent
 isolate the increment. Also report each complete child arm against B
 as descriptive context for any future review.
 
