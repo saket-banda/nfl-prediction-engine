@@ -7,16 +7,15 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Phase 4 · Strength-of-schedule proposal ready for review, 2026-12-27 UTC.**
-The owner requested explicit opponent-strength features first, followed
-by separately registered nonlinear comparisons of earlier feature groups.
-The [schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) adds five groups
-individually to raw Model B inputs and compares matched logistic and
-XGBoost models with frozen learner settings. It defines source-game
-cutoffs, paired advancement criteria and a screen for the ten new
-group–learner tests. The methodology and A06 reuse await owner approval
-against the reviewed revision. The 2024–2025 holdout stays sealed and
-live Week 17 evaluation proceeds independently.
+**Phase 4 · Strength-of-schedule comparison complete, 2026-12-29 UTC.**
+Run `schedule-a06-01` tested five groups with both learners under both
+timing policies. Margin above expectation gave logistic regression the
+largest mean log-loss reduction, 0.002423 primary and 0.002628 lagged.
+Both gains fell below the 0.005 threshold and none of the ten
+group–learner pairs advanced. See the [verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result).
+The next planned work is a separately registered legacy-feature
+comparison. The 2024–2025 holdout stays sealed and Week 17 remains
+an independent workflow.
 
 **Phase 4 · XGBoost comparison complete, 2026-12-27 UTC.**
 Run `xgb-a06-01` matched both incumbents on pinned A06. Full-cohort
@@ -25,9 +24,8 @@ dynamic scoring. All four registered log-loss comparisons missed the
 advancement rule, so the XGBoost search is complete. The
 [run record](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-xgboost-result)
 has the paired intervals and the opposite 2022–2023 directions under
-the two timing policies. Strength-of-schedule adjustments are the next
-planned study, with its own proposed protocol. The 2024–2025
-holdout stays sealed. The live Week 17 evaluation continues independently.
+the two timing policies. The 2024–2025 holdout stays sealed. The live
+Week 17 evaluation continues independently.
 
 **Repository integration · 2026-12-27 UTC.** The owner directed that
 completed, tested milestones be merged into `main` through pull
@@ -250,7 +248,7 @@ cannot establish causation.
 | Phase 4 reopening | **Owner direction · 2026-12-27 UTC** | Owner directed XGBoost protocol preparation from the integrated baseline `a7dcd49`, with a sealed holdout and separate live evaluation. |
 | XGBoost methodology and A06 pipeline reuse | **Approved · 2026-12-27 UTC** | Owner explicitly approved the [bounded protocol](docs/XGBOOST_PROTOCOL.md) at `8621666` for implementation, fitting and evaluation on the existing local A06 snapshot approved at `0e7c20b`. Both reserved seasons stay sealed. The live evaluation has its own scope. |
 | Phase 4 schedule and legacy-feature work | **Owner direction · 2026-12-27 UTC** | Owner requested a new strength-of-schedule protocol first, then separately registered nonlinear reevaluations of earlier features. |
-| Strength-of-schedule methodology and A06 reuse | **Pending owner approval** | Review the [schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) and confirm the exact reviewed revision and existing A06 scope before fitting. |
+| Strength-of-schedule methodology and A06 reuse | **Approved · 2026-12-29 UTC** | The owner explicitly approved the [registered schedule protocol](docs/STRENGTH_OF_SCHEDULE.md) at `e4cc3cd` for implementation, fitting and evaluation on pinned local A06. The 2024–2025 holdout stays sealed and live forecasts have an independent scope. |
 | Elo methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [Elo protocol](docs/ELO_BENCHMARK.md) and reuse of the pinned A06 pipeline at `5f064be`. The approval covers the registered development comparison and advancement rule. |
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
@@ -276,7 +274,7 @@ Focused research in Phase 4 resumes after the baseline works.
 | 1 · Setup | Inspect existing work, configure local Python, tests, GitHub Actions, privacy and cloud templates | Verified install, automated checks, architecture and review documents |
 | 2 · Historical data | Check terms and versions first. Collect approved sources, profile, clean and store reproducible snapshots | Source inventory, missingness and reconciliation reports, replay and leakage tests, pipeline review |
 | 3 · Exploration | Examine eligible development data and compare broad predictors after approvals | Candidate register, availability evidence, redundancy analysis and baseline rationale |
-| 4 · Focused improvement | Completed P01, Elo, recency weighting, opponent adjustment, dynamic scoring and the initial XGBoost comparison. Next, study schedule strength and reevaluate legacy features with both learners | Registered chronological comparisons with matching features and folds, decision criteria, results and limitations |
+| 4 · Focused improvement | Completed P01, Elo, recency weighting, opponent adjustment, dynamic scoring, the initial XGBoost comparison and the schedule-strength study. Next, reevaluate legacy features with both learners | Registered chronological comparisons with matching features and folds, decision criteria, results and limitations |
 | 5 · Predictive modeling | Package B first as a reusable fit and complete weekly slate scorer | Versioned model, timestamped game forecasts, run provenance and safe retries |
 | 6 · Evaluation | Rehearse on A06 and compare challengers on matched development slates. Approve and freeze the final candidate, methodology and pipeline before reserved access | Accuracy, log loss, Brier score, calibration, uncertainty and an untouched final test |
 | 7 · Publication | Add Supabase migrations, scheduled forecasts and separate hypothetical selection tracking | Access tests, timestamped immutable records, safe retries, reconciled settlements and prospective history |
@@ -311,7 +309,7 @@ live evaluation and keeps 2024–2025 sealed.
 
 | Order | Proposed work and boundary |
 | --- | --- |
-| 1 | **Strength of schedule · Proposed.** Test explicit schedule difficulty, adjusted point margin, adjusted passing and rushing efficiency, and margin above pregame expectation as five standalone additions. [Protocol](docs/STRENGTH_OF_SCHEDULE.md) |
+| 1 | **Strength of schedule · Complete.** The five standalone additions missed the registered rule in both learner families. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result) |
 | 2 | **Legacy features with XGBoost · Planned.** Reevaluate the specific candidate groups below through separate, bounded registrations and matched logistic comparisons. |
 | 3 | **Advanced efficiency metrics.** Verify eligible play definitions, coverage and cutoff-safe rate construction before testing a prespecified group. |
 | 4 | **Quarterback availability.** Verify starting-QB identity and dated pregame status revisions, and measure complete weekly match coverage. |
@@ -480,6 +478,7 @@ selections each week with no real wagering.
 | 2026-12-23 | Owner carried B forward and deferred the follow-up comparison after reviewing `167673d` | B led on pooled log loss and Brier score under both policies. Draft a separate locked final evaluation for review and keep 2024–2025 sealed. |
 | 2026-12-27 | Owner reopened Phase 4, starting with a bounded XGBoost proposal | Matching each incumbent's feature set isolates the learner change. The proposed experiment reuses A06 development seasons and leaves final and live evidence separate. |
 | 2026-12-27 | Owner prioritized schedule strength, then separately registered legacy-feature comparisons | The proposed schedule study adds one group at a time to raw B, reuses each learner's recorded settings and accounts for multiple A06 comparisons within the study. Approval is pending. |
+| 2026-12-29 | Close the registered schedule comparison under the approved stopping rule | Margin above expectation improved logistic log loss under both timing policies by less than the minimum useful gain. All ten pairs missed the rule. The next proposed work requires its own registration. |
 
 Record the context, alternatives, evidence and superseded choice for future
 changes. See the [architecture](docs/ARCHITECTURE.md) and
