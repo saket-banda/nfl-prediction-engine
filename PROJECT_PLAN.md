@@ -7,6 +7,16 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Phase 4 · Reduced-cohort EPA and success-rate comparison complete, 2026-12-29 UTC.**
+Run `epa-a06-reduced-01` passed preflight and evaluated 1,496 matched
+games under both policies. None of ten comparisons advanced. XGBoost
+series conversion lowered log loss by 0.004503 primary and 0.004367
+lagged, below 0.005 despite passing the uncertainty checks. See the
+[verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-reduced-cohort-epa-and-success-rate-result).
+Continue with a separately reviewed quarterback-performance source
+audit and protocol. Keep margin above expectation in the candidate
+register, the 2024–2025 holdout sealed and Week 17 independent.
+
 **Phase 4 · Reduced-cohort EPA execution approved, 2026-12-29 UTC.**
 The owner approved the [reduced-cohort methodology and pinned A06 scope](docs/EPA_RECONCILIATION.md)
 at `c8f5d3d`. Complete the source, denominator and matched fold preflight
@@ -349,7 +359,7 @@ live evaluation and keeps 2024–2025 sealed.
 | --- | --- |
 | 1 | **Strength of schedule · Complete.** The five standalone additions missed the registered rule in both learner families. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-strength-of-schedule-result) |
 | 2 | **Situational efficiency · Complete.** All twelve comparisons missed the advancement rule. [Verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result) |
-| 3 | **EPA and success rate · Reduced cohort approved.** Preserve the five standalone groups and complete preflight on the verified matched cohort. The original full cohort needs a reviewed source repair. [Reconciliation review](docs/EPA_RECONCILIATION.md) |
+| 3 | **EPA and success rate · Complete on the reduced cohort.** None of the ten tests advanced. The original full cohort remains blocked pending a reviewed source repair. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-reduced-cohort-epa-and-success-rate-result) |
 | 4 | **Quarterback performance.** Verify player and starting-QB identity, exposure and prior-game attribution. Prespecify minimum history and shrinkage for a performance group. |
 | 5 | **Player availability.** Audit dated quarterback status and injury or availability reports across positions, with verified player identities, publication times and weekly coverage. |
 | 6 | **Coaching tendencies.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |

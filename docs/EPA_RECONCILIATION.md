@@ -208,3 +208,7 @@ scope. No live-validation claims follow from this audit.
 | `2022_14_MIN_DET` | series |
 | `2023_04_KC_NYJ` | EPA |
 | `2023_12_PIT_CIN` | series |
+
+The approved reduced-cohort experiment is complete. See the
+[verified evaluation](EXPERIMENT_LOG.md#phase-4--verified-reduced-cohort-epa-and-success-rate-result)
+for measured results, limitations and the decision on all ten comparisons.
