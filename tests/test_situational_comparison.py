@@ -3,12 +3,40 @@
 import numpy as np
 import pytest
 
+from nfl_prediction_engine import situational_comparison as situational
 from nfl_prediction_engine.baseline import write_record
 from nfl_prediction_engine.p01 import A06, CoverageError, FeatureKey, FeatureRow
 from nfl_prediction_engine.p01_selection import BASE, Groups
 from nfl_prediction_engine.schedule_evaluation import evaluate
 from nfl_prediction_engine.situational_comparison import PANEL, situational_designs
 from nfl_prediction_engine.xgboost_controls import read_json
+
+
+def test_focal_history_check_compares_utc_instants(tmp_path, monkeypatch):
+    reference = tmp_path / "verified"
+    cutoff = "2011-09-08T00:30:00+00:00"
+    write_record(reference / "status.json", {"status": "finished"})
+    write_record(
+        reference / "primary/focal_histories/2011-W01.json",
+        {
+            "games": {},
+            "policy": "primary",
+            "cutoff_utc": cutoff,
+        },
+    )
+    monkeypatch.setattr(situational, "SCHEDULE_REFERENCE", reference)
+    key = FeatureKey(A06, "primary", "game", "2011-09-08T00:30:00Z")
+    row = FeatureRow(key, {}, ())
+    monkeypatch.setattr(
+        situational, "checked_feature_week", lambda *args, **kwargs: ({key: row}, [])
+    )
+    timing = [{"policy": "primary", "season": 2011, "week": 1, "cutoff_utc": cutoff}]
+    assert situational.prepare_features(None, timing, tmp_path / "success", "primary") == {
+        key: row
+    }
+    key = FeatureKey(A06, "primary", "game", "2011-09-08T00:31:00Z")
+    with pytest.raises(CoverageError, match="cutoff differs"):
+        situational.prepare_features(None, timing, tmp_path / "failure", "primary")
 
 
 def test_products_use_pregame_parent_columns_and_mask_fallbacks_after_scaling():

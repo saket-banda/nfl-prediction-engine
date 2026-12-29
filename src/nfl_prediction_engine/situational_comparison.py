@@ -2,6 +2,7 @@
 
 from collections import Counter
 from dataclasses import replace
+from datetime import datetime
 from functools import partial
 from hashlib import sha256
 from pathlib import Path
@@ -51,11 +52,15 @@ def prepare_features(candidate, timing, folder: Path, policy: str):
                 f"Missing situational features for {policy} {name}: {failures[:3]}"
             )
         cutoff = week["cutoff_utc"]
+        deadline = datetime.fromisoformat(cutoff)
         if read_json(reference / name) != {
             "games": histories,
             "cutoff_utc": cutoff,
             "policy": policy,
-        } or any(key.cutoff_utc != cutoff or key in features for key in rows):
+        } or any(
+            datetime.fromisoformat(key.cutoff_utc) != deadline or key in features
+            for key in rows
+        ):
             raise CoverageError(
                 f"Pinned situational history or cutoff differs for {policy} {name}."
             )

@@ -1346,3 +1346,9 @@ has not begun. The holdout stays sealed and live forecasting is separate.
 **2026-12-29 UTC.** The owner approved the situational methodology and
 pinned A06 reuse at `80a812f` for implementation, fitting and evaluation.
 The 2024–2025 holdout stays sealed and the operational forecast scope is unchanged.
+
+Attempt `situational-a06-01` at `1058ba1` stopped before forecasting.
+The preflight compared two spellings of the same UTC deadline as strings
+at 2011 Week 1. The stored focal game keys matched. The recovery compares
+parsed instants and tests both equivalent spellings and a genuinely
+different deadline. The protocol and cohort are unchanged.
