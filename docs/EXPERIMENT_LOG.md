@@ -1879,3 +1879,63 @@ Results SHA-256 is
 | XGBoost Series | `539e65cf72e84b4cba2965cd2d2b1ebd` | `ad32780ef29a4d65a10bf4acf61a9ddb` |
 | XGBoost Dynamic + series | `834811ee7e1b435a95b42ca3bd5ec108` | `3d7f5979bf21460eb9e69726a5ae34ce` |
 | XGBoost Dynamic + series + margin | `c9673b5924304e479617275487182539` | `79f9b2afdab54d4e872a74f656662e90` |
+
+## Version 1 · Verified final holdout evaluation
+
+The owner approved the final Model B procedure at `fad445e` on
+2026-12-30 UTC. Execution froze four logistic fits on 2,743 common
+A06 fitting games at `8742831` before any reserved asset lookup.
+The independent verification checked logistic objective residuals,
+replayed probabilities and bound all fit artifacts to A06 and the
+approved training manifest. The first intake command stopped at the
+A06 gate because an interim shared classifier edit would change the
+pinned snapshot identity. The edit was reverted and restricted intake
+reused the original classifier expression in a separately scoped
+adapter. A06 files and the original classifier stayed intact.
+
+The restricted snapshot is
+`3a3e0b907f66f443ec0090c5d0552a35c6bec540f75d04a3d91db98a7a99b6f0`.
+The fixture source is the approved NFLVerse nfldata commit
+`79fe552fea78ae59ba10c1035a08caca97c8540b`. The season-specific
+processed play-by-play asset IDs are 896858931 (2024) and
+896856943 (2025). Source checksums and revisions are captured in the
+restricted source lock. Intake verified 544 regular-season targets
+and 72 policy-slate histories. A separate fixture-date check found zero
+regular-season mismatches in either season. Forecast and score code was sealed at
+`e28ae043bb909e15a4a92f7787cbf57c404af935`. The scoring process opened
+the separate label store once after all forecasts passed their seal,
+at 2026-12-30 04:05:31 UTC.
+
+Primary Model B log loss was 0.632042 against the constant 0.691538.
+Paired change was −0.059496 with interval [−0.092243, −0.023271].
+The registered directional rule supported Model B. The
+[research report](VERSION_ONE_RESEARCH_REPORT.md) contains accuracy,
+Brier score, calibration, sensitivity, per-season results and
+limitations. Metrics and intervals were independently verified.
+The dynamic comparison remains descriptive. No development decision
+or refit followed reserved access.
+
+Local data and receipts are under `artifacts/version_one/`.
+Fit seal SHA-256 is
+`077e183b6ff032ad9555a5d88b60913e5c4735da8787ce84d525863aa7d3b18e`.
+Forecast seal SHA-256 is
+`4cf4149eae8bc65e95122eea731f7dd8f2bd3e5e082a0d1f41aa6e4907411af8`.
+Results SHA-256 is
+`fc915d3826c9e803b323a4112cc59913d07a9e1d0b6377498cf6ace721a6d7d8`.
+
+| Arm | Primary local MLflow run | Lagged local MLflow run |
+| --- | --- | --- |
+| B | `9514ff3874954a9aa42baf1ac2aa0244` | `ef4f41dbd7fd4aeb9142c6d671f74a59` |
+| dynamic | `4d9b394694204ccba178080f2a39a25f` | `dd3dd1b2c39944408252bffc6c18d89c` |
+| reference | `13f7c8a03a8048719854e401b109f590` | `701336ca026e4165bd718cf72f923cb7` |
+
+### Dashboard and Week 17 release gate
+
+All 17 dashboard, market and isolated PostgreSQL acceptance checks
+passed in the dashboard environment. The sandboxed attempt could not
+initialize the disposable PostgreSQL cluster. The authorized local
+retry passed all cases without connecting to the hosted project.
+The XGBoost tests also passed in their pinned runtime. A read-only
+GitHub check confirmed the Week 17 paper pilot remains active. No jobs
+were dispatched and no workflow or dashboard code changed. Real
+Week 17 capture and settlement are pending.

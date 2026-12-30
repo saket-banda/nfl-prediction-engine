@@ -379,3 +379,12 @@ blocks. No game-specific interval or model-disagreement measure has
 been validated. The dashboard signal is
 `100 × |home win probability − 0.50|` percentage points. Injuries and
 quarterback availability have no validated feature path in either fit.
+
+## Version 1 final evaluation
+
+The [approved final protocol](VERSION_ONE_FINAL_EVALUATION.md) used
+fixed Model B and descriptive logistic dynamic scoring on both entire
+reserved regular seasons. The [research report](VERSION_ONE_RESEARCH_REPORT.md)
+records the sole confirmatory test against the frozen home-win reference.
+It documents the revised-data and generalization limitations, and
+keeps the pending Week 17 operational record separate.

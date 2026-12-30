@@ -1,4 +1,4 @@
-# Version 1 · Final model selection and holdout protocol for approval
+# Version 1 · Final model selection and holdout protocol
 
 **Nominee: logistic Model B.** The
 [final A06 experiment](EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result)
@@ -6,9 +6,10 @@ completed and no combination passed. The registered fallback therefore
 nominates Model B. Phase 4 exploration is permanently closed for
 Version 1. The proposed final comparison uses the frozen Model B,
 logistic dynamic scoring as a descriptive comparator, and a constant
-home-win reference. This wider comparison needs separate methodology,
-restricted pipeline and scoped access approval. The existing B-only
-approval and fit seal apply to their original scope.
+home-win reference. The owner approved the final methodology, restricted pipeline,
+source scope and access at `fad445e` on 2026-12-30 UTC. The
+A06-only freeze preceded restricted lookup. The single evaluation is
+complete. [Research report](VERSION_ONE_RESEARCH_REPORT.md)
 
 ## Freeze once on A06
 

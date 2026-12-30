@@ -306,3 +306,12 @@ The project concludes after Version 1. The [research directions](FUTURE_RESEARCH
 describe possible benefits, limitations and data requirements for
 availability, coaching, matchups, tracking, neural models, ensembles
 and better source infrastructure.
+
+## Version 1 final evaluation
+
+The [research report](VERSION_ONE_RESEARCH_REPORT.md) and
+[final run record](EXPERIMENT_LOG.md#version-1--verified-final-holdout-evaluation)
+document the verified A06 fit seal, restricted source lock, 72 sealed
+slates, single outcome join and independent statistical checks.
+The four frozen fits and restricted row-level artifacts are local.
+Week 17 prospective evidence remains a separate pending section.

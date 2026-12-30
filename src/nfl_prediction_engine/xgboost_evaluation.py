@@ -20,7 +20,12 @@ METRICS = ("log_loss", "brier", "accuracy_pp")
 
 
 def verified_outer(
-    folder: Path, calendars: dict, seal: dict | None = None, *, arms: tuple = ARMS
+    folder: Path,
+    calendars: dict,
+    seal: dict | None = None,
+    *,
+    arms: tuple = ARMS,
+    snapshot: str = A06,
 ) -> tuple[dict, dict]:
     """Read each persisted slate once and bind its exact content before scoring."""
     if set(calendars) != set(POLICIES) or calendars["primary"] != calendars["sensitivity"]:
@@ -39,7 +44,7 @@ def verified_outer(
             if (
                 digest != fingerprint(path)
                 or (row["snapshot"], row["policy"], row["season"], row["week"])
-                != (A06, policy, year, week)
+                != (snapshot, policy, year, week)
                 or row["target_cutoffs"] != keys
                 or set(row["arms"]) != set(arms)
             ):

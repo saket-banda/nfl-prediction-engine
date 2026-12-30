@@ -4,6 +4,22 @@ Do more specific team statistics and opponent interactions improve predictions
 on future NFL games? This project will compare those features against a common
 baseline on the same games, with the same information cutoff.
 
+## Version 1 results
+
+The [research report](docs/VERSION_ONE_RESEARCH_REPORT.md) contains the
+completed, single 2024–2025 holdout evaluation. On 544 games, fixed
+Model B reduced primary log loss from 0.691538 to 0.632042 against the
+frozen home-win reference. The paired 95% interval for the loss
+difference was [−0.092243, −0.023271]. Dynamic scoring remains a
+descriptive comparison. Phase 4 exploration is closed.
+
+The [Week 17 results section](docs/VERSION_ONE_RESEARCH_REPORT.md#week-17-prospective-results--pending)
+is pending the existing automated capture and settlement. January 9,
+2027 remains the target for the final Version 1 release.
+[Future Research](docs/FUTURE_RESEARCH.md) documents unimplemented topics.
+
+## Development record
+
 **P01 development run complete.** On pinned A06, HM increased mean
 log loss by 0.002916 per game relative to B under the primary Option C
 policy. Both policies used the same 1,839 development targets. See the
@@ -38,7 +54,7 @@ targets January 9, 2027. The project concludes after Version 1.
 The [final combined-feature evaluation](docs/EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result)
 closed Phase 4 exploration. None of 18 contrasts advanced. Logistic
 Model B is nominated for the [final holdout protocol](docs/VERSION_ONE_FINAL_EVALUATION.md),
-which awaits approval and a verified freeze. The
+which was approved, frozen and evaluated once. The
 [availability audit](docs/PLAYER_AVAILABILITY.md) and
 [Future Research](docs/FUTURE_RESEARCH.md) document open questions and
 data requirements.

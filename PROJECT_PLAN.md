@@ -2,25 +2,27 @@
 
 **Model B local slate workflow verified.** On pinned A06, B picked
 1,142 of 1,832 decided games correctly (62.34%) and had log loss 0.646564
-across 1,839 games. The 2024–2025 holdout remains sealed. No complete
-season is verified for historical replay.
+across 1,839 games. The 2024–2025 holdout has been evaluated once under the approved
+revised-data procedure. No complete season is verified for historical replay.
 
 ## Current handoff
 
-**Version 1 · Phase 4 exploration permanently closed, 2026-12-30 UTC.**
-The [verified final experiment](docs/EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result)
-completed 2,928 fits and evaluated 18 registered contrasts on 1,496
-matched A06 targets. None passed. Logistic Model B is the finalist
-under the registered fallback rule. The
-[final selection and holdout protocol](docs/VERSION_ONE_FINAL_EVALUATION.md)
-awaits separate approval of methodology, restricted pipeline, source
-scope and access. A verified A06-only fit freeze is required before
-any reserved lookup. Keep both reserved seasons sealed and leave
-Week 17 and dashboard operations on their existing workflows.
+**Version 1 · Final historical evaluation complete, 2026-12-30 UTC.**
+The owner approved the final procedure, restricted pipeline, source
+scope and access at `fad445e`. The fresh A06-only freeze was verified
+before any reserved lookup. The [research report](docs/VERSION_ONE_RESEARCH_REPORT.md)
+records the single sealed 544-game 2024–2025 evaluation. Primary
+Model B log loss was 0.632042 versus 0.691538 for the frozen
+reference. The paired difference of −0.059496 had a 95% interval
+of [−0.092243, −0.023271]. Phase 4 stays closed and no more
+model development or experiments are scheduled.
 
-The project concludes after Version 1, with the final release targeted
-for January 9, 2027. [Future Research](docs/FUTURE_RESEARCH.md) documents
-open directions without an active Version 2 workstream.
+The remaining release gate is the [Week 17 operational closeout](docs/VERSION_ONE_RESEARCH_REPORT.md#week-17-prospective-results--pending).
+The verified dashboard and automated forecasting and settlement
+remain on their existing workflows. Add only verified Week 17
+evidence and use January 9, 2027 as the release target.
+The project concludes with Version 1.
+[Future Research](docs/FUTURE_RESEARCH.md)
 
 **Phase 4 · Quarterback performance comparison complete, 2026-12-29 UTC.**
 Run `qb-a06-01` verified preflight and evaluated 1,496 matched games.
@@ -339,7 +341,7 @@ cannot establish causation.
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
 | Phase 4 candidate and deferrals | **Decided · 2026-12-24 UTC** | The owner selected B and deferred starting-QB coverage and XGBoost after reviewing `4f5afe4`. |
 | Version 1 combined-feature methodology and scoped A06 reuse | **Approved · 2026-12-30 UTC** | Owner approved at `6bfceab` after reviewing the proposal. [One final A06 screen](docs/FINAL_COMBINED_FEATURES.md). No holdout access. |
-| Version 1 final methodology, restricted pipeline and access | **Pending separate owner review** | [Exact Model B finalist protocol](docs/VERSION_ONE_FINAL_EVALUATION.md) requires a verified A06 freeze before reserved lookup. |
+| Version 1 final methodology, restricted pipeline and access | **Approved · 2026-12-30 UTC at `fad445e`** | [Exact Model B finalist protocol](docs/VERSION_ONE_FINAL_EVALUATION.md) requires a verified A06 freeze before reserved lookup. |
 | Final evaluation methodology | **Approved · 2026-12-24 UTC** | Owner approved the [B-only protocol](docs/P01_FINAL_EVALUATION.md) at `a5befb8`, including fixed A06 fits, eligible weekly history, the base-rate reference and the paired evidence rule. |
 | Final restricted pipeline | **Approved · 2026-12-24 UTC** | Owner approved the [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) at `a5befb8`, including source locking, isolation, coverage, forecast sealing and retries. |
 | 2024–2025 holdout access | **Approved · 2026-12-24 UTC** | Owner approved access at `a5befb8` for the restricted final evaluation. Intake requires the verified A06 freeze and the approved source scope. |
@@ -360,9 +362,9 @@ fitting and reserved access are gated by separate owner decisions.
 | --- | --- | --- |
 | Dec 30 | Audit availability and present the final A06 experiment | Availability audit and matched cohort verified. Record open topics in Future Research. |
 | Jan 2 | Final A06 screen and Phase 4 closeout | Completed Dec 30 UTC. No contrasts passed. Nominate logistic B. |
-| Jan 5 | Select the final A06 procedure and verify its freeze | Review and approve the exact nominee, pipeline, restricted source scope and access. Rehearse adapters with synthetic fixtures and verify the A06-only fit seal. |
-| Jan 8 | Run the single final evaluation if all gates pass | Verify the restricted input lock, full cohort coverage and sealed forecasts before scoring |
-| Jan 9 | Close the Version 1 package | Publish verified results or the exact blocking gate and access status. Summarize design, limitations and Future Research. |
+| Jan 5 | Select the final A06 procedure and verify its freeze | Complete Dec 30 UTC. Approval recorded and A06 fits verified before intake. |
+| Jan 8 | Run the single final evaluation | Complete Dec 30 UTC. Full coverage, forecast seal and verified metrics. |
+| Jan 9 | Close the Version 1 package | Record verified Week 17 capture and settlement or any evidence gaps. Final checks and release. |
 
 Week 17 capture, settlement and dashboard operations follow their
 existing plans and do not gate the research work.
