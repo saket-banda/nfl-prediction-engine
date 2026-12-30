@@ -1,6 +1,6 @@
 # Phase 4 · Historical player availability audit
 
-**Version 1 decision.** Defer player availability to Version 2.
+**Version 1 decision.** Record player availability as future research.
 Contemporaneous reports exist for individual cases. The screened sources
 do not establish a consistent record for both teams at the 24-hour
 weekly cutoff. No game outcomes, predictive features or fits were used.
@@ -52,10 +52,11 @@ published by a deadline. Practice and game status are distinct.
   inactive lists on different schedules. [Kelce report](https://www.nfl.com/_amp/chiefs-te-travis-kelce-knee-will-miss-2023-nfl-kickoff-game-vs-lions)
   · [NFL reporting policy](https://operations.nfl.com/media/2683/2017-nfl-injury-report-policy.pdf#page=5)
 
-For Version 2, capture timestamped report versions prospectively and
-record explicit coverage for teams with no reported absences. Use a
+A follow-up could capture timestamped report versions prospectively
+and record explicit coverage for teams with no reported absences. Use a
 dated starter or confirmed-uncertain status, validated player IDs and
 a prior-usage rule to identify key players before evaluating outcomes.
+The project concludes after Version 1. [Future Research](FUTURE_RESEARCH.md)
 
 ## Reproduce
 

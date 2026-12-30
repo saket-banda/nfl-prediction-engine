@@ -34,9 +34,14 @@ XGBoost with series conversion led the comparisons but fell below the
 practical gain threshold under both timing policies. The [quarterback performance comparison](docs/EXPERIMENT_LOG.md#phase-4--verified-quarterback-performance-result)
 also completed on the matched reduced cohort. None of its four tests
 advanced. The [Version 1 closeout roadmap](PROJECT_PLAN.md#version-1-completion-targets)
-targets January 9, 2027. The [availability audit](docs/PLAYER_AVAILABILITY.md)
-defers that research to Version 2. The [final combined-feature proposal](docs/FINAL_COMBINED_FEATURES.md)
-awaits approval.
+targets January 9, 2027. The project concludes after Version 1.
+The [final combined-feature evaluation](docs/EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result)
+closed Phase 4 exploration. None of 18 contrasts advanced. Logistic
+Model B is nominated for the [final holdout protocol](docs/VERSION_ONE_FINAL_EVALUATION.md),
+which awaits approval and a verified freeze. The
+[availability audit](docs/PLAYER_AVAILABILITY.md) and
+[Future Research](docs/FUTURE_RESEARCH.md) document open questions and
+data requirements.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.

@@ -102,3 +102,6 @@ for final testing. Whether or not a model qualifies, close Phase 4
 exploration when this experiment ends. Report every registered decision
 and preserve failures and any deviations.
 [Final selection and holdout proposal](VERSION_ONE_FINAL_EVALUATION.md)
+
+The [verified result](EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result) closes Version 1
+exploration and records the logistic Model B nomination.

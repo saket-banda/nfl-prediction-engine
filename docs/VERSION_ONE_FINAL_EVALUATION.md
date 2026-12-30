@@ -1,107 +1,106 @@
-# Version 1 · Proposed final selection and holdout protocol
+# Version 1 · Final model selection and holdout protocol for approval
 
-**Pending separate approval after the combined result.** This proposal
-extends the earlier [B-only plan](P01_FINAL_EVALUATION.md) if approved.
-The existing B-only approval and seal do not authorize this wider
-comparison. Keep both reserved seasons sealed until the exact final
-procedure, source scope, run and access are approved and its fresh fit
-seal is independently verified.
+**Nominee: logistic Model B.** The
+[final A06 experiment](EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result)
+completed and no combination passed. The registered fallback therefore
+nominates Model B. Phase 4 exploration is permanently closed for
+Version 1. The proposed final comparison uses the frozen Model B,
+logistic dynamic scoring as a descriptive comparator, and a constant
+home-win reference. This wider comparison needs separate methodology,
+restricted pipeline and scoped access approval. The existing B-only
+approval and fit seal apply to their original scope.
 
-## Select once on development evidence
+## Freeze once on A06
 
-1. Finish the [single registered A06 combination screen](FINAL_COMBINED_FEATURES.md)
-   and publish every decision. Among qualifying combinations, nominate
-   the arm with the lowest primary pooled A06 log loss. Resolve exact
-   ties by fewer added groups, then logistic regression. A failed or
-   blocked combination supplies no nomination. If none qualifies,
-   nominate logistic Model B as the Version 1 primary procedure.
-   The recent subset, alternative timings and holdout results do not
-   change this selection.
-2. Freeze the nominee, logistic B, the established logistic dynamic
-   procedure, and a constant home-win reference. Deduplicate B if it
-   is the nominee. The dynamic reference is the A06 rating procedure.
-   The frozen Week 17 implementation follows its separate live
-   initialization rule and will stay unchanged.
-3. For the expanded comparison use the same 2,743 reduced A06 fitting
-   rows under both timing policies. Keep training-row own-week features
-   and the fixed 39-game A06 quarantine. Use each arm's final registered
-   2023 policy-specific annual setting and half-life where applicable.
-   Fit once per model and policy using A06 only, with frozen scalers and
-   ordered inputs. Estimate one constant reference per policy from the
-   home-win fraction in exactly those training rows, ties included.
-   No new tuning, calibration or reserved-season labels in any fit.
-   Existing B-only artifacts stay available as an independent record.
-   Any proposal to fall back to that procedure needs an explicit
-   decision before reserved access.
-4. Independently verify the complete A06 fit seal, the code and package
-   revisions, the fitting keys and cutoffs, source hashes, model
-   artifacts, settings and reference. Obtain owner approval of the
-   exact selected procedure, restricted pipeline, allowed source scope
-   and scoped access before any reserved lookup. Resolve and pin exact
-   approved asset identities at intake before opening raw records. Record these at
-   the reviewed revision. Validate restricted adapters on synthetic
-   fixtures first. Changing the finalist or freeze rules requires
-   review before any restricted lookup.
+1. Fit B and the logistic dynamic comparator once per timing policy,
+   using the **same 2,743 reduced A06 fitting games**. Bind the exact
+   ordered keys, the original eight-game histories at each game's own
+   deadline, and the fixed 39-game A06 quarantine. The ordered reduced
+   rows and approved cohort are linked in the
+   [combined protocol](FINAL_COMBINED_FEATURES.md#cohort-features-and-budget).
+2. Use the already registered **2023 settings under both policies**.
+   B and dynamic scoring each use logistic **C = 0.01**. The dynamic
+   model uses a **120-day half-life** and a franchise penalty of **8**.
+   Use the same feature definitions, intercept and pinned logistic
+   solver as the development run. Fit scaling on these A06 training
+   rows only. Freeze the ordered schema, scaling, coefficients,
+   intercept and model artifacts. The reference is the fraction of
+   designated home wins in the same fitting rows, with ties included
+   as zero. No new tuning or recalibration is authorized.
+3. Before reserved lookup, record approval of this final procedure,
+   the pipeline and allowed source scope, and access to both reserved
+   seasons. Independently verify the complete A06 fit seal, approved
+   code revision, dependency versions, fit-key and cutoff records,
+   feature receipts and model and reference hashes. Rehearse the
+   restricted adapters and denial paths on synthetic fixtures.
+   Any material change returns for review. The existing Week 17
+   implementation stays on its independently approved workflow.
 
-## One revised-data evaluation
+## One restricted revised-data evaluation
 
-Use the [restricted pipeline gates](P01_RESTRICTED_PIPELINE.md) for the
-authorized, immutable season-specific 2024 and 2025 regular-season
-sources. Pin the exact source revisions and checksums without consulting
-a moving all-season schedule. Keep the original A06 snapshot unchanged.
-Prepare separate read-only forecast-history and evaluation-label stores.
-Intake validates source and year/game/play keys without publishing
-outcomes or performance. Independently verify the frozen A06 fitting
-keys against first holdout cutoff eligibility.
+Use the [restricted pipeline gates](P01_RESTRICTED_PIPELINE.md) with
+the original A06 snapshot read-only. Accept exactly two season-scoped
+nflverse processed play-by-play assets and a 2024–2025 fixture and
+final-score extract from an approved immutable nflverse/nfldata revision.
+After approval and a verified freeze, resolve and record the exact
+source identities and hashes before ingesting any records.
+An ambiguous or changed asset, an unscoped delivery, or a moving
+all-season schedule blocks intake.
 
-Require every regular-season target in both years, identical games and
-cutoffs for every model, and both predeclared Option C policies. One
-UTC deadline per slate is 24 hours before the pinned opener. Include
-eligible earlier holdout plays and prior scores only through a scoped
-history interface. For D and M, apply the registered cutoff-specific
-rating formulas to eligible history. A prior score can enter a later
-forecast's history or a later source game's pregame rating as specified.
-Those state updates leave frozen game-predictor coefficients,
-hyperparameters, scaling, reference and calibration fixed. For S,
-require complete verified series in every needed focal game. Never
-admit a same-week or future event. Keep the lag fixed and preserve
-preceding-season Week 1 history.
+Use every 2024–2025 regular-season target with identical game IDs and
+cutoffs across B, dynamic scoring, the reference and both timing
+policies. Include January regular-season games and neutral venues.
+Verify one UTC deadline exactly 24 hours before the assigned slate
+opener. Use earlier season-weeks and strictly earlier kickoffs, with the
+one-week lag removing the previous in-season week. Both policies retain
+eligible prior-season games at Week 1. Verify all A06 fit keys are
+eligible at the first 2024 cutoff.
 
-Require full coverage and independently sealed forecasts for both years
-and policies before opening the scoring store. If any source, series,
-history, outcome or seal check fails, stop and preserve the failure.
-Do not silently remove games, revise an arm or switch the primary after
-access. Exact retries follow the restricted pipeline rules. Any
-material departure returns for review and needs a new independent test
-if confirmatory independence has been lost.
+Keep the 39 A06 exclusions out of eligible holdout forecast histories
+and dynamic rating inputs. For each holdout forecast construct B's inputs
+from the latest eight eligible games per side, after applying those
+exclusions, using the original kickoff and game-ID ordering. Retain
+the existing overtime treatment and denominator rules. For dynamic
+scoring recompute the two matchup score features using the fixed
+eligible-history formula, including eligible earlier holdout scores.
+The permitted history updates leave predictive coefficients, scales,
+hyperparameters and reference fixed. These are revised retrospective
+forecasts. Historical public availability and timely live receipt
+remain unverified for these seasons.
 
-## Final evidence and release
+Restricted intake separates the outcome store from forecast-history
+views materialized by policy and slate. Refuse target, same-week and
+future results and plays at prediction. Verify complete coverage for
+both seasons, every arm and both policies, and seal all forecasts
+before the separate scoring process opens the evaluation label store.
+A source, membership, coverage or seal failure stops scoring. Preserve
+the failed attempt and follow the existing exact-retry rules. Any
+change to the cohort, procedure or nominee requires owner review.
+Keep restricted inputs and row-level outputs local.
 
-- If the primary is logistic B, its only confirmatory contrast is
-  B versus the frozen home-win reference. Use the earlier directional
-  rule: the primary paired 95% upper bound below zero supports B over
-  prevalence. Dynamic versus B and the other contrasts are descriptive.
-- If a combination is the primary, register its comparisons against
-  both logistic B and logistic dynamic scoring. Require a loss gain of
-  at least 0.005 and nominal 95% intervals wholly favoring the
-  candidate for both contrasts in both timing policies. The primary
-  one-sided upper percentile is 97.5% for each comparison (two-test
-  Bonferroni). Report every result. The reference remains descriptive.
-- Score once across both seasons, with pooled, year-specific and lagged
-  reports. Use log loss, Brier score, decided-game accuracy and
-  five-band calibration. Use 10,000 paired season-stratified circular
-  three-week bootstrap draws (seed 42) and two- and four-week
-  sensitivity. Follow the established tie, probability clipping and
-  empty-bin rules. Record coverage and limitations separately from
-  performance, with the forecast seal and run configuration.
-- Retain the frozen finalist and record its supported, unresolved or
-  unfavorable result. A result from revised inputs cannot establish
-  historical replay or prospective reliability. Do not use the holdout
-  to choose another model, retune or change the rules. Week 17 and the
-  current dashboard and operational forecasts stay separate. An
-  operational model change would require a separate decision.
+## Score, report and release
 
-Target January 9, 2027 for the final Version 1 package. If approvals,
-source locks or coverage prevent scoring by then, report the last
-verified stage, whether access occurred and the outstanding gate.
-Calendar pressure does not authorize reserved access or partial scoring.
+The single confirmatory contrast is **Model B minus the constant
+reference in primary log loss** across both seasons, with equal weight
+per game. Report the mean and paired 95% interval. An upper bound
+strictly below zero supports B over the reference. A lower bound
+strictly above zero favors the reference. Otherwise the direction is
+unresolved. The lag, dynamic comparator and individual season results
+are descriptive. The 0.005 practical advancement threshold governed
+the A06 challenger screen. The baseline-versus-prevalence directional
+rule retains the original B-only decision standard.
+
+Score log loss and Brier score with ties as non-home-wins, decided-game
+accuracy at a 0.5 home-pick threshold, and five-band calibration.
+Use the existing log clipping and empty-bin rules. Report separate
+tie counts and coverage. Carry the paired 10,000-draw, seed-42,
+season-stratified circular three-week block intervals and two- and
+four-week sensitivity. Verify the scores independently from sealed
+forecasts. Retain the nominee and report the observed outcome without
+using the holdout for model selection or any further development.
+
+Target **January 9, 2027** for the final release. If approval, source
+locking or coverage blocks scoring, release the verified Version 1
+record with the exact gate and truthful holdout access status. Keep
+Week 17 and the dashboard separate. The project concludes with
+Version 1. [Future Research](FUTURE_RESEARCH.md)

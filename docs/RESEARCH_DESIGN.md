@@ -347,12 +347,14 @@ uses prior games and excludes recorded target starters, which have no
 verified announcement timestamps in the pinned schedule. None of the
 four comparisons met the registered rule. [Verified result](EXPERIMENT_LOG.md#phase-4--verified-quarterback-performance-result)
 
-Version 1 ends exploratory development after the
-[registered combination proposal](FINAL_COMBINED_FEATURES.md) is resolved.
-The [final selection and holdout proposal](VERSION_ONE_FINAL_EVALUATION.md)
-fixes the nominee on development evidence before any reserved access.
-Player availability remains in Version 2 after a partial
-[timing audit](PLAYER_AVAILABILITY.md).
+The [final registered combination screen](EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result)
+closed Version 1 exploratory development. The
+[final selection and holdout protocol](VERSION_ONE_FINAL_EVALUATION.md)
+records the Model B nominee based on the registered A06 decision.
+Any reserved access needs separate approval and a verified freeze.
+The project concludes after Version 1. The partial
+[availability timing audit](PLAYER_AVAILABILITY.md) informs
+[Future Research](FUTURE_RESEARCH.md).
 
 The recurring publication workstream preserves the frozen prospective arms
 and the same game, cutoff and market-quote requirements. Weeks without
