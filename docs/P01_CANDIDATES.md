@@ -169,3 +169,9 @@ would change the approved search. Both changes would require owner
 review before implementation. The redundancy evidence supports leaving
 the planned comparison intact. Model usefulness remains an empirical
 question for the time-ordered comparison.
+
+The [final registered combination](EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result)
+tested margin above expectation on top of dynamic scoring and series
+conversion. It did not meet the advancement rule. The standalone
+finding remains in the record. Version 1 exploration is permanently
+closed. [Future Research](FUTURE_RESEARCH.md)

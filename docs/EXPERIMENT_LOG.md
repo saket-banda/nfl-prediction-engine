@@ -1762,3 +1762,120 @@ training keys. The [final evaluation proposal](VERSION_ONE_FINAL_EVALUATION.md)
 awaits a separate approval and A06 freeze after the registered result.
 January 9, 2027 is the target for Version 1 closeout. Both reserved
 seasons and Week 17 operations are outside this work.
+
+## Phase 4 · Final combined-feature owner approval
+
+On 2026-12-30 UTC the owner approved the final combined-feature
+methodology and scoped A06 reuse at `6bfceab`. The run must pass
+preflight before fitting. Permanently close Version 1 exploration after
+the evaluation. Holdout and live operations are outside this approval.
+
+## Phase 4 · Verified final combined-feature result
+
+Run `combined-a06-01` finished on 2026-12-30 UTC at execution revision
+`0e41c97fdd40a4401e08defecfd02c452172f81e` under approval `6bfceab`.
+The initial standalone preflight blocked on equivalent UTC timestamps
+represented in different text forms. The check now compares normalized
+timestamps and preserves the approved ledger representation. The
+rerun and execution preflight matched byte for byte before fitting.
+
+The run verified the pinned A06 snapshot, the prior comparator seals
+and deterministic rating memberships. It kept 39 source games out
+of every feature and fitting scope, and used the same 2,743 own-cutoff
+rows and 1,496 outer targets per policy over 122 weeks. The recent
+slice has 478 targets. It ran 2,928 game-predictor fits and zero tuning
+trials using the frozen settings and runtime. Raw B and the individual
+series arm reproduced their probabilities from the earlier reduced
+EPA experiment exactly. An independent rescore verified all 244 sealed
+policy slates, counts, log loss, Brier score, accuracy, calibration,
+paired loss intervals and multiplicity bounds, and 24 local MLflow
+runs. Dynamic and margin use only earlier league-game keys at their
+specified cutoffs. Series uses observed endpoints without EP fitting.
+
+**None of the 18 registered contrasts passed, and no combination
+qualified.** Logistic dynamic scoring plus series had the lowest
+primary pooled log loss, 0.639746. Against raw B its loss fell by
+0.007370 primary and 0.005004 lagged. The lagged nominal interval
+included zero and the primary multiplicity bound included zero.
+Against dynamic scoring alone, the same addition improved loss by
+0.001058 primary and 0.000839 lagged, with both intervals including
+zero and both gains below 0.005. Adding margin to that pair increased
+log loss in both learners under both policies. XGBoost series alone
+had the lowest lagged loss. The registered fallback nominates
+logistic Model B for the separately approved final procedure.
+
+| Registered comparison | Primary Δ log loss [95% interval] | Lagged Δ log loss [95% interval] | Primary adjusted upper bound |
+| --- | ---: | ---: | ---: |
+| Logistic Dynamic + series + margin vs. Raw B | -0.007073 [-0.012332, -0.001686] | -0.004643 [-0.009817, +0.000592] | +0.000494 |
+| Logistic Dynamic + series + margin vs. Dynamic | -0.000761 [-0.002969, +0.001484] | -0.000478 [-0.002533, +0.001619] | +0.002408 |
+| Logistic Dynamic + series + margin vs. Dynamic + series | +0.000297 [-0.000675, +0.001218] | +0.000361 [-0.000714, +0.001458] | +0.001571 |
+| Logistic Dynamic + series + margin vs. Margin | -0.005669 [-0.010812, -0.000353] | -0.002910 [-0.007981, +0.002207] | +0.001840 |
+| Logistic Dynamic + series + margin vs. Series | -0.004172 [-0.009411, +0.000965] | -0.002102 [-0.006756, +0.002449] | +0.003112 |
+| Logistic Dynamic + series vs. Raw B | -0.007370 [-0.012622, -0.001922] | -0.005004 [-0.010153, +0.000239] | +0.000278 |
+| Logistic Dynamic + series vs. Dynamic | -0.001058 [-0.003035, +0.000993] | -0.000839 [-0.002901, +0.001268] | +0.001771 |
+| Logistic Dynamic + series vs. Margin | -0.005966 [-0.011193, -0.000535] | -0.003271 [-0.008576, +0.002143] | +0.001681 |
+| Logistic Dynamic + series vs. Series | -0.004469 [-0.009523, +0.000671] | -0.002463 [-0.006926, +0.001973] | +0.002972 |
+| XGBoost Dynamic + series + margin vs. Raw B | -0.002872 [-0.008759, +0.003236] | +0.001297 [-0.005374, +0.008091] | +0.005874 |
+| XGBoost Dynamic + series + margin vs. Dynamic | -0.002642 [-0.004708, -0.000465] | -0.002714 [-0.006010, +0.000743] | +0.000327 |
+| XGBoost Dynamic + series + margin vs. Dynamic + series | +0.000263 [-0.000481, +0.001068] | +0.000272 [-0.000334, +0.000896] | +0.001403 |
+| XGBoost Dynamic + series + margin vs. Margin | -0.003384 [-0.009265, +0.002783] | +0.001155 [-0.005369, +0.007824] | +0.005577 |
+| XGBoost Dynamic + series + margin vs. Series | +0.001631 [-0.003631, +0.007045] | +0.005663 [+0.000050, +0.011384] | +0.009323 |
+| XGBoost Dynamic + series vs. Raw B | -0.003135 [-0.009025, +0.003027] | +0.001025 [-0.005543, +0.007839] | +0.005623 |
+| XGBoost Dynamic + series vs. Dynamic | -0.002904 [-0.004832, -0.000970] | -0.002986 [-0.006258, +0.000409] | -0.000160 |
+| XGBoost Dynamic + series vs. Margin | -0.003646 [-0.009554, +0.002567] | +0.000883 [-0.005519, +0.007543] | +0.005390 |
+| XGBoost Dynamic + series vs. Series | +0.001368 [-0.003868, +0.006854] | +0.005392 [-0.000107, +0.011002] | +0.009198 |
+
+The paired intervals use 10,000 circular three-week draws within
+seasons, seed 42. The primary multiplicity correction uses the
+one-sided 1 − 0.05/18 quantile. Negative differences favor the
+first arm. The run also reports per-season and recent results and
+two- and four-week log-loss sensitivity.
+
+| Learner and arm | Primary log loss | Primary Brier | Primary accuracy | Lagged log loss | Lagged Brier | Lagged accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Logistic Raw B | 0.647116 | 0.227435 | 62.91% | 0.649096 | 0.228354 | 62.51% |
+| Logistic Dynamic | 0.640804 | 0.224413 | 63.92% | 0.644931 | 0.226443 | 63.85% |
+| Logistic Margin | 0.645712 | 0.226835 | 62.44% | 0.647363 | 0.227566 | 63.58% |
+| Logistic Series | 0.644216 | 0.226001 | 63.85% | 0.646555 | 0.227130 | 63.31% |
+| Logistic Dynamic + series | 0.639746 | 0.223900 | 64.12% | 0.644092 | 0.226063 | 63.92% |
+| Logistic Dynamic + series + margin | 0.640043 | 0.224066 | 63.85% | 0.644453 | 0.226226 | 63.85% |
+| XGBoost Raw B | 0.648011 | 0.227920 | 63.58% | 0.646439 | 0.227403 | 63.65% |
+| XGBoost Dynamic | 0.647781 | 0.227541 | 63.45% | 0.650449 | 0.229021 | 62.98% |
+| XGBoost Margin | 0.648523 | 0.228140 | 63.78% | 0.646580 | 0.227469 | 63.72% |
+| XGBoost Series | 0.643509 | 0.225878 | 63.65% | 0.642072 | 0.225291 | 63.78% |
+| XGBoost Dynamic + series | 0.644877 | 0.226198 | 63.65% | 0.647464 | 0.227472 | 64.12% |
+| XGBoost Dynamic + series + margin | 0.645139 | 0.226363 | 63.45% | 0.647735 | 0.227585 | 64.05% |
+
+Repeated use of revised A06 and the reduced cohort limit inference.
+This comparison estimates the effect of the registered feature and
+learner procedures on the selected games. It does not establish a
+future forecasting or operational advantage.
+
+**Phase 4 exploration is permanently closed for Version 1.** No
+further exploratory tests are scheduled. Model B is nominated for
+owner review under the [final selection and holdout protocol](VERSION_ONE_FINAL_EVALUATION.md).
+The 2024–2025 holdout remains sealed. Week 17 and the dashboard are
+unchanged. The project concludes after Version 1.
+[Future Research](FUTURE_RESEARCH.md)
+
+Local artifacts are in `artifacts/version_one/combined-a06-01/`.
+The saved provenance records the Python and package versions, approval,
+scope receipts and all model settings. Forecast seal SHA-256 is
+`0d85fcced8b2cbcd2bf0a97b4b4e3e7396da8f56ff9792687aa91e8ee0788990`.
+Results SHA-256 is
+`d49fe522d8fa01d24d33642bd60e7d9f55cca8629cb62383dfcecebe837f124c`.
+
+| Learner and arm | Primary local MLflow run | Lagged local MLflow run |
+| --- | --- | --- |
+| Logistic Raw B | `d61e46ef62d74fcf813f7ce6972cf312` | `08a2989559134d1284e3998d0ec1f6b5` |
+| Logistic Dynamic | `998405f59a0041b192b8f409632866ff` | `711ffe8bd9474f058601378064a889b2` |
+| Logistic Margin | `5b2d9e9d8b5e4e21bd03ba6114934654` | `1bf71981bdc044fba36afb11329fa120` |
+| Logistic Series | `f0dc5a891a8642bf8be33937ac956594` | `d3ef27e5257041aca530d82efd657098` |
+| Logistic Dynamic + series | `31d67db3a9c141e986fce46a6b29c335` | `348124a8ced644578e174a864427fe0a` |
+| Logistic Dynamic + series + margin | `6aee2088cf7d4464a0b4ee675ff41a6c` | `e7b2c670abf5438691760f39ef3ddcba` |
+| XGBoost Raw B | `912f7551c8b241c2a3a234ced7c7b120` | `8b5ce990dc55493ca60725d1ef9fe457` |
+| XGBoost Dynamic | `3a8bf2efb3a74a18a00128d57424edca` | `df5d0359250c4e92b709794e3e45b17b` |
+| XGBoost Margin | `c6d0c58cbf844ccabe702d5758cc2d4a` | `79beb454685746bcab3e682c5de68ccc` |
+| XGBoost Series | `539e65cf72e84b4cba2965cd2d2b1ebd` | `ad32780ef29a4d65a10bf4acf61a9ddb` |
+| XGBoost Dynamic + series | `834811ee7e1b435a95b42ca3bd5ec108` | `3d7f5979bf21460eb9e69726a5ae34ce` |
+| XGBoost Dynamic + series + margin | `c9673b5924304e479617275487182539` | `79f9b2afdab54d4e872a74f656662e90` |

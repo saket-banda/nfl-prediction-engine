@@ -286,3 +286,23 @@ records event-order and endpoint conflicts, coverage by family and the
 affected feature and EP training scopes. The gate stopped all groups
 before fitting or model evaluation. The pinned snapshot and prospective
 work retain their separate scopes.
+
+## Phase 4 closeout · Final combined features
+
+The [verified run](EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result)
+records the fixed A06 cohort, matched fits, 244 sealed policy slates and
+18 paired contrasts. The independent rescore reproduced the exact
+control probabilities on the previously matched series and B arms,
+and verified the metrics, calibration and multiplicity bounds.
+No registered contrast passed. The fallback nominated logistic Model
+B. All Version 1 exploratory work is closed.
+
+The [final evaluation protocol](VERSION_ONE_FINAL_EVALUATION.md)
+contains the remaining approval, freeze, and restricted access gates.
+
+## Future Research
+
+The project concludes after Version 1. The [research directions](FUTURE_RESEARCH.md)
+describe possible benefits, limitations and data requirements for
+availability, coaching, matchups, tracking, neural models, ensembles
+and better source infrastructure.

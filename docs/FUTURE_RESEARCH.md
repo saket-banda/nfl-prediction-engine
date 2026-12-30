@@ -1,0 +1,20 @@
+# Future Research
+
+The project concludes with Version 1. These directions document what the
+current study leaves open. They do not constitute a Version 2 roadmap
+or an implementation commitment. Any follow-up would need a separate
+data and methodology decision and independent evaluation evidence.
+
+| Direction | Potential benefit | Limitations and data requirements |
+| --- | --- | --- |
+| Player availability and injury adjustments | Estimate how a confirmed absence or a change in expected starter affects team strength, and represent uncertainty when availability is unresolved. | Requires prospectively timestamped report versions, verified roster and player identities, a prior-usage definition of important roles, starter announcements, and receipts for complete team coverage. Earlier news and final inactive lists can disagree. Missing reports cannot establish healthy status. Returning players can have limited workloads. The Version 1 audit could not establish reliable historical coverage at the 24-hour cutoff. [Availability audit](PLAYER_AVAILABILITY.md) |
+| Coaching tendencies and playcalling effectiveness | Identify persistent differences in early-down decisions, fourth-down risk, pace and situational efficiency that could matter against particular opponents. | Requires dated coach and coordinator assignments, playcaller changes, and play-level personnel, game state and opponent context. Score, field position and available players influence decisions and selection bias limits causal claims. Tenure changes and small samples call for shrinkage and forward validation. |
+| Individual offensive and defensive player matchups | Represent strengths and weaknesses that team averages can hide, such as pass protection against specific rushers or a receiver facing particular coverage roles. | Requires stable player IDs, snap participation, assignments, role and alignment fields, and cutoff-verified availability. Attribution is often shared across multiple players, opponents and schemes. Sparse pairings require pooling across roles and careful checks for season, team and player holdout leakage. |
+| Player tracking and computer vision | Measure separation, pressure, spacing and player movement directly, including information omitted from standard play records. | Requires authorized tracking or video, usage rights, synchronized play and frame identifiers, stable tracking IDs, camera calibration, annotations and documented missingness. Occlusion, changing camera angles, selective coverage, annotation quality and compute cost limit usable coverage. Validate by venue, season and recording conditions before treating outputs as consistent. |
+| Advanced neural networks and model ensembles | Model richer play sequences or structured matchup interactions and combine complementary calibrated predictors. | Requires substantially more independent chronological evidence or justified pretraining data, fold-contained preprocessing and stacking, frozen baselines, limited tuning and independent validation. The number of plays can obscure the much smaller number of game targets. More capacity and correlated ensemble members can increase overfitting and make calibration or interpretation harder. |
+| Additional data sources and infrastructure improvements | Improve recovery from feed failures, provenance and forecast reliability. Independent references could help resolve event discrepancies or extend features beyond one provider. | Requires separately licensed sources, stable cross-source keys, version and receipt timestamps, documented correction handling, monitoring, cost limits and reproducible snapshots. Duplicate feeds may share a common upstream source. A current download alone cannot verify past availability. Research and operational pipelines should continue to isolate labels and source revisions. |
+
+Version 1's development comparisons used revised historical inputs.
+Future work would benefit from a separately collected prospective record
+and publication evidence at the same cutoff. The reserved evaluation
+cannot serve as a development dataset for a new confirmatory claim.
