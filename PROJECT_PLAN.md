@@ -7,7 +7,7 @@ season is verified for historical replay.
 
 ## Current handoff
 
-**Version 1 · Closeout roadmap proposed, 2026-12-29 UTC.**
+**Version 1 · Closeout roadmap proposed, 2026-12-30 UTC.**
 Target January 9, 2027 for the Version 1 package. The
 [player-availability audit](docs/PLAYER_AVAILABILITY.md) found inadequate
 cutoff evidence for a historical experiment and defers this work to
@@ -354,7 +354,7 @@ fitting and reserved access are gated by separate owner decisions.
 
 | Target date | Milestone | Exit evidence |
 | --- | --- | --- |
-| Dec 29 | Audit availability and present the final A06 experiment | Document Version 2 deferral, verified common game keys and proposed controls |
+| Dec 30 | Audit availability and present the final A06 experiment | Document Version 2 deferral, verified common game keys and proposed controls |
 | Jan 2 | Complete the one combined-feature screen after approval | Verify preflight and sealed results, record advancement decisions and close exploratory Phase 4 |
 | Jan 5 | Select the final A06 procedure and verify its freeze | Review and approve the exact nominee, pipeline, restricted source scope and access. Rehearse adapters with synthetic fixtures and verify the A06-only fit seal. |
 | Jan 8 | Run the single final evaluation if all gates pass | Verify the restricted input lock, full cohort coverage and sealed forecasts before scoring |

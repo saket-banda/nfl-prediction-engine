@@ -1745,7 +1745,7 @@ SHA-256 for the results is
 
 ## Phase 4 · Version 1 availability audit and final proposals
 
-On 2026-12-29 UTC the [availability source audit](PLAYER_AVAILABILITY.md)
+On 2026-12-30 UTC the [availability source audit](PLAYER_AVAILABILITY.md)
 screened three season-scoped injury files against pinned A06. Of 799
 games, 104 had any timestamp-screened game status on each team. The
 sample does not establish complete status for the two rosters or
