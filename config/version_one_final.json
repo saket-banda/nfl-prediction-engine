@@ -1,0 +1,11 @@
+{
+  "study": "revised_retrospective_final",
+  "reviewed_revision": "fad445e8f4bde4df2d718a904e8828fe3e62cdec",
+  "approvals": {
+    "methodology": "2026-12-30",
+    "pipeline": "2026-12-30",
+    "source_scope": "2026-12-30",
+    "holdout_access": "2026-12-30"
+  },
+  "holdout_seasons": [2024, 2025]
+}

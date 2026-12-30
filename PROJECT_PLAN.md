@@ -7,6 +7,13 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Version 1 · Final procedure approved, 2026-12-30 UTC.**
+The owner approved the [exact Model B methodology, restricted pipeline,
+source scope and access](docs/VERSION_ONE_FINAL_EVALUATION.md) at `fad445e`.
+Verify the fresh reduced A06 freeze before any reserved lookup. Run the
+single sealed evaluation and leave Week 17 on its existing workflow.
+Phase 4 stays closed.
+
 **Version 1 · Phase 4 exploration permanently closed, 2026-12-30 UTC.**
 The [verified final experiment](docs/EXPERIMENT_LOG.md#phase-4--verified-final-combined-feature-result)
 completed 2,928 fits and evaluated 18 registered contrasts on 1,496
@@ -339,7 +346,7 @@ cannot establish causation.
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
 | Phase 4 candidate and deferrals | **Decided · 2026-12-24 UTC** | The owner selected B and deferred starting-QB coverage and XGBoost after reviewing `4f5afe4`. |
 | Version 1 combined-feature methodology and scoped A06 reuse | **Approved · 2026-12-30 UTC** | Owner approved at `6bfceab` after reviewing the proposal. [One final A06 screen](docs/FINAL_COMBINED_FEATURES.md). No holdout access. |
-| Version 1 final methodology, restricted pipeline and access | **Pending separate owner review** | [Exact Model B finalist protocol](docs/VERSION_ONE_FINAL_EVALUATION.md) requires a verified A06 freeze before reserved lookup. |
+| Version 1 final methodology, restricted pipeline and access | **Approved · 2026-12-30 UTC at `fad445e`** | [Exact Model B finalist protocol](docs/VERSION_ONE_FINAL_EVALUATION.md) requires a verified A06 freeze before reserved lookup. |
 | Final evaluation methodology | **Approved · 2026-12-24 UTC** | Owner approved the [B-only protocol](docs/P01_FINAL_EVALUATION.md) at `a5befb8`, including fixed A06 fits, eligible weekly history, the base-rate reference and the paired evidence rule. |
 | Final restricted pipeline | **Approved · 2026-12-24 UTC** | Owner approved the [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) at `a5befb8`, including source locking, isolation, coverage, forecast sealing and retries. |
 | 2024–2025 holdout access | **Approved · 2026-12-24 UTC** | Owner approved access at `a5befb8` for the restricted final evaluation. Intake requires the verified A06 freeze and the approved source scope. |
