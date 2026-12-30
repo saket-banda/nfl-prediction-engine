@@ -33,8 +33,10 @@ tested five standalone additions on 1,496 matched games. None advanced.
 XGBoost with series conversion led the comparisons but fell below the
 practical gain threshold under both timing policies. The [quarterback performance comparison](docs/EXPERIMENT_LOG.md#phase-4--verified-quarterback-performance-result)
 also completed on the matched reduced cohort. None of its four tests
-advanced. The [roadmap](PROJECT_PLAN.md#reopened-phase-4-sequence) next
-prioritizes player availability and coaching tendencies.
+advanced. The [Version 1 closeout roadmap](PROJECT_PLAN.md#version-1-completion-targets)
+targets January 9, 2027. The [availability audit](docs/PLAYER_AVAILABILITY.md)
+defers that research to Version 2. The [final combined-feature proposal](docs/FINAL_COMBINED_FEATURES.md)
+awaits approval.
 
 The [market benchmark](docs/MARKET_BENCHMARK.md) has an official Kalshi data
 reader, a verified hosted Supabase schema and matched evaluation code.

@@ -347,6 +347,13 @@ uses prior games and excludes recorded target starters, which have no
 verified announcement timestamps in the pinned schedule. None of the
 four comparisons met the registered rule. [Verified result](EXPERIMENT_LOG.md#phase-4--verified-quarterback-performance-result)
 
+Version 1 ends exploratory development after the
+[registered combination proposal](FINAL_COMBINED_FEATURES.md) is resolved.
+The [final selection and holdout proposal](VERSION_ONE_FINAL_EVALUATION.md)
+fixes the nominee on development evidence before any reserved access.
+Player availability remains in Version 2 after a partial
+[timing audit](PLAYER_AVAILABILITY.md).
+
 The recurring publication workstream preserves the frozen prospective arms
 and the same game, cutoff and market-quote requirements. Weeks without
 verified same-season lookback or a timely full-slate capture remain gaps.

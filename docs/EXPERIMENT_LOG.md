@@ -1742,3 +1742,23 @@ SHA-256 for the results is
 | Team rates vs. raw B · XGBoost | `8dd0b4d2b30f457c9b58a96f7c9a99f4` | `2da16adc1c03401e808deb9d237df98f` |
 | Lead passer vs. team rates · Logistic | `aacf65036898472b814b6f90b38fb343` | `20970c71f4c845dead975e7dba3d33e3` |
 | Lead passer vs. team rates · XGBoost | `b56dd6215f484408a271c4ea21feea05` | `8d69de97b1ea4abeb304a0b83121ad76` |
+
+## Phase 4 · Version 1 availability audit and final proposals
+
+On 2026-12-30 UTC the [availability source audit](PLAYER_AVAILABILITY.md)
+screened three season-scoped injury files against pinned A06. Of 799
+games, 104 had any timestamp-screened game status on each team. The
+sample does not establish complete status for the two rosters or
+historical availability of the exact starter. Defer to Version 2.
+Seventeen injury rows for two unmatched team-week keys were counted
+and excluded. The first coverage check identified those keys and
+stopped before producing a report. No outcomes, fitting or tuning.
+
+A keys-only check matched the dynamic XGBoost, margin and series
+forecast seals to all 1,496 reduced A06 targets and deadlines under
+both policies. The [combined protocol](FINAL_COMBINED_FEATURES.md)
+proposes refitting controls and two nested combinations on matched
+training keys. The [final evaluation proposal](VERSION_ONE_FINAL_EVALUATION.md)
+awaits a separate approval and A06 freeze after the registered result.
+January 9, 2027 is the target for Version 1 closeout. Both reserved
+seasons and Week 17 operations are outside this work.
