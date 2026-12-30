@@ -1,8 +1,8 @@
-# Phase 4 · Final combined-feature protocol proposed for approval
+# Phase 4 · Final combined-feature protocol
 
 Run one registered experiment on pinned A06 and then close Version 1
-exploratory model development. This proposal requires approval before
-fitting and grants no holdout access. [Availability audit](PLAYER_AVAILABILITY.md)
+exploratory model development. The owner approved the methodology and scoped A06 reuse at
+`6bfceab` on 2026-12-30 UTC. Holdout access is outside scope. [Availability audit](PLAYER_AVAILABILITY.md)
 
 ## Fixed comparisons
 

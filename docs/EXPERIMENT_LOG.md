@@ -1762,3 +1762,10 @@ training keys. The [final evaluation proposal](VERSION_ONE_FINAL_EVALUATION.md)
 awaits a separate approval and A06 freeze after the registered result.
 January 9, 2027 is the target for Version 1 closeout. Both reserved
 seasons and Week 17 operations are outside this work.
+
+## Phase 4 · Final combined-feature owner approval
+
+On 2026-12-30 UTC the owner approved the final combined-feature
+methodology and scoped A06 reuse at `6bfceab`. The run must pass
+preflight before fitting. Permanently close Version 1 exploration after
+the evaluation. Holdout and live operations are outside this approval.

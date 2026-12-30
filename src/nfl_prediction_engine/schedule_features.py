@@ -112,10 +112,10 @@ def read_plays(fixture: Fixture, grouped: list) -> dict:
     return {key: (count, yards[key]) for key, count in counts.items()}
 
 
-def fit_ratings(games: list[Fixture], scores: list, plays: list[dict]) -> Ratings:
+def margin_ratings(games: list[Fixture], scores: list):
     teams = sorted({team for row in games for team in (row.home, row.away)})
     if not games:
-        return Ratings({}, 0.0, {family: Efficiency({}, {}, 0.0, 0) for family in FAMILIES})
+        return {}, 0.0
     index = {team: position for position, team in enumerate(teams)}
     n = len(teams)
     design = np.zeros((len(games), n + 1))
@@ -125,6 +125,17 @@ def fit_ratings(games: list[Fixture], scores: list, plays: list[dict]) -> Rating
         design[i, n] = row.venue
     margins = np.array([home - away for home, away in scores])
     ratings = ridge(design, margins, np.ones(len(games)), np.full(n + 1, PENALTY))
+    return dict(zip(teams, ratings[:n], strict=True)), float(ratings[n])
+
+
+def fit_ratings(games: list[Fixture], scores: list, plays: list[dict]) -> Ratings:
+    strength, venue = margin_ratings(games, scores)
+    if not games:
+        return Ratings(
+            strength, venue, {family: Efficiency({}, {}, 0.0, 0) for family in FAMILIES}
+        )
+    teams = sorted(strength)
+    n = len(teams)
     side_design = scoring_design([(row.home, row.away, row.location) for row in games], teams)
     side_design[:, 1] *= 2  # The schedule protocol uses +1 and -1 for offensive venue.
     penalty = np.full(2 * n + 2, PENALTY)
@@ -150,7 +161,7 @@ def fit_ratings(games: list[Fixture], scores: list, plays: list[dict]) -> Rating
             float(fit[1]),
             len(counts),
         )
-    return Ratings(dict(zip(teams, ratings[:n], strict=True)), float(ratings[n]), efficiencies)
+    return Ratings(strength, venue, efficiencies)
 
 
 def adjusted_game(

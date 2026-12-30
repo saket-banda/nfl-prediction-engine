@@ -319,7 +319,18 @@ def build_features(events, rows, fixtures, features, eligible):
     return dict(fits)
 
 
-def forecast(xgb, folder, policy, features, plans, settings, *, groups=COLUMNS):
+def forecast(
+    xgb,
+    folder,
+    policy,
+    features,
+    plans,
+    settings,
+    *,
+    groups=COLUMNS,
+    annual_features=None,
+    group_settings=None,
+):
     all_columns = tuple(dict.fromkeys(col for columns in groups.values() for col in columns))
     penalties, trees, receipt = settings
     write_record(
@@ -335,8 +346,9 @@ def forecast(xgb, folder, policy, features, plans, settings, *, groups=COLUMNS):
     examples, calendar = {}, {}
     for (year, week), (fold, labels) in plans.items():
         name = f"{year}-W{week:02}.json"
+        frame = features if annual_features is None else annual_features(year)
         targets, training = (
-            tuple(features[game] for game in fold[key]) for key in ("targets", "training")
+            tuple(frame[game] for game in fold[key]) for key in ("targets", "training")
         )
         cutoff = {row.key.game_id: row.key.cutoff_utc for row in targets}
         calendar[year, week] = cutoff
@@ -346,7 +358,7 @@ def forecast(xgb, folder, policy, features, plans, settings, *, groups=COLUMNS):
             np.isfinite(matrix.training).all() and np.isfinite(matrix.targets).all()
         ):
             raise CoverageError(f"Invalid ordered fold matrix at {name}.")
-        forecasts, design_hashes = {}, {}
+        forecasts, design_hashes, used_settings = {}, {}, {}
         for group, added in {"B": (), **groups}.items():
             indices = [columns.index(c) for c in (*BASE, *added)]
             arm = replace(
@@ -359,7 +371,12 @@ def forecast(xgb, folder, policy, features, plans, settings, *, groups=COLUMNS):
                 "training_sha256": sha256(arm.training.tobytes()).hexdigest(),
                 "target_sha256": sha256(arm.targets.tobytes()).hexdigest(),
             }
-            logistic = fit_estimator(arm.training, arm.labels, penalties[year])
+            group_penalty, group_tree = (penalties[year], trees[year])
+            if group_settings is not None and group in group_settings:
+                other_penalties, other_trees = group_settings[group]
+                group_penalty, group_tree = other_penalties[year], other_trees[year]
+            used_settings[group] = {"logistic_C": group_penalty, "xgboost": asdict(group_tree)}
+            logistic = fit_estimator(arm.training, arm.labels, group_penalty)
             forecasts[f"logistic_{group}"] = dict(
                 zip(
                     arm.games,
@@ -367,8 +384,8 @@ def forecast(xgb, folder, policy, features, plans, settings, *, groups=COLUMNS):
                     strict=True,
                 )
             )
-            forecasts[f"xgboost_{group}"] = fit_grid(xgb, arm, (trees[year],), examples)[
-                trees[year]
+            forecasts[f"xgboost_{group}"] = fit_grid(xgb, arm, (group_tree,), examples)[
+                group_tree
             ]
         for probabilities in forecasts.values():
             check_probabilities(probabilities, cutoff)
@@ -392,7 +409,7 @@ def forecast(xgb, folder, policy, features, plans, settings, *, groups=COLUMNS):
                 "generated_at_utc": now(),
                 "target_cutoffs": cutoff,
                 "arms": forecasts,
-                "settings": {"logistic_C": penalties[year], "xgboost": asdict(trees[year])},
+                "settings": used_settings if group_settings is not None else used_settings["B"],
             },
         )
         if (year, week + 1) not in plans:

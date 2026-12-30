@@ -7,6 +7,14 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Version 1 · Final combined-feature experiment approved, 2026-12-30 UTC.**
+The owner approved the [registered protocol](docs/FINAL_COMBINED_FEATURES.md)
+and scoped pinned A06 reuse at `6bfceab`. Complete preflight and the
+single evaluation, then permanently close Phase 4 exploration for
+Version 1. The project concludes after Version 1. Future research
+directions are documentation only. The sealed holdout and Week 17
+operations remain outside this approval.
+
 **Version 1 · Closeout roadmap proposed, 2026-12-30 UTC.**
 Target January 9, 2027 for the Version 1 package. The
 [player-availability audit](docs/PLAYER_AVAILABILITY.md) found inadequate
@@ -334,7 +342,7 @@ cannot establish causation.
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
 | Phase 4 candidate and deferrals | **Decided · 2026-12-24 UTC** | The owner selected B and deferred starting-QB coverage and XGBoost after reviewing `4f5afe4`. |
-| Version 1 combined-feature methodology and scoped A06 reuse | **Pending owner review** | [One final A06 screen](docs/FINAL_COMBINED_FEATURES.md). No holdout access. |
+| Version 1 combined-feature methodology and scoped A06 reuse | **Approved · 2026-12-30 UTC** | Owner approved at `6bfceab` after reviewing the proposal. [One final A06 screen](docs/FINAL_COMBINED_FEATURES.md). No holdout access. |
 | Version 1 final methodology, restricted pipeline and access | **Pending separate owner review** | [Expanded proposal](docs/VERSION_ONE_FINAL_EVALUATION.md) requires the A06 decision and a verified freeze. |
 | Final evaluation methodology | **Approved · 2026-12-24 UTC** | Owner approved the [B-only protocol](docs/P01_FINAL_EVALUATION.md) at `a5befb8`, including fixed A06 fits, eligible weekly history, the base-rate reference and the paired evidence rule. |
 | Final restricted pipeline | **Approved · 2026-12-24 UTC** | Owner approved the [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) at `a5befb8`, including source locking, isolation, coverage, forecast sealing and retries. |
