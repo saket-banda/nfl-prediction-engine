@@ -7,6 +7,17 @@ season is verified for historical replay.
 
 ## Current handoff
 
+**Version 1 · Closeout roadmap proposed, 2026-12-29 UTC.**
+Target January 9, 2027 for the Version 1 package. The
+[player-availability audit](docs/PLAYER_AVAILABILITY.md) found inadequate
+cutoff evidence for a historical experiment and defers this work to
+Version 2. The next approval is the
+[final combined-feature protocol](docs/FINAL_COMBINED_FEATURES.md) and scoped
+pinned A06 reuse. Close Phase 4 after the single registered run regardless of
+advancement. The [final selection and holdout proposal](docs/VERSION_ONE_FINAL_EVALUATION.md)
+requires a separate approval and verified freeze. Keep 2024–2025 sealed and
+Week 17 and all dashboard functionality independent.
+
 **Phase 4 · Quarterback performance comparison complete, 2026-12-29 UTC.**
 Run `qb-a06-01` verified preflight and evaluated 1,496 matched games.
 None of four comparisons advanced. Lead-passer attribution increased
@@ -323,6 +334,8 @@ cannot establish causation.
 | Recency-weighted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/RECENCY_WEIGHTED_FORM.md) and reuse of the pinned A06 pipeline at `2910c74` for the registered comparison and advancement rule. |
 | Opponent-adjusted methodology and pipeline scope | **Approved · 2026-12-23 UTC** | Owner explicitly approved the [protocol](docs/OPPONENT_ADJUSTED_STRENGTH.md) and reuse of the pinned A06 pipeline at `9c24b18` for the registered comparison and advancement rule. |
 | Phase 4 candidate and deferrals | **Decided · 2026-12-24 UTC** | The owner selected B and deferred starting-QB coverage and XGBoost after reviewing `4f5afe4`. |
+| Version 1 combined-feature methodology and scoped A06 reuse | **Pending owner review** | [One final A06 screen](docs/FINAL_COMBINED_FEATURES.md). No holdout access. |
+| Version 1 final methodology, restricted pipeline and access | **Pending separate owner review** | [Expanded proposal](docs/VERSION_ONE_FINAL_EVALUATION.md) requires the A06 decision and a verified freeze. |
 | Final evaluation methodology | **Approved · 2026-12-24 UTC** | Owner approved the [B-only protocol](docs/P01_FINAL_EVALUATION.md) at `a5befb8`, including fixed A06 fits, eligible weekly history, the base-rate reference and the paired evidence rule. |
 | Final restricted pipeline | **Approved · 2026-12-24 UTC** | Owner approved the [restricted pipeline plan](docs/P01_RESTRICTED_PIPELINE.md) at `a5befb8`, including source locking, isolation, coverage, forecast sealing and retries. |
 | 2024–2025 holdout access | **Approved · 2026-12-24 UTC** | Owner approved access at `a5befb8` for the restricted final evaluation. Intake requires the verified A06 freeze and the approved source scope. |
@@ -334,17 +347,33 @@ outcome-driven feature discovery or tuning until both approvals are recorded.**
 
 ## Roadmap
 
+### Version 1 completion targets
+
+These dates are targets against the January 9, 2027 deadline. Model
+fitting and reserved access are gated by separate owner decisions.
+
+| Target date | Milestone | Exit evidence |
+| --- | --- | --- |
+| Dec 29 | Audit availability and present the final A06 experiment | Document Version 2 deferral, verified common game keys and proposed controls |
+| Jan 2 | Complete the one combined-feature screen after approval | Verify preflight and sealed results, record advancement decisions and close exploratory Phase 4 |
+| Jan 5 | Select the final A06 procedure and verify its freeze | Review and approve the exact nominee, pipeline, restricted source scope and access. Rehearse adapters with synthetic fixtures and verify the A06-only fit seal. |
+| Jan 8 | Run the single final evaluation if all gates pass | Verify the restricted input lock, full cohort coverage and sealed forecasts before scoring |
+| Jan 9 | Close the Version 1 package | Publish verified results or the exact blocking gate and access status. Summarize design, limitations, and Version 2 priorities. |
+
+Week 17 capture, settlement and dashboard operations follow their
+existing plans and do not gate the research work.
+
 The nine phases remain the project structure. Deliver the local Model B
 workflow first (Phase 5), rehearse and verify it on development data
 (Phase 6), and prepare for prospective shadow forecasting (Phase 7).
-Focused research in Phase 4 resumes after the baseline works.
+The remaining Phase 4 experiment closes Version 1 exploratory development.
 
 | Phase | Work | Deliverables and exit evidence |
 | --- | --- | --- |
 | 1 · Setup | Inspect existing work, configure local Python, tests, GitHub Actions, privacy and cloud templates | Verified install, automated checks, architecture and review documents |
 | 2 · Historical data | Check terms and versions first. Collect approved sources, profile, clean and store reproducible snapshots | Source inventory, missingness and reconciliation reports, replay and leakage tests, pipeline review |
 | 3 · Exploration | Examine eligible development data and compare broad predictors after approvals | Candidate register, availability evidence, redundancy analysis and baseline rationale |
-| 4 · Focused improvement | Completed P01, Elo, recency weighting, opponent adjustment, dynamic scoring, the initial XGBoost comparison and the schedule-strength study. Next, reevaluate legacy features with both learners | Registered chronological comparisons with matching features and folds, decision criteria, results and limitations |
+| 4 · Focused improvement | Finish the one registered combination of dynamic scoring, margin above expectation and series conversion. Close Version 1 exploration after the decision. | Registered chronological comparisons with matching features and folds, decision criteria, results and limitations |
 | 5 · Predictive modeling | Package B first as a reusable fit and complete weekly slate scorer | Versioned model, timestamped game forecasts, run provenance and safe retries |
 | 6 · Evaluation | Rehearse on A06 and compare challengers on matched development slates. Approve and freeze the final candidate, methodology and pipeline before reserved access | Accuracy, log loss, Brier score, calibration, uncertainty and an untouched final test |
 | 7 · Publication | Add Supabase migrations, scheduled forecasts and separate hypothetical selection tracking | Access tests, timestamped immutable records, safe retries, reconciled settlements and prospective history |
@@ -383,9 +412,10 @@ live evaluation and keeps 2024–2025 sealed.
 | 2 | **Situational efficiency · Complete.** All twelve comparisons missed the advancement rule. [Verified results](docs/EXPERIMENT_LOG.md#phase-4--verified-a06-situational-efficiency-result) |
 | 3 | **EPA and success rate · Complete on the reduced cohort.** None of the ten tests advanced. The original full cohort remains blocked pending a reviewed source repair. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-reduced-cohort-epa-and-success-rate-result) |
 | 4 | **Quarterback performance · Complete.** All four comparisons missed the rule on the matched reduced cohort. [Verified result](docs/EXPERIMENT_LOG.md#phase-4--verified-quarterback-performance-result) |
-| 5 | **Player availability.** Audit dated quarterback status and injury or availability reports across positions, with verified player identities, publication times and weekly coverage. |
-| 6 | **Coaching tendencies.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |
-| 7 | **Player-level matchup analysis.** Register an offense–defense mechanism and verify player roles, exposure and opponent joins at the cutoff before testing interactions. |
+| 5 | **Player availability · Deferred to Version 2.** [Audit](docs/PLAYER_AVAILABILITY.md) found inadequate cutoff evidence for the historical experiment. |
+| 6 | **Final combined features · Pending approval.** One matched experiment, then close Version 1 exploratory development. [Proposed protocol](docs/FINAL_COMBINED_FEATURES.md) |
+| 7 | **Coaching tendencies · Version 2.** Verify coaching tenure and role attribution, then prespecify minimum histories and a tendency group. |
+| 8 | **Player-level matchup analysis · Version 2.** Register an offense–defense mechanism and verify player roles, exposure and opponent joins at the cutoff before testing interactions. |
 
 #### Priority 2 · Legacy-feature registrations
 
